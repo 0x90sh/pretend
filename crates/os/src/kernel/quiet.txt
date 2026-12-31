@@ -1,0 +1,61 @@
+# Kernel variables and fields that are zero, or correct as stored in the file, on a healthy system.
+# "nt" lists variables, other lines the fields of a structure. A star matches any prefix or suffix.
+nt PerfGlobalGroupMask EtwpActiveSystemLoggers EtwpHostSiloState ViVerifierDriverAddedThunkListHead
+nt MmVerifierData MmVerifyDriverBufferLength VfRuleClasses ViVerifierEnabled VerifierOptionFlags KernelVerifier VfIoVerifierLevel
+# locks
+nt *Lock
+# error counters and shims
+nt Ksep* KsepShimDb* KseEtwHandle WheapSourceConfiguration
+# optional registry settings and hooks
+nt MmRegistryState IopDispatch* PsDisableDiskCounters
+# driver verifier, legacy chipsets, NUMA
+nt Vf* ViVerifier* HalpPiix4* HalpBroken440BX HalpNumaConfig
+# hardware error sources, priority callbacks, thread local storage
+nt Whea* IopUpdatePriorityCallbackRoutine PspTls* CmpMachineHiveList ExpCallBackFlush
+# object reference tracing, secondary interrupt controllers
+nt ObpTraceFlags SeTokenLeakTracking HalpVideoBiosPresent SecondaryIcServicesEnabled IopUpdatePriorityCallbackRoutineCount PspQos*
+# no image is being loaded
+_MI_SYSTEM_INFORMATION SystemImages.LoadLockOwner SystemImages.LoadLockCount Sections.SectionObjectPointersLock
+# correct as stored in the file
+nt RtlpInvertedFunctionTable __isa_* __mb_cur_max ExMinimumLookasideDepth
+nt Kd_* Feature_* wil_* g_wil_* g_Feature_* 
+nt KiIrqlFlags KiSpinLockFlags KeSpinLock* KiAbForceBoost
+nt pIofCallDriver pIofCompleteRequest pIoFreeIrp pIoAllocateIrp pIoAllocateMdl
+# zlib uses its scalar path, with identical results
+nt x86_cpu_enable_* KiVelocityFlags
+# no additional resource modules
+nt AlternateResourceModuleCount AlternateResourceModules
+# push lock checks
+nt ExpPushLockAllowImplicitUpgrade
+# interrupt steering, vendor power management, boot prefetch
+nt HalpInterruptBlockedProcessors PopFxPlatformInterface PfSnGlobals PfGlobals HalpInterruptPhysicalModeOnly HalpInterruptLogicalMode PspAlwaysTrackIoBoosting
+nt PopPowerStateNotifyHandler PopWorkerStatus PopWorkerPending PopWorkerTypes HalpInterruptMsi*
+nt HvlLongSpinCountMask HvlEnlightenments KiForceIdleDisabled PpmPerf* PopIdle*
+nt KiCpuVendor KeTestAlert* KiProfile* KiFreezeExecutionLock KiHardwareTrigger
+nt *Provider_Context WPP_* Microsoft_* IoTraceHandle EtwKernelProvRegHandle EtwApiCallsProvRegHandle EtwSecurityMitigationsRegHandle
+nt ExpPoolFlags ExpPoolQuotaCookie RtlpVerboseFlag RtlpInterlockedFlags
+nt KiTimer2* KiHgsEnabled KiDynamic* KeCpuPartition* KiSchedulerAssist*
+nt IopIrpExtensionStatus IopIrpAutoPerfTrackFlags IopPerfIoTrackingListHead IopFunctionPointerMask IopAutoReboot
+nt CmpTraceRoutine CmpWmiDumped NlsMbCodePageTag NlsMbOemCodePageTag NlsOemLeadByteInfo
+nt SepRmEnforceCap SepTokenPolicyAdts SepLearningModeTokenCount SepAdtAuditingEnabled
+# session CPU quotas, soft restart, OEM settings, platform manifest
+# Secure Boot state, system disk, processor limits of a hypervisor
+nt PsCpuFairShareEnabled IoLowPriority* ExSoftRebootFlags PoOffCrashConfigTable ExpManufacturingInformation g_SecureBootActivePlatformManifest
+nt IopAmbiguousSystemDisk KeHypervisorNumprocSpecified KeRootProcSpecified IoKernelIssuedIoBoostedCount
+# hypervisor pages and partitions, PCIDs
+nt HvlHyperVRootPartition HvlpReferenceTscPage KiFlushPcid
+# local time RTC, custom cache attributes
+nt ExpRealTimeIsUniversal HalpCachingRequirementsEntryCount
+# firmware variable filters
+nt IopSysEnvOverrideFlags
+_KTHREAD *
+_ETHREAD Silo
+_ETHREAD *
+_EPROCESS *
+_KPCR Unused* Fill0 KernelReserved HalReserved PcrAlign1
+_KPRCB *
+_KLDR_DATA_TABLE_ENTRY *
+_OBJECT_TYPE *
+_OBJECT_HEADER *
+_TOKEN *
+_HANDLE_TABLE *

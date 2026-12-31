@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406.4 81" role="img" aria-label="Pretend">
+  <title>Pretend</title>
+  <g transform="translate(2 79)" fill="none" stroke="#12161C">
+    <path stroke-width="15.5" stroke-linejoin="round" d="M7.75 -69.25H28.41A20.25 20.25 0 0 1 28.41 -28.75H7.75Z"/>
+    <circle cx="7.75" cy="-7.75" r="7.75" fill="#FF4D9D" stroke="none"/>
+    <path transform="translate(65.41 0)" stroke-width="14" d="M7 -58V0M7 -31.5A18.5 19.5 0 0 1 25.5 -51M44 -29H88M88 -22V-29A22 22 0 1 0 83.16 -15.23M117.5 -67.5V-19A12 12 0 0 0 129.5 -7H134.5M106.5 -51H134.5M155 -29H199M199 -22V-29A22 22 0 1 0 194.16 -15.23M223.5 -58V0M223.5 -31A19 20 0 0 1 261.5 -31V0M286 -29A22 22 0 1 1 330 -29A22 22 0 1 1 286 -29ZM330 -73V0"/>
+  </g>
+</svg>

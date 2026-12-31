@@ -1,0 +1,31 @@
+handles 0
+same altitude again c01c0011
+processes 0, again c000000d
+threads 0
+images 0
+registry 0
+process guarded.exe starts, same pid 1, parent same as creator 1, irql 0
+image \\??\\C:\\Users\\alex\\Desktop\\guarded.exe command "C:\\Users\\alex\\Desktop\\guarded.exe" exact 1
+thread starts, of its process 1
+process app.exe starts, same pid 1, parent same as creator 1, irql 0
+image \\??\\C:\\Users\\alex\\Desktop\\app.exe command "C:\\Users\\alex\\Desktop\\app.exe" exact 1
+thread starts, of its process 1
+handle to guarded.exe, operation 1, kernel 0, wants 1fffff, context 5
+handle given, status 0, access 1fffc6
+open process: 0, handle 0x4 with the rights 0x1fffc6
+process forbidden.exe starts, same pid 1, parent same as creator 1, irql 0
+image \\??\\C:\\Users\\alex\\Desktop\\forbidden.exe command "C:\\Users\\alex\\Desktop\\forbidden.exe" exact 1
+process forbidden.exe ends, status c0000022
+image \\Device\\HarddiskVolume3\\Windows\\System32\\version.dll, pid 0 0, system 0, aligned 1, extended 1
+~load library: 0, at 0x7ff[0-9a-f]{9}
+value Locked of \\REGISTRY\\MACHINE\\SOFTWARE\\Test, type 3, 2 bytes
+set value: ACCESS_DENIED, THE VALUE WAS NOT SET
+value Free of \\REGISTRY\\MACHINE\\SOFTWARE\\Test, type 3, 2 bytes
+value was set, status 0, context 77
+set value: 0
+process guarded.exe ends, status 0
+a handle to a process that has ended: 0, status 0
+inside of it: c0000005, back 1
+all contexts returned 1
+watch is gone, saw threads 1
+watch.sys: waits: no driver has anything to do: watch is unloaded

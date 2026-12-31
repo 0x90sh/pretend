@@ -1,0 +1,8 @@
+# only what the build needs, so that nothing else of the folder gets to Docker
+*
+!.cargo
+!Cargo.lock
+!Cargo.toml
+!crates
+!docs/guide.md
+!python/pretend.py

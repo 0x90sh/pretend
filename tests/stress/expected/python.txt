@@ -1,0 +1,40 @@
+way 499 956568
+bz2 142 41169a6a841ac29f True
+lzma 164 9853d55210fef7eb True
+9f1f8695838e682c1689750f45a69fb9 e50392ac92a713ea89b8
+a8ab7dd5f8db605e8f440b885870a41f
+[('brown', 400, 1797.5), ('dog', 400, 1803.5), ('fox', 400, 1798.5)]
+(3597,) ['a.db', 'a.db-shm', 'a.db-wal']
+None 17718
+['a.zip']
+4095 b'over pages'
+[(['y'], 0), (['z'], 1), ([], 0)]
+8192 False
+[(201, '0 rebmun'), (201, '1 rebmun'), (201, '2 rebmun'), (201, '3 rebmun'), (201, '4 rebmun'), (201, '5 rebmun')]
+[['C0 L0', 'C0 L1', 'C0 L2'], ['C1 L0', 'C1 L1', 'C1 L2'], ['C2 L0', 'C2 L1', 'C2 L2'], ['C3 L0', 'C3 L1', 'C3 L2'], ['C4 L0', 'C4 L1', 'C4 L2'], 'late']
+True 1000
+[(0, True), (1, True), (4, True), (9, True), (16, True), (25, True), (36, True)]
+['cba', 'fed'] 0
+WARNING a.b low disk
+signal 2
+[1, 2, 3, 4, 5, 6, 7, 8, 9] 5
+Subject: =?utf-8?q?Gr=C3=BCezi?= aad03681-8b63-5304-89e0-8ca8f49461b5
+[{'n': '1'}, {'n': '2'}] <a><b n="1" /><b n="2">x</b></a>
+b'e\xcc\x81' EURO SIGN b'i\xcc\x87' SS
+1.2583057392117916 10/7 2.67 -4 feff0000000000010000
+--- 
++++ 
+@@ -1,3 +1,3 @@
+ a
+-b
++x
+ c
+words words words words words
+words words words words words
+words words {"\u00e9": [1.5, null, true]} Job(rank=1, name='n')
+a 5040
+RecursionError maximum recursion depth exceeded
+'(' was never closed 1
+exit code 7
+errors: /usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

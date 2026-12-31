@@ -1,0 +1,13 @@
+--- names
+0x140002000 void done(void *p);
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64) -> (rax: i64) keeps f0e8 ffc0
+b0(v0: i64) @0x140001000
+  v1: i64 = con 0x8
+  v2: i64 = add v0 v1
+  tail code 0x140002000 sp 0x0 (rcx: v2) -> (rax: i64) keeps f0e8 ffc0 reads writes
+--- view
+void sub_140001000(u64 a1) {
+    done((void *)(a1 + 8));
+}

@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check (0xc2 BAD_POOL_CALLER \(0x7|0x13a KERNEL_MODE_HEAP_CORRUPTION).* at trap\.sys.*

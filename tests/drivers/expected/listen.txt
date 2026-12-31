@@ -1,0 +1,6 @@
+registered, a session listens: 0 0
+source 0: code 1, level ff, keywords ffffffffffffffff and 0, empty id 1, filter 0, has its handle 1
+source 1: code 1, level ff, keywords ffffffffffffffff and 0, empty id 1, filter 0, has its handle 1
+messages 5: code 1, level ff, flags ffffffff, id 8d0f6a33
+unregistered
+listen.sys: waits: no driver has anything to do: listen is unloaded

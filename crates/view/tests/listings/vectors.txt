@@ -1,0 +1,45 @@
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64, rdx: i64, r8: i64) -> (rax: i32) keeps f0e8 ffc0
+level avx512
+b0(v0: i64, v1: i64, v2: i64) @0x140001000
+  v3: v256 = wide 0000000000000000000000000000000000000000000000000000000000000000
+  v4: i64 = con 0x0
+  jump b1(v4, v3)
+b1(v5: i64, v6: v256) @0x140001010
+  v7: i64 = add v0 v5
+  v8: v256 = load v7
+  v9: i64 = add v1 v5
+  v10: v256 = load v9
+  v11: v256 = each.i32.mul v8 v10
+  v12: v256 = each.i32.add v6 v11
+  v13: i64 = con 0x20
+  v14: i64 = add v5 v13
+  v15: i1 = ult v14 v2
+  if v15 b1(v14, v12) b2()
+b2() @0x140001020
+  v16: v256 = wide 0100000002000000030000000400000005000000060000000700000008000000
+  v17: i8 = eachcmp.i32.slt v16 v12
+  v18: v256 = blend.i32 v17 v12 v3
+  v19: v128 = lane 0 v18
+  v20: v128 = lane 16 v18
+  v21: v128 = each.i32.add v19 v20
+  v22: v128 = shuffle 08090a0b0c0d0e0f0001020304050607 v21 v21
+  v23: v128 = each.i32.add v21 v22
+  v24: i32 = lane 0 v23
+  v25: i32 = lane 4 v23
+  v26: i32 = add v24 v25
+  ret v26
+--- view
+u32 sub_140001000(__m256i *a1, __m256i *a2, u64 a3) {
+    u64 v1 = 0;
+    __m256i v2 = _mm256_setzero_si256();
+    do {
+        v2 = _mm256_add_epi32(v2, _mm256_mullo_epi32(a1[v1 / 32], a2[v1 / 32]));
+        v1 += 32;
+    } while (v1 < a3);
+    __m256i v3 = _mm256_maskz_mov_epi32(_mm256_cmplt_epi32_mask(_mm256_setr_epi32(1, 2, 3, 4, 5, 6, 7, 8), v2), v2);
+    __m128i v4 = _mm_add_epi32(_mm256_castsi256_si128(v3), _mm256_extracti128_si256(v3, 1));
+    __m128i v5 = _mm_add_epi32(v4, _mm_shuffle_epi32(v4, _MM_SHUFFLE(1, 0, 3, 2)));
+    return _mm_cvtsi128_si32(v5) + _mm_extract_epi32(v5, 1);
+}

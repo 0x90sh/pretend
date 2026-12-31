@@ -1,0 +1,28 @@
+thread: number 1, process 1, system 1, stack 1, size 6000
+called from nt 1
+50 ms: system time 1, interrupt time 1, counter 1
+shared page: build 1, debugger 0, secure boot 1
+tables: idt 1, gdt 1, limit fff
+page fault goes to nt 1, cs 10, type 8e
+system calls go to nt 1, star 230010
+gs is the kpcr 1, thread 1, irql 1
+cr0 80050033, wp 1, smep 1, smap 1, efer d01
+hypervisor bit 0, debug registers 1
+numbers of cpuid that come twice 0, rdtscp right 1
+frequency counters 1, running 1
+processors 1 1
+integrity 0: on 1, test signing 0, memory integrity 0
+debugger 0: 0 1, variables 1
+secure boot 0: 1 1
+refresh of the debugger 1
+modules: agree 1, first is nt 1, function is there 1
+image of nt: header 1, size 1
+this driver: section 1, size 1, entry in it 1
+processes: list and call agree 1, all can be looked up 1
+page tables: found 1
+entry: there 1, writable 1, not runnable 1, frame 1
+code: there 1, writable 0, runnable 1
+physical copy 0, same 0
+physical copy of nothing 8000000d
+second view: same memory 1
+state.sys: waits: no driver has anything to do: state did not start (UNSUCCESSFUL)

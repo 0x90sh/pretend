@@ -1,0 +1,68 @@
+--- names
+struct point { int x, y; };
+struct shape { unsigned kind; struct point at[4]; struct shape *next; float scale; };
+0x140001000 int area(struct shape *first, int wanted);
+0x140002000 void draw(struct point *from, const char *label);
+0x140005000 "corner"
+0x140006000 int total;
+0x140001020 // the corner with this number
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64, rdx: i32) -> (rax: i32) keeps f0e8 ffc0
+b0(v0: i64, v1: i32) @0x140001000
+  v2: i32 = con 0x0
+  v3: i64 = con 0x0
+  v4: i1 = eq v0 v3
+  if v4 b4(v2) b1(v0, v2)
+b1(v5: i64, v6: i32) @0x140001010
+  v7: i32 = load v5
+  v8: i1 = eq v7 v1
+  if v8 b2() b3(v6)
+b2() @0x140001020
+  v9: i64 = zext v1
+  v10: i64 = con 0x3
+  v11: i64 = shl v9 v10
+  v12: i64 = add v5 v11
+  v13: i64 = con 0x4
+  v14: i64 = add v12 v13
+  v15: i32 = load v14
+  v16: i64 = con 0x8
+  v17: i64 = add v12 v16
+  v18: i32 = load v17
+  v19: i32 = mul v15 v18
+  v20: i32 = add v6 v19
+  v21: i64 = con 0xc
+  v22: i64 = add v5 v21
+  v23: i64 = image 0x140005000
+  v24 = call code 0x140002000 sp -0x28 (rcx: v22, rdx: v23) -> () keeps f0e8 ffc0 reads writes
+  v25: i64 = image 0x140006000
+  v26: i32 = load v25
+  v27: i32 = con 0x1
+  v28: i32 = add v26 v27
+  v29: i32 = store v25 v28
+  jump b3(v20)
+b3(v30: i32) @0x140001050
+  v31: i64 = con 0x28
+  v32: i64 = add v5 v31
+  v33: i64 = load v32
+  v34: i64 = con 0x0
+  v35: i1 = ne v33 v34
+  if v35 b1(v33, v30) b4(v30)
+b4(v36: i32) @0x140001060
+  ret v36
+--- view
+extern int total;
+int area(shape *first, int wanted) {
+    if (first == 0) return 0;
+    u32 v1 = 0;
+    do {
+        if (first->kind == wanted) {
+            // the corner with this number
+            v1 += first->at[(u32)wanted].x * first->at[(u32)wanted].y;
+            draw(&first->at[1], "corner");
+            total++;
+        }
+        first = first->next;
+    } while (first != 0);
+    return v1;
+}

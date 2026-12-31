@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0x50 PAGE_FAULT_IN_NONPAGED_AREA \(0xffffa00000000000, 0x1, 0x[0-9a-f]+, 0x0\) at trap\.sys.*

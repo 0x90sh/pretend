@@ -1,0 +1,26 @@
+[ 'tick', 'promise' ] 4
+20000 10080779
+ONE TWO
+[ 'a.gz', 'b', 'x', 'x/y', 'x/ä' ] 7
+ENOENT open
+9f1f8695838e682c1689 228604622b2b d7954cfc53dbc8b85905870d03d09773
+secret
+true
+olleh
+/z h2 body
+{ sum: 42 } 0
+43 9
+3000 3
+300000x01234
+0.953434763
+33
+Wednesday 1 July 2026 at 14:00:00 CEST -1
+Map(1) { { a: 1 } => Set(2) { 1n, Symbol(s) } } { d: 1970-01-01T00:00:00.000Z, r: /x/gi }
+0,1,4,9,16 21458n 1e-7 p
+x<1>y<22> any
+1
+closed
+RangeError
+Cannot read properties of null (reading 'x') true
+exit 4
+exit code 4

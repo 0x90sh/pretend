@@ -1,0 +1,40 @@
+--- names
+0x140001000 double mix(double left, float right, int count);
+--- function
+func 0x140001000 64 ?
+abi (xmm0: f64, xmm1: f32, r8: i32) -> (xmm0: f64) keeps f0e8 ffc0
+b0(v0: f64, v1: f32, v2: i32) @0x140001000
+  v3: f64 = real 0x3fb999999999999a
+  v4: f64 = fmul v0 v3
+  v5: f32 = real 0x3fc00000
+  v6: f32 = fadd v1 v5
+  v7: f64 = turn.real v6
+  v8: i1 = flt v4 v7
+  if v8 b1() b2()
+b1() @0x140001010
+  v9: f64 = turn.froms v2
+  v10: f64 = fdiv v9 v4
+  v11: f64 = fsqrt v10
+  v12: f64 = fround.down v11
+  ret v12
+b2() @0x140001020
+  v13: i1 = fle v7 v4
+  v14: i1 = not v13
+  if v14 b3() b4()
+b3() @0x140001030
+  v15: f64 = real 0x7ff8000000000000
+  ret v15
+b4() @0x140001040
+  v16: i32 = turn.tos.zero v4
+  v17: i32 = add v16 v2
+  v18: f64 = turn.froms v17
+  v19: f64 = fneg v18
+  ret v19
+--- view
+double mix(double left, float right, int count) {
+    double v1 = left * 0.1;
+    double v2 = (double)(right + 1.5f);
+    if (v1 < v2) return floor(sqrt((double)count / v1));
+    if (!(v2 <= v1)) return NAN;
+    return -(double)((int)v1 + count);
+}

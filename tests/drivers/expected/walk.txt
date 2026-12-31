@@ -1,0 +1,23 @@
+driver: hears of programs 0, threads 0, images 0
+driver: program walk.exe starts, id 1, command line 1, from the system 0
+driver: its first thread 1, images before it 0
+driver: image walk.exe, in its own thread 1, a program 1
+driver: image ntdll.dll, in its own thread 1, a program 1
+driver: table of the system 4 1
+driver: handle tables: of all 1, of the program more than ten 1, files 1, its event 1
+driver: signed 0, in a catalog 0, its memory 1
+driver: library 1: many processes 1, all visited 1, knows where it is 1, home 1, its memory 1
+driver: signed 0, in a catalog 0, its memory 1
+driver: library 2: many processes 1, all visited 1, knows where it is 1, home 1, its memory 1
+driver: signed 0, in a catalog 0, its memory 1
+driver: library 3: many processes 1, all visited 1, knows where it is 1, home 1, its memory 1
+driver: signed 0, in a catalog 0, its memory 1
+driver: library 4: many processes 1, all visited 1, knows where it is 1, home 1, its memory 1
+event set 1, then 0, error 5, reset 1
+loaded 1, function 1
+loaded 1, function 1
+loaded 1, function 1
+threads left 1
+mapped 1, the other thread is over 1
+still here
+waiting no driver has anything to do

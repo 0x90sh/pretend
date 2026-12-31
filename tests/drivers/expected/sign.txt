@@ -1,0 +1,5 @@
+catalogs mapped before: 1
+\\SystemRoot\\System32\\kernel32.dll: 0, hash of 32 bytes, kind 800c, signer known 1
+\\SystemRoot\\System32\\Wldap32.dll: 0, hash of 20 bytes, kind 8004, signer known 1
+\\SystemRoot\\System32\\drivers\\sign.sys: c0000428, hash of 0 bytes, kind 0, signer known 0
+~sign\.sys: waits: no driver has anything to do: sign is unloaded.*

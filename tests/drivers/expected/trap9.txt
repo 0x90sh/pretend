@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0x139 KERNEL_SECURITY_CHECK_FAILURE \(0x3, .* at trap\.sys.*

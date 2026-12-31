@@ -1,0 +1,17 @@
+driver: register 0
+driver: engine 0
+driver: begin 0
+driver: group 0
+driver: callout 0
+driver: told of a filter, 0
+driver: filter 0
+driver: commit 0
+driver: layer 48 of 41 values, filter right 1
+driver: connect to 10.1.2.3 port 80, protocol 6
+driver: by \device\harddiskvolume3\users\alex\desktop\conn.exe, process 1 right 1
+driver: layer 48 of 41 values, filter right 1
+driver: connect to 10.1.2.3 port 4444, protocol 6
+driver: by \device\harddiskvolume3\users\alex\desktop\conn.exe, process 1 right 1
+port 80: 0 error 0
+port 4444: -1 error 10013
+waiting no driver has anything to do

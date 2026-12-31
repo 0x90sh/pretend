@@ -1,0 +1,102 @@
+# Security descriptors of files, keys and other objects: kind | path | descriptor in SDDL.
+# "same" repeats the previous descriptor. Objects without an entry inherit from their parent.
+# Placeholders: @U the user, @N the group None, @T TrustedInstaller, @L the logon session, @R packages with registry
+#   access, @A all restricted application packages.
+
+file | C: | O:@TG:SYD:(A;;LC;;;AU)(A;OICIIO;SDGXGWGR;;;AU)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)S:P(ML;OINPIO;NW;;;HI)
+# files owned by Windows
+file | * | O:@TG:@TD:P(A;;FA;;;@T)(A;;0x1200a9;;;BA)(A;;0x1200a9;;;SY)(A;;0x1200a9;;;BU)(A;;0x1200a9;;;AC)(A;;0x1200a9;;;@A)
+file | C:\Windows | O:@TG:@TD:PAI(A;;FA;;;@T)(A;CIIO;GA;;;@T)(A;;0x1301bf;;;SY)(A;OICIIO;GA;;;SY)(A;;0x1301bf;;;BA)(A;OICIIO;GA;;;BA)(A;;0x1200a9;;;BU)(A;OICIIO;GXGR;;;BU)(A;OICIIO;GA;;;CO)(A;;0x1200a9;;;AC)(A;OICIIO;GXGR;;;AC)(A;;0x1200a9;;;@A)(A;OICIIO;GXGR;;;@A)
+file | C:\Program Files | same
+file | C:\Program Files\Common Files | same
+file | C:\Program Files (x86) | same
+file | C:\Program Files (x86)\Common Files | same
+file | C:\Windows\System32 | same
+file | C:\Windows\SysWOW64 | same
+file | C:\Windows\System32\drivers | same
+file | C:\Windows\System32\drivers\etc | same
+file | C:\Windows\System32\wbem | same
+file | C:\Windows\Fonts | same
+file | C:\Windows\Microsoft.NET | same
+file | C:\Windows\WinSxS | O:@TG:@TD:PAI(A;OICI;FA;;;@T)(A;;0x1200a9;;;BA)(A;OICIIO;GXGR;;;BA)(A;;0x1200a9;;;SY)(A;OICIIO;GXGR;;;SY)(A;;0x1200a9;;;BU)(A;OICIIO;GXGR;;;BU)(A;;0x1200a9;;;AC)(A;OICIIO;GXGR;;;AC)(A;;0x1200a9;;;@A)(A;OICIIO;GXGR;;;@A)
+file | C:\Windows\servicing | same
+file | C:\Windows\win.ini | O:SYG:SYD:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;@A)
+file | C:\Windows\system.ini | same
+file | C:\Windows\WindowsUpdate.log | same
+file | C:\Windows\System32\drivers\etc\services | same
+file | C:\Windows\System32\drivers\etc\hosts | O:BAG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;@A)
+file | C:\Windows\Temp | O:SYG:SYD:PAI(A;CI;0x100026;;;BU)(A;;FA;;;BA)(A;OICIIO;FA;;;BA)(A;;FA;;;SY)(A;OICIIO;FA;;;SY)(A;OICIIO;FA;;;CO)
+file | C:\Windows\Tasks | O:SYG:SYD:PAI(A;;0x1200ab;;;AU)(A;;FA;;;BA)(A;OICIIO;GA;;;BA)(A;;FA;;;SY)(A;OICIIO;GA;;;SY)(A;OICIIO;GA;;;CO)
+file | C:\Windows\System32\Tasks | O:SYG:SYD:PAI(A;CI;FA;;;BA)(A;OI;0x1f019f;;;BA)(A;CI;FA;;;SY)(A;OI;0x1f019f;;;SY)(A;CI;FW;;;AU)(A;CI;FW;;;NS)(A;CI;FW;;;LS)(A;OICIIO;FA;;;CO)
+file | C:\Windows\System32\Tasks\Microsoft | O:SYG:SYD:PAI(A;CI;FA;;;BA)(A;OI;0x1f019f;;;BA)(A;CI;FA;;;SY)(A;OI;0x1f019f;;;SY)(A;OICI;FR;;;AU)(A;OICI;FR;;;NS)(A;OICI;FR;;;LS)(A;OICIIO;FA;;;CO)
+file | C:\Windows\tracing | O:SYG:SYD:PAI(A;;0x1201bf;;;LS)(A;OICIIO;GXGWGR;;;LS)(A;;0x1201bf;;;NS)(A;OICIIO;GXGWGR;;;NS)(A;OICI;FA;;;SY)(A;;0x1201bf;;;BU)(A;CIIO;GXGWGR;;;BU)(A;;0x12019f;;;BU)(A;OIIO;GWGR;;;BU)(A;;0x1301bf;;;BA)(A;CIIO;SDGXGWGR;;;BA)(A;;0x13019f;;;BA)(A;OIIO;SDGWGR;;;BA)
+file | C:\Windows\Installer | O:BAG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;WD)(A;OICI;FA;;;BA)
+file | C:\Windows\Registration | O:BAG:SYD:PAI(A;OI;FA;;;BA)(A;OI;0x1200a9;;;WD)(A;OI;FA;;;SY)
+file | C:\Windows\System32\winevt | O:SYG:SYD:PAI(A;OICI;FA;;;S-1-5-80-880578595-1860270145-482643319-2788375705-1540778122)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;CI;FR;;;AU)
+file | C:\Windows\System32\spool\drivers | O:SYG:SYD:PAI(A;;FA;;;SY)(A;OICIIO;GA;;;SY)(A;;FA;;;BA)(A;OICIIO;GA;;;BA)(A;;0x1200a9;;;WD)(A;OICIIO;GXGR;;;WD)(A;;0x1200a9;;;AC)(A;OICIIO;GXGR;;;AC)
+file | C:\Windows\System32\spool\drivers\color | O:@TG:@TD:PAI(A;CI;FA;;;@T)(A;;0x1301bf;;;SY)(A;OICIIO;FA;;;SY)(A;;0x1301bf;;;BA)(A;OICIIO;FA;;;BA)(A;OICI;0x1200ab;;;BU)(A;OIIO;FR;;;AC)(A;;0x1200a9;;;AC)(A;OICIIO;SDGWGR;;;CO)
+# restricted to the system and administrators
+file | C:\Windows\System32\config | O:SYG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)
+file | C:\Windows\Prefetch | same
+file | C:\Windows\SystemTemp | same
+file | C:\Windows\System32\sru | same
+file | C:\Windows\System32\spool\PRINTERS | same
+file | C:\Recovery | same
+file | C:\System Volume Information | O:SYG:SYD:PAI(A;OICI;FA;;;SY)
+file | C:\$Recycle.Bin | O:SYG:SYD:PAI(A;;FA;;;BA)(A;OICIIO;GA;;;BA)(A;;FA;;;SY)(A;OICIIO;GA;;;SY)(A;;0x1201ad;;;BU)S:AI(ML;OICIIO;NW;;;LW)
+file | C:\PerfLogs | O:SYG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OI;0x1200af;;;LU)
+file | C:\ProgramData | O:SYG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICIIO;GA;;;CO)(A;OICI;0x1200a9;;;BU)(A;CI;DCLCRPCR;;;BU)
+file | C:\ProgramData\Microsoft | O:SYG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)(A;OICI;0x1200a9;;;WD)
+file | C:\ProgramData\Microsoft\Windows Defender | O:SYG:SYD:PAI(A;;0x1200a9;;;AC)(A;;0x1200a9;;;@A)(A;;0x1200a9;;;BU)(A;;FA;;;@T)(A;OICIIO;GA;;;@T)(A;;FA;;;SY)(A;OICIIO;GA;;;SY)(A;;FA;;;BA)(A;OICIIO;GA;;;BA)
+file | C:\ProgramData\Package Cache | O:BAG:SYD:PAI(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)(A;;0x1200a9;;;WD)(A;OICIIO;GXGR;;;WD)(A;;0x1200a9;;;BU)(A;OICIIO;GXGR;;;BU)
+file | C:\Users | O:SYG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;;0x1200a9;;;BU)(A;OICIIO;GXGR;;;BU)(A;;0x1200a9;;;WD)(A;OICIIO;GXGR;;;WD)
+file | C:\Users\Default | same
+file | C:\Users\Public | O:SYG:SYD:PAI(A;OICI;FA;;;BA)(A;OICIIO;FA;;;CO)(A;OICI;FA;;;SY)(A;OICIIO;0x1301ff;;;IU)(A;;0x1200af;;;IU)(A;OICIIO;0x1301ff;;;SU)(A;;0x1200af;;;SU)(A;OICIIO;0x1301ff;;;S-1-5-3)(A;;0x1200af;;;S-1-5-3)
+file | C:\Users\Public\Desktop | O:SYG:SYD:PAI(A;OICI;0x1301bf;;;BU)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;IU)(A;OICI;FA;;;SY)
+file | C:\Users\@U | O:@UG:@ND:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;@U)
+file | C:\Users\@U\AppData\LocalLow | O:@UG:@ND:AI(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;@U)S:(ML;OICI;NW;;;LW)
+
+key | HKLM | O:SYG:SYD:(A;CI;KA;;;SY)(A;CI;KA;;;BA)(A;CI;KR;;;WD)(A;CI;KR;;;RC)(A;CI;KR;;;AC)(A;CI;KR;;;@R)
+key | HKU | same
+key | HKLM\HARDWARE | same
+key | HKLM\SOFTWARE | O:BAG:SYD:PAI(A;CI;KR;;;BU)(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CIIO;KA;;;CO)(A;CI;KR;;;AC)(A;CI;KR;;;@R)
+key | HKLM\SYSTEM | same
+key | HKLM\SAM | same
+key | HKU\.DEFAULT | same
+key | HKLM\SECURITY | O:BAG:SYD:PAI(A;CI;KA;;;SY)(A;CI;RCWD;;;BA)
+key | HKLM\SAM\SAM | same
+key | HKLM\SYSTEM\ControlSet001\Services\EventLog\Security | O:SYG:SYD:PAI(A;CI;KA;;;SY)(A;CI;KA;;;BA)(A;CI;KA;;;S-1-5-80-880578595-1860270145-482643319-2788375705-1540778122)
+key | HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache | O:BAG:SYD:PAI(A;CI;KA;;;SY)(A;CI;KR;;;BA)
+key | HKLM\SYSTEM\ControlSet001\Control\SecurePipeServers\winreg | O:BAG:SYD:PAI(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;;KR;;;BO)
+key | HKLM\SOFTWARE\Classes | O:SYG:SYD:PAI(A;;KR;;;BU)(A;CIIO;GR;;;BU)(A;;KA;;;BA)(A;CIIO;GA;;;BA)(A;;KA;;;SY)(A;CIIO;GA;;;SY)(A;;KA;;;SY)(A;CIIO;GA;;;CO)(A;;KR;;;AC)(A;CIIO;GR;;;AC)(A;;KR;;;@R)(A;CIIO;GR;;;@R)
+key | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion | same
+key | HKLM\SOFTWARE\Microsoft\SystemCertificates | same
+key | HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options | same
+key | HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion | O:@TG:@TD:PAI(A;;KA;;;@T)(A;CIIO;GA;;;@T)(A;;KA;;;SY)(A;CIIO;GA;;;SY)(A;;KA;;;BA)(A;CIIO;GA;;;BA)(A;;KR;;;BU)(A;CIIO;GR;;;BU)(A;;KR;;;AC)(A;CIIO;GR;;;AC)(A;;KR;;;@R)(A;CIIO;GR;;;@R)
+key | HKLM\SOFTWARE\Microsoft\WindowsRuntime | O:@TG:@TD:PAI(A;;KA;;;@T)(A;CIIO;GA;;;@T)(A;;KR;;;SY)(A;CIIO;GR;;;SY)(A;;KR;;;BA)(A;CIIO;GR;;;BA)(A;;KR;;;BU)(A;CIIO;GR;;;BU)(A;;KR;;;AC)(A;CIIO;GR;;;AC)(A;;KR;;;@R)(A;CIIO;GR;;;@R)
+key | HKLM\SOFTWARE\Policies | O:SYG:SYD:(A;;KA;;;SY)(A;;KA;;;BA)(A;;KR;;;AU)(A;;KR;;;AC)(A;;KR;;;@R)(A;OICIIO;GR;;;AU)(A;OICIIO;GA;;;SY)(A;OICIIO;GA;;;BA)(A;OICIIO;GR;;;AC)(A;OICIIO;GR;;;@R)
+key | HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies | same
+key | HKLM\SOFTWARE\Microsoft\Tracing | O:SYG:SYD:PAI(A;;CCDCLCSWRPRC;;;LS)(A;OICIIO;GXGWGR;;;LS)(A;;CCDCLCSWRPRC;;;NS)(A;OICIIO;GXGWGR;;;NS)(A;;KA;;;SY)(A;OICIIO;FA;;;SY)(A;;CCDCLCSWRPRC;;;BU)(A;OICIIO;GXGWGR;;;BU)(A;;KA;;;BA)(A;OICIIO;GA;;;BA)
+key | HKLM\SOFTWARE\Microsoft\DRM | O:SYG:SYD:PAI(D;;KA;;;BG)(D;OICIIO;GA;;;BG)(A;;CCDCLCSWRPWPRCWDWO;;;WD)(A;OICIIO;GA;;;WD)(A;;KA;;;SY)S:AI(ML;;NW;;;LW)
+key | HKLM\SOFTWARE\Microsoft\Windows Defender | O:SYG:SYD:PAI(A;;KR;;;AC)(A;OICIIO;GR;;;AC)(A;;KR;;;@A)(A;OICIIO;GR;;;@A)(A;;KA;;;@T)(A;OICIIO;GA;;;@T)(A;;KA;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;OICIIO;GA;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;KA;;;SY)(A;OICIIO;GA;;;SY)(A;;KR;;;BA)(A;OICIIO;GXGR;;;BA)(A;;KR;;;WD)(A;OICIIO;GXGR;;;WD)
+key | HKLM\SYSTEM\ControlSet001\Services\EventLog | O:BAG:SYD:PAI(A;;KR;;;AU)(A;CIIO;GR;;;AU)(A;;KR;;;SO)(A;CIIO;GR;;;SO)(A;;KA;;;BA)(A;CIIO;GA;;;BA)(A;;KA;;;SY)(A;CIIO;GA;;;SY)
+key | HKLM\SYSTEM\ControlSet001\Services\Tcpip | O:SYG:SYD:PAI(A;CI;KR;;;BU)(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;SWRPRC;;;NS)(A;CI;KR;;;LS)(A;CI;SWRPRC;;;NO)(A;CIIO;RC;;;OW)(A;CI;KR;;;AC)(A;CI;KR;;;S-1-15-3-1)(A;CI;KR;;;S-1-15-3-2)(A;CI;KR;;;S-1-15-3-3)
+key | HKLM\SYSTEM\ControlSet001\Control\Lsa | O:SYG:SYD:PAI(A;CI;KA;;;BA)(A;CIIO;KA;;;CO)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)(A;CI;KR;;;@R)
+key | HKCU | O:BAG:SYD:P(A;OICI;KA;;;@U)(A;OICI;KA;;;SY)(A;OICI;KA;;;BA)(A;OICI;KR;;;RC)(A;;KR;;;AC)(A;;KR;;;@R)
+key | HKCU\Software | O:SYG:SYD:P(A;OICI;KA;;;@U)(A;OICI;KA;;;SY)(A;OICI;KA;;;BA)(A;OICI;KR;;;RC)(A;OICI;KR;;;AC)(A;OICI;KR;;;@R)
+key | HKCU\Software\Classes | same
+key | HKCU\Environment | same
+key | HKCU\Software\Policies | O:SYG:SYD:P(A;OICI;KA;;;SY)(A;OICI;KA;;;BA)(A;OICI;KR;;;RC)(A;OICI;KR;;;@U)(A;OICI;KR;;;AC)(A;OICI;KR;;;@R)
+key | HKCU\Software\Microsoft\Windows\CurrentVersion\Policies | same
+# only the certificate service may write here, which crypt32 verifies
+key | HKCU\Software\Microsoft\SystemCertificates\Root\ProtectedRoots | O:SYG:SYD:PAI(A;CI;KA;;;S-1-5-80-242729624-280608522-2219052887-3187409060-2225943459)(A;CI;KR;;;@U)(A;CI;KR;;;S-1-15-3-9)S:AI(ML;;NW;;;HI)
+
+object | \ | O:BAG:SYD:(A;;CCDCRC;;;WD)(A;;CCDCLCSWSDRCWDWO;;;SY)(A;;CCDCLCSWSDRCWDWO;;;BA)(A;;CCDCRC;;;RC)
+object | \BaseNamedObjects | O:BAG:SYD:(A;;CCDCLCSWRC;;;WD)(A;;DC;;;RC)(A;;CCDCLCSWSDRCWDWO;;;S-1-5-90-0-0)(A;;CCDCLCSWSDRCWDWO;;;SY)S:AI(ML;;NW;;;LW)
+object | \BaseNamedObjects\CfProgressEvent | O:@UG:@ND:P(A;;0x1f0003;;;SY)(A;;0x120001;;;AU)
+object | \Sessions\1\BaseNamedObjects | O:BAG:SYD:(A;;CCDCLCSWSDRCWDWO;;;S-1-5-90-0-1)(A;;CCDCLCSWSDRCWDWO;;;SY)(A;OICIIO;GA;;;SY)(A;OICIIO;GA;;;CO)(A;;CCDCLCSWSDRCWDWO;;;@U)(A;OICIIO;GA;;;@L)(A;;CCDCLCSWRC;;;@L)(A;;CCDCLCSWRC;;;BA)(A;CI;CCDC;;;WD)(A;;DC;;;RC)S:(ML;;NW;;;LW)
+object | \KnownDlls | O:BAG:SYD:(A;;CCDCLCSWSDRCWDWO;;;BA)(A;;CCDCRC;;;WD)(A;;CCDCRC;;;AC)(A;;CCDCRC;;;RC)(A;;CCDCRC;;;@A)
+object | \KnownDlls32 | same
+object | \GLOBAL?? | O:BAG:SYD:(A;;CCDCRC;;;WD)(A;;CCDCLCSWSDRCWDWO;;;SY)(A;OICIIO;GX;;;WD)(A;OICIIO;GA;;;BA)(A;OICIIO;GA;;;SY)(A;OICIIO;GA;;;CO)
+object | \RPC Control | O:BAG:SYD:(A;;CCDCLCSWRC;;;WD)(A;;CCDCLCSWRC;;;RC)(A;;CCDCLCSWSDRCWDWO;;;BA)(A;OICIIO;GXGWGR;;;WD)(A;OICIIO;GXGWGR;;;RC)(A;OICIIO;GA;;;BA)(A;OICIIO;GA;;;CO)S:AI(ML;;NW;;;LW)
+object | \Sessions\1\Windows\WindowStations\WinSta0 | O:BAG:SYD:(A;NP;LCWP;;;@U)(A;OICIIO;GXGWGRGA;;;@L)(A;NP;0xf037f;;;@L)(A;NP;0x20363;;;S-1-5-96-0-1)(A;NP;0xf037f;;;S-1-5-90-0-1)(A;OICIIO;GXGWGRGA;;;RC)(A;NP;0xf037f;;;RC)(A;OICIIO;CCDCLCDTLOGX;;;BA)(A;NP;DCLCWPDTCRRC;;;BA)(A;OICIIO;GXGWGRGA;;;SY)(A;NP;0xf037f;;;SY)(A;OICIIO;GXGR;;;AC)(A;NP;0x20327;;;AC)S:(ML;;NW;;;LW)

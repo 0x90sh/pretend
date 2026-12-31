@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0x7e SYSTEM_THREAD_EXCEPTION_NOT_HANDLED \(0xffffffffc0000005, 0x[0-9a-f]+, 0x[0-9a-f]+, 0x[0-9a-f]+\) at trap\.sys.*

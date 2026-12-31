@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check (0xa IRQL_NOT_LESS_OR_EQUAL|0xb8 ATTEMPTED_SWITCH_FROM_DPC) .* at trap\.sys.*

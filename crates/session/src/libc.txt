@@ -1,0 +1,611 @@
+# Functions of the C library, in the format of win32.txt. Constants and structures starting with LX_ are those of Linux.
+B LX_OPEN i32 O_RDONLY=0,O_WRONLY=1,O_RDWR=2,O_CREAT=40,O_EXCL=80,O_NOCTTY=100,O_TRUNC=200,O_APPEND=400,O_NONBLOCK=800,O_DIRECTORY=10000,O_NOFOLLOW=20000,O_CLOEXEC=80000,O_PATH=200000
+E LX_AT i32 AT_FDCWD=ffffff9c
+B LX_ATFLAGS i32 AT_SYMLINK_NOFOLLOW=100,AT_REMOVEDIR=200,AT_SYMLINK_FOLLOW=400,AT_EMPTY_PATH=1000
+B LX_ACCESS i32 F_OK=0,X_OK=1,W_OK=2,R_OK=4
+B LX_PROT i32 PROT_NONE=0,PROT_READ=1,PROT_WRITE=2,PROT_EXEC=4
+B LX_MAP i32 MAP_SHARED=1,MAP_PRIVATE=2,MAP_FIXED=10,MAP_ANONYMOUS=20,MAP_GROWSDOWN=100,MAP_NORESERVE=4000,MAP_POPULATE=8000,MAP_STACK=20000,MAP_HUGETLB=40000,MAP_FIXED_NOREPLACE=100000
+E LX_PTRACE i32 PTRACE_TRACEME=0,PTRACE_PEEKTEXT=1,PTRACE_PEEKDATA=2,PTRACE_PEEKUSER=3,PTRACE_POKETEXT=4,PTRACE_POKEDATA=5,PTRACE_POKEUSER=6,PTRACE_CONT=7,PTRACE_KILL=8,PTRACE_SINGLESTEP=9,PTRACE_GETREGS=c,PTRACE_SETREGS=d,PTRACE_ATTACH=10,PTRACE_DETACH=11,PTRACE_SYSCALL=18,PTRACE_SETOPTIONS=4200,PTRACE_GETEVENTMSG=4201,PTRACE_GETSIGINFO=4202,PTRACE_GETREGSET=4204,PTRACE_SETREGSET=4205,PTRACE_SEIZE=4206,PTRACE_INTERRUPT=4207
+E LX_PRCTL i32 PR_SET_PDEATHSIG=1,PR_GET_DUMPABLE=3,PR_SET_DUMPABLE=4,PR_SET_NAME=f,PR_GET_NAME=10,PR_SET_SECCOMP=16,PR_CAPBSET_READ=17,PR_SET_TIMERSLACK=1d,PR_SET_MM=23,PR_SET_CHILD_SUBREAPER=24,PR_SET_NO_NEW_PRIVS=26,PR_GET_NO_NEW_PRIVS=27,PR_SET_PTRACER=59616d61
+E LX_SIG i32 SIGHUP=1,SIGINT=2,SIGQUIT=3,SIGILL=4,SIGTRAP=5,SIGABRT=6,SIGBUS=7,SIGFPE=8,SIGKILL=9,SIGUSR1=a,SIGSEGV=b,SIGUSR2=c,SIGPIPE=d,SIGALRM=e,SIGTERM=f,SIGCHLD=11,SIGCONT=12,SIGSTOP=13,SIGTSTP=14,SIGTTIN=15,SIGTTOU=16,SIGURG=17,SIGXCPU=18,SIGXFSZ=19,SIGVTALRM=1a,SIGPROF=1b,SIGWINCH=1c,SIGIO=1d,SIGSYS=1f
+E LX_CLOCK i32 CLOCK_REALTIME=0,CLOCK_MONOTONIC=1,CLOCK_PROCESS_CPUTIME_ID=2,CLOCK_THREAD_CPUTIME_ID=3,CLOCK_MONOTONIC_RAW=4,CLOCK_REALTIME_COARSE=5,CLOCK_MONOTONIC_COARSE=6,CLOCK_BOOTTIME=7
+E SEEK i32 SEEK_SET=0,SEEK_CUR=1,SEEK_END=2
+E LX_AF i32 AF_UNSPEC=0,AF_UNIX=1,AF_INET=2,AF_INET6=a,AF_NETLINK=10,AF_PACKET=11
+B LX_SOCK i32 SOCK_STREAM=1,SOCK_DGRAM=2,SOCK_RAW=3,SOCK_NONBLOCK=800,SOCK_CLOEXEC=80000
+B LX_MSG i32 MSG_OOB=1,MSG_PEEK=2,MSG_DONTWAIT=40,MSG_WAITALL=100,MSG_NOSIGNAL=4000
+E LX_LEVEL i32 IPPROTO_IP=0,SOL_SOCKET=1,IPPROTO_TCP=6,IPPROTO_IPV6=29
+B LX_DL i32 RTLD_LAZY=1,RTLD_NOW=2,RTLD_NOLOAD=4,RTLD_GLOBAL=100
+E LX_FCNTL i32 F_DUPFD=0,F_GETFD=1,F_SETFD=2,F_GETFL=3,F_SETFL=4,F_GETLK=5,F_SETLK=6,F_SETLKW=7,F_DUPFD_CLOEXEC=406,F_ADD_SEALS=409
+E LX_IOCTL usize TCGETS=5401,TCSETS=5402,TIOCGWINSZ=5413,FIONREAD=541b,FIONBIO=5421,SIOCGIFCONF=8912,SIOCGIFFLAGS=8913,SIOCGIFADDR=8915,SIOCGIFHWADDR=8927
+E LX_EPOLL i32 EPOLL_CTL_ADD=1,EPOLL_CTL_DEL=2,EPOLL_CTL_MOD=3
+E LX_SYSCONF i32 _SC_ARG_MAX=0,_SC_CLK_TCK=2,_SC_OPEN_MAX=4,_SC_PAGESIZE=1e,_SC_NPROCESSORS_CONF=53,_SC_NPROCESSORS_ONLN=54,_SC_PHYS_PAGES=55,_SC_AVPHYS_PAGES=56
+S LX_STAT_X64 st_dev:u64,st_ino:u64,st_nlink:u64,st_mode:mode,st_uid:u32,st_gid:u32,pad:u32,st_rdev:u64,st_size:i64,st_blksize:i64,st_blocks:i64,st_atime:time,atime_ns:u64,st_mtime:time,mtime_ns:u64,st_ctime:time,ctime_ns:u64
+S LX_STAT_64 st_dev:u64,st_ino:u64,st_mode:mode,st_nlink:u32,st_uid:u32,st_gid:u32,st_rdev:u64,pad:u64,st_size:i64,st_blksize:i32,pad2:i32,st_blocks:i64,st_atime:time,atime_ns:u64,st_mtime:time,mtime_ns:u64,st_ctime:time,ctime_ns:u64
+S LX_DIRENT d_ino:u64,d_off:i64,d_reclen:u16,d_type:u8,d_name:[256]i8
+S LX_PASSWD pw_name:&str8,pw_passwd:&str8,pw_uid:u32,pw_gid:u32,pw_gecos:&str8,pw_dir:&str8,pw_shell:&str8
+S LX_UTSNAME sysname:[65]i8,nodename:[65]i8,release:[65]i8,version:[65]i8,machine:[65]i8,domainname:[65]i8
+E LX_RLIMIT i32 RLIMIT_CPU=0,RLIMIT_FSIZE=1,RLIMIT_DATA=2,RLIMIT_STACK=3,RLIMIT_CORE=4,RLIMIT_RSS=5,RLIMIT_NPROC=6,RLIMIT_NOFILE=7,RLIMIT_MEMLOCK=8,RLIMIT_AS=9,RLIMIT_LOCKS=a,RLIMIT_SIGPENDING=b,RLIMIT_MSGQUEUE=c,RLIMIT_NICE=d,RLIMIT_RTPRIO=e,RLIMIT_RTTIME=f
+E LX_AUXV usize AT_PHDR=3,AT_PHENT=4,AT_PHNUM=5,AT_PAGESZ=6,AT_BASE=7,AT_FLAGS=8,AT_ENTRY=9,AT_UID=b,AT_EUID=c,AT_GID=d,AT_EGID=e,AT_PLATFORM=f,AT_HWCAP=10,AT_CLKTCK=11,AT_SECURE=17,AT_RANDOM=19,AT_HWCAP2=1a,AT_EXECFN=1f,AT_SYSINFO_EHDR=21
+S LX_RUSAGE utime_sec:isize,utime_usec:isize,stime_sec:isize,stime_usec:isize,maxrss:isize
+S LX_LIMITS rlim_cur:usize,rlim_max:usize
+S LX_SYSINFO uptime:isize,load1:usize,load5:usize,load15:usize,totalram:usize,freeram:usize,sharedram:usize,bufferram:usize,totalswap:usize,freeswap:usize,procs:u16
+S LX_STATVFS f_bsize:usize,f_frsize:usize,f_blocks:usize,f_bfree:usize,f_bavail:usize,f_files:usize,f_ffree:usize
+S LX_STATFS f_type:usize,f_bsize:usize,f_blocks:usize,f_bfree:usize,f_bavail:usize,f_files:usize,f_ffree:usize
+S LX_TIMESPEC tv_sec:isize,tv_nsec:isize
+S LX_TIMEVAL tv_sec:isize,tv_usec:isize
+S TM tm_sec:i32,tm_min:i32,tm_hour:i32,tm_mday:i32,tm_mon:i32,tm_year:i32,tm_wday:i32,tm_yday:i32,tm_isdst:i32
+E LX_ERRNO i32 EPERM=1,ENOENT=2,ESRCH=3,EINTR=4,EIO=5,ENXIO=6,E2BIG=7,ENOEXEC=8,EBADF=9,ECHILD=a,EAGAIN=b,ENOMEM=c,EACCES=d,EFAULT=e,EBUSY=10,EEXIST=11,EXDEV=12,ENODEV=13,ENOTDIR=14,EISDIR=15,EINVAL=16,ENFILE=17,EMFILE=18,ENOTTY=19,ETXTBSY=1a,EFBIG=1b,ENOSPC=1c,ESPIPE=1d,EROFS=1e,EMLINK=1f,EPIPE=20,EDOM=21,ERANGE=22,ENAMETOOLONG=24,ENOSYS=26,ENOTEMPTY=27,ELOOP=28,ENODATA=3d,EOVERFLOW=4b,ENOTSOCK=58,EDESTADDRREQ=59,EMSGSIZE=5a,EPROTOTYPE=5b,ENOPROTOOPT=5c,EPROTONOSUPPORT=5d,ESOCKTNOSUPPORT=5e,EOPNOTSUPP=5f,EAFNOSUPPORT=61,EADDRINUSE=62,EADDRNOTAVAIL=63,ENETDOWN=64,ENETUNREACH=65,ECONNABORTED=67,ECONNRESET=68,ENOBUFS=69,EISCONN=6a,ENOTCONN=6b,ETOOMANYREFS=6d,ETIMEDOUT=6e,ECONNREFUSED=6f,EHOSTDOWN=70,EHOSTUNREACH=71,EALREADY=72,EINPROGRESS=73
+F strlen c usize text:&str8
+F strnlen c usize text:&str8,size:usize
+F strcmp c i32 a:&str8,b:&str8
+F strncmp c i32 a:&str8,b:&str8,count:usize
+F strcasecmp c i32 a:&str8,b:&str8
+F strncasecmp c i32 a:&str8,b:&str8,count:usize
+F stricmp c i32 a:&str8,b:&str8
+F strnicmp c i32 a:&str8,b:&str8,count:usize
+F strcoll c i32 a:&str8,b:&str8
+F strcpy c void to:*str8,from:&str8
+F strncpy c void to:*str8,from:&str8,count:usize
+F strcpy_s c i32 to:*str8,size:usize,from:&str8
+F strncpy_s c i32 to:*str8,size:usize,from:&str8,count:usize
+F strcat c void to:*str8,from:&str8
+F strncat c void to:*str8,from:&str8,count:usize
+F strcat_s c i32 to:*str8,size:usize,from:&str8
+F strchr c &str8 text:&str8,letter:i32
+F strrchr c &str8 text:&str8,letter:i32
+F strstr c &str8 text:&str8,part:&str8
+F strcasestr c &str8 text:&str8,part:&str8
+F strpbrk c &str8 text:&str8,letters:&str8
+F strspn c usize text:&str8,letters:&str8
+F strcspn c usize text:&str8,letters:&str8
+F strtok c &str8 text:&str8,letters:&str8
+F strtok_r c &str8 text:&str8,letters:&str8,rest:handle
+F strtok_s c &str8 text:&str8,letters:&str8,rest:handle
+F strdup c &str8 text:&str8
+F strndup c &str8 text:&str8,count:usize
+F wcslen c usize text:&str16
+F wcscmp c i32 a:&str16,b:&str16
+F wcsncmp c i32 a:&str16,b:&str16,count:usize
+F wcsicmp c i32 a:&str16,b:&str16
+F wcsnicmp c i32 a:&str16,b:&str16,count:usize
+F wcscpy c void to:*str16,from:&str16
+F wcsncpy c void to:*str16,from:&str16,count:usize
+F wcscpy_s c i32 to:*str16,size:usize,from:&str16
+F wcscat c void to:*str16,from:&str16
+F wcscat_s c i32 to:*str16,size:usize,from:&str16
+F wcschr c &str16 text:&str16,letter:u32
+F wcsrchr c &str16 text:&str16,letter:u32
+F wcsstr c &str16 text:&str16,part:&str16
+F wcstol c i32 text:&str16,rest:handle,base:i32
+F wcstoul c u32 text:&str16,rest:handle,base:i32
+F wtoi c i32 text:&str16
+F wcstombs c usize to:*str8,from:&str16,size:usize
+F mbstowcs c usize to:*str16,from:&str8,size:usize
+F memcpy c void to:*u8,from:&u8,size:usize
+F memmove c void to:*u8,from:&u8,size:usize
+F memcpy_s c i32 to:*u8,tosize:usize,from:&u8,size:usize
+F memset c void to:*void,value:i32,size:usize
+F memcmp c i32 a:&u8,b:&u8,size:usize
+F memicmp c i32 a:&u8,b:&u8,size:usize
+F bcmp c i32 a:&u8,b:&u8,size:usize
+F memchr c handle data:&u8,value:i32,size:usize
+F memmem c handle data:&u8,size:usize,part:&u8,partsize:usize
+F bzero c void to:*void,size:usize
+F malloc c handle size:usize
+F calloc c handle count:usize,size:usize
+F realloc c handle old:handle,size:usize
+F free c void memory:handle
+F aligned_alloc c handle alignment:usize,size:usize
+F posix_memalign c i32 memory:*handle,alignment:usize,size:usize
+F atoi c i32 text:&str8
+F atol c long text:&str8
+F atoll c i64 text:&str8
+F atof c f64 text:&str8
+F strtol c long text:&str8,rest:handle,base:i32
+F strtoul c ulong text:&str8,rest:handle,base:i32
+F strtoll c i64 text:&str8,rest:handle,base:i32
+F strtoull c u64 text:&str8,rest:handle,base:i32
+F strtod c f64 text:&str8,rest:handle
+F itoa c &str8 value:i32,to:*str8,base:i32
+F abs c i32 value:i32
+F rand c i32
+F srand c void seed:u32
+F random c isize
+F srandom c void seed:u32
+F getrandom c isize buffer:*u8,size:usize,flags:u32
+F toupper c i32 letter:i32
+F tolower c i32 letter:i32
+F isdigit c i32 letter:i32
+F isalpha c i32 letter:i32
+F isalnum c i32 letter:i32
+F isspace c i32 letter:i32
+F isupper c i32 letter:i32
+F islower c i32 letter:i32
+F isxdigit c i32 letter:i32
+F isprint c i32 letter:i32
+F puts c i32 text:&str8
+F putchar c i32 letter:i32
+F putc c i32 letter:i32,file:handle
+F fputc c i32 letter:i32,file:handle
+F fputs c i32 text:&str8,file:handle
+F putws c i32 text:&str16
+F getchar c i32
+F getc c i32 file:handle
+F fgetc c i32 file:handle
+F gets c &str8 to:*str8
+F gets_s c &str8 to:*str8,size:usize
+F fgets c handle to:*str8,size:i32,file:handle
+F fgetws c handle to:*str16,size:i32,file:handle
+F getline c isize line:handle,size:*usize,file:handle
+F printf c i32 format:&str8,...
+F wprintf c i32 format:&str16,...
+F fprintf c i32 file:handle,format:&str8,...
+F sprintf c i32 to:*str8,format:&str8,...
+F snprintf c i32 to:*str8,size:usize,format:&str8,...
+F dprintf c i32 fd:i32,format:&str8,...
+F syslog c void priority:i32,format:&str8,...
+F wsprintfA c i32 to:*str8,format:&str8,...
+F wsprintfW c i32 to:*str16,format:&str16,...
+F printf_chk c i32 flag:i32,format:&str8,...
+F fprintf_chk c i32 file:handle,flag:i32,format:&str8,...
+F sprintf_chk c i32 to:*str8,flag:i32,room:usize,format:&str8,...
+F snprintf_chk c i32 to:*str8,size:usize,flag:i32,room:usize,format:&str8,...
+F scanf c i32 format:&str8,...
+F fscanf c i32 file:handle,format:&str8,...
+F sscanf c i32 text:&str8,format:&str8,...
+F isoc99_scanf c i32 format:&str8,...
+F isoc99_fscanf c i32 file:handle,format:&str8,...
+F isoc99_sscanf c i32 text:&str8,format:&str8,...
+F isoc23_scanf c i32 format:&str8,...
+F isoc23_sscanf c i32 text:&str8,format:&str8,...
+F isoc23_strtol c long text:&str8,rest:handle,base:i32
+F isoc23_strtoul c ulong text:&str8,rest:handle,base:i32
+F fopen c handle path:&str8,mode:&str8
+F wfopen c handle path:&str16,mode:&str16
+F fopen_s c i32 file:*handle,path:&str8,mode:&str8
+F fclose c i32 file:handle
+F fread c usize buffer:*u8,size:usize,count:usize,file:handle
+F fwrite c usize buffer:&u8,size:usize,count:usize,file:handle
+F fseek c i32 file:handle,offset:long,from:SEEK
+F ftell c long file:handle
+F rewind c void file:handle
+F fflush c i32 file:handle
+F feof c i32 file:handle
+F ferror c i32 file:handle
+F fileno c i32 file:handle
+F setvbuf c i32 file:handle,buffer:handle,mode:i32,size:usize
+F open c i32 path:&str8,flags:LX_OPEN,mode:mode
+F open64 c i32 path:&str8,flags:LX_OPEN,mode:mode
+F openat c i32 folder:LX_AT,path:&str8,flags:LX_OPEN,mode:mode
+F close c i32 fd:i32
+F read c isize fd:i32,buffer:*u8,size:usize
+F write c isize fd:i32,buffer:&u8,size:usize
+F lseek c i64 fd:i32,offset:i64,from:SEEK
+F pread c isize fd:i32,buffer:*u8,size:usize,offset:i64
+F pwrite c isize fd:i32,buffer:&u8,size:usize,offset:i64
+F stat c i32 path:&str8,stat:*LX_STAT
+F lstat c i32 path:&str8,stat:*LX_STAT
+F fstat c i32 fd:i32,stat:*LX_STAT
+F access c i32 path:&str8,mode:LX_ACCESS
+F unlink c i32 path:&str8
+F remove c i32 path:&str8
+F rename c i32 from:&str8,to:&str8
+F mkdir c i32 path:&str8,mode:mode
+F rmdir c i32 path:&str8
+F chdir c i32 path:&str8
+F getcwd c handle to:*str8,size:usize
+F readlink c isize path:&str8,buffer:*u8,size:usize
+F realpath c &str8 path:&str8,to:handle
+F opendir c handle path:&str8
+F readdir c &LX_DIRENT folder:handle
+F closedir c i32 folder:handle
+F dup c i32 fd:i32
+F dup2 c i32 fd:i32,to:i32
+F pipe c i32 fds:*[2]i32
+F ioctl c i32 fd:i32,request:LX_IOCTL,argument:handle
+F fcntl c i32 fd:i32,command:LX_FCNTL,argument:usize
+F mmap c handle address:handle,size:usize,protect:LX_PROT,flags:LX_MAP,fd:i32,offset:i64
+F munmap c i32 address:handle,size:usize
+F mprotect c i32 address:handle,size:usize,protect:LX_PROT
+F getenv c &str8 name:&str8
+F secure_getenv c &str8 name:&str8
+F setenv c i32 name:&str8,value:&str8,replace:i32
+F putenv c i32 text:&str8
+F system c i32 command:&str8
+F popen c handle command:&str8,mode:&str8
+F pclose c i32 file:handle
+F exit c void code:i32
+F abort c void
+F atexit c i32 function:code
+F fork c i32
+F execve c i32 path:&str8,arguments:handle,environment:handle
+F execvp c i32 path:&str8,arguments:handle
+F waitpid c i32 pid:i32,status:*i32,options:i32
+F kill c i32 pid:i32,signal:LX_SIG
+F raise c i32 signal:LX_SIG
+F signal c handle signal:LX_SIG,handler:code
+F sigaction c i32 signal:LX_SIG,new:handle,old:handle
+F ptrace c isize request:LX_PTRACE,pid:i32,address:handle,data:usize
+F prctl c i32 option:LX_PRCTL,a:usize,b:usize
+F getpid c i32
+F getppid c i32
+F getuid c u32
+F geteuid c u32
+F getgid c u32
+F setuid c i32 id:u32
+F sleep c u32 seconds:u32
+F usleep c i32 microseconds:u32
+F nanosleep c i32 time:&LX_TIMESPEC,rest:*LX_TIMESPEC
+F time c i64 to:*i64
+F clock c long
+F gettimeofday c i32 time:*LX_TIMEVAL,zone:handle
+F clock_gettime c i32 clock:LX_CLOCK,time:*LX_TIMESPEC
+F localtime c &TM time:&time
+F gmtime c &TM time:&time
+F strftime c usize to:*str8,size:usize,format:&str8,time:&TM
+F socket c i32 family:LX_AF,type:LX_SOCK,protocol:i32
+F connect c i32 socket:i32,address:&SOCKADDR,size:i32
+F bind c i32 socket:i32,address:&SOCKADDR,size:i32
+F listen c i32 socket:i32,waiting:i32
+F accept c i32 socket:i32,address:*SOCKADDR,size:handle
+F send c isize socket:i32,buffer:&u8,size:usize,flags:LX_MSG
+F recv c isize socket:i32,buffer:*u8,size:usize,flags:LX_MSG
+F sendto c isize socket:i32,buffer:&u8,size:usize,flags:LX_MSG,address:&SOCKADDR
+F recvfrom c isize socket:i32,buffer:*u8,size:usize,flags:LX_MSG,address:*SOCKADDR
+F setsockopt c i32 socket:i32,level:LX_LEVEL,option:i32,value:&u32,size:i32
+F shutdown c i32 socket:i32,how:i32
+F getaddrinfo c i32 host:&str8,service:&str8,hints:handle,result:*handle
+F gethostbyname c handle host:&str8
+F inet_addr c u32 text:&str8
+F inet_pton c i32 family:LX_AF,text:&str8,to:*IN_ADDR
+F htons c u16 port:u16
+F htonl c u32 number:u32
+F poll c i32 list:handle,count:usize,milliseconds:i32
+F select c i32 count:i32,read:handle,write:handle,error:handle,time:handle
+F pthread_create c i32 thread:*usize,attributes:handle,start:code,argument:handle
+F pthread_join c i32 thread:usize,result:handle
+F pthread_mutex_init c i32 mutex:handle,attributes:handle
+F pthread_mutex_lock c i32 mutex:handle
+F pthread_mutex_unlock c i32 mutex:handle
+F beginthreadex c usize security:handle,stacksize:u32,start:code,argument:handle,flags:u32,id:*u32
+F dlopen c handle path:&str8,flags:LX_DL
+F dlsym c handle library:handle,name:&str8
+F dlclose c i32 library:handle
+F dlerror c &str8
+F qsort c void list:handle,count:usize,size:usize,compare:code
+F bsearch c handle key:handle,list:handle,count:usize,size:usize,compare:code
+F perror c void text:&str8
+F strerror c &str8 error:LX_ERRNO
+F setlocale c &str8 what:i32,locale:&str8
+F isatty c i32 fd:i32
+F errno_location c handle
+F stack_chk_fail c void
+F openat64 c i32 folder:LX_AT,path:&str8,flags:LX_OPEN,mode:mode
+F creat c i32 path:&str8,mode:mode
+F lseek64 c i64 fd:i32,offset:i64,from:SEEK
+F fseeko c i32 file:handle,offset:i64,from:SEEK
+F ftello c i64 file:handle
+F stat64 c i32 path:&str8,stat:*LX_STAT
+F lstat64 c i32 path:&str8,stat:*LX_STAT
+F fstat64 c i32 fd:i32,stat:*LX_STAT
+F fstatat c i32 folder:LX_AT,path:&str8,stat:*LX_STAT,flags:LX_ATFLAGS
+F fstatat64 c i32 folder:LX_AT,path:&str8,stat:*LX_STAT,flags:LX_ATFLAGS
+F xstat c i32 version:i32,path:&str8,stat:*LX_STAT
+F lxstat c i32 version:i32,path:&str8,stat:*LX_STAT
+F fxstat c i32 version:i32,fd:i32,stat:*LX_STAT
+F faccessat c i32 folder:LX_AT,path:&str8,mode:LX_ACCESS,flags:LX_ATFLAGS
+F unlinkat c i32 folder:LX_AT,path:&str8,flags:LX_ATFLAGS
+F renameat c i32 folder:LX_AT,from:&str8,tofolder:LX_AT,to:&str8
+F chmod c i32 path:&str8,mode:mode
+F fchmod c i32 fd:i32,mode:mode
+F chown c i32 path:&str8,user:u32,group:u32
+F link c i32 from:&str8,to:&str8
+F symlink c i32 target:&str8,path:&str8
+F truncate c i32 path:&str8,size:i64
+F ftruncate c i32 fd:i32,size:i64
+F ftruncate64 c i32 fd:i32,size:i64
+F umask c mode mode:mode
+F flock c i32 fd:i32,how:i32
+F fsync c i32 fd:i32
+F sendfile c isize to:i32,from:i32,offset:*i64,size:usize
+F memfd_create c i32 name:&str8,flags:u32
+F shm_open c i32 name:&str8,flags:LX_OPEN,mode:mode
+F mkstemp c i32 name:&str8
+F mkdtemp c &str8 name:&str8
+F tmpfile c handle
+F fdopen c handle fd:i32,mode:&str8
+F freopen c handle path:&str8,mode:&str8,file:handle
+F readdir64 c &LX_DIRENT folder:handle
+F scandir c i32 path:&str8,list:*handle,filter:code,compare:code
+F nftw c i32 path:&str8,function:code,depth:i32,flags:i32
+F glob c i32 pattern:&str8,flags:i32,error:code,list:handle
+F fnmatch c i32 pattern:&str8,text:&str8,flags:i32
+F dirname c &str8 path:&str8
+F basename c &str8 path:&str8
+F get_current_dir_name c &str8
+F pipe2 c i32 fds:*[2]i32,flags:LX_OPEN
+F dup3 c i32 fd:i32,to:i32,flags:LX_OPEN
+F fcntl64 c i32 fd:i32,command:LX_FCNTL,argument:usize
+F ttyname c &str8 fd:i32
+F tcgetattr c i32 fd:i32,settings:handle
+F tcsetattr c i32 fd:i32,when:i32,settings:handle
+F getpass c &str8 prompt:&str8
+F mmap64 c handle address:handle,size:usize,protect:LX_PROT,flags:LX_MAP,fd:i32,offset:i64
+F msync c i32 address:handle,size:usize,flags:i32
+F madvise c i32 address:handle,size:usize,advice:i32
+F mlock c i32 address:handle,size:usize
+F unsetenv c i32 name:&str8
+F clearenv c i32
+F quick_exit c void code:i32
+F vfork c i32
+F execv c i32 path:&str8,arguments:handle
+F execl c i32 path:&str8,name:&str8
+F execlp c i32 path:&str8,name:&str8
+F fexecve c i32 fd:i32,arguments:handle,environment:handle
+F posix_spawn c i32 pid:*i32,path:&str8,actions:handle,attributes:handle,arguments:handle,environment:handle
+F posix_spawnp c i32 pid:*i32,path:&str8,actions:handle,attributes:handle,arguments:handle,environment:handle
+F wait c i32 status:*i32
+F wait4 c i32 pid:i32,status:*i32,options:i32,usage:handle
+F killpg c i32 group:i32,signal:LX_SIG
+F sigprocmask c i32 how:i32,set:handle,old:handle
+F sigemptyset c i32 set:handle
+F sigfillset c i32 set:handle
+F sigaddset c i32 set:handle,signal:LX_SIG
+F pause c i32
+F alarm c u32 seconds:u32
+F setitimer c i32 which:i32,time:handle,old:handle
+F strsignal c &str8 signal:LX_SIG
+F syscall c isize number:i32,a:usize,b:usize,c:usize
+F gettid c i32
+F getpgid c i32 pid:i32
+F setpgid c i32 pid:i32,group:i32
+F setsid c i32
+F getsid c i32 pid:i32
+F getegid c u32
+F seteuid c i32 id:u32
+F setgid c i32 id:u32
+F setegid c i32 id:u32
+F setreuid c i32 real:u32,effective:u32
+F setresuid c i32 real:u32,effective:u32,saved:u32
+F setgroups c i32 count:usize,groups:handle
+F getpwuid c &LX_PASSWD id:u32
+F getpwnam c &LX_PASSWD name:&str8
+F getlogin c &str8
+F crypt c &str8 word:&str8,salt:&str8
+F gethostname c i32 to:*str8,size:usize
+F sethostname c i32 name:&str8,size:usize
+F uname c i32 name:*LX_UTSNAME
+F statvfs c i32 path:&str8,info:*LX_STATVFS
+F fstatvfs c i32 fd:i32,info:*LX_STATVFS
+F statfs c i32 path:&str8,info:*LX_STATFS
+F fstatfs c i32 fd:i32,info:*LX_STATFS
+F sysinfo c i32 info:*LX_SYSINFO
+F sysconf c long name:LX_SYSCONF
+F getpagesize c i32
+F get_nprocs c i32
+F getauxval c usize kind:LX_AUXV
+F getrlimit c i32 what:LX_RLIMIT,limit:*LX_LIMITS
+F getrlimit64 c i32 what:LX_RLIMIT,limit:*LX_LIMITS
+F prlimit c i32 pid:i32,what:LX_RLIMIT,new:&LX_LIMITS,old:*LX_LIMITS
+F setrlimit c i32 what:LX_RLIMIT,limit:&LX_LIMITS
+F getrusage c i32 who:i32,usage:*LX_RUSAGE
+F nice c i32 by:i32
+F getpriority c i32 which:i32,who:u32
+F sched_yield c i32
+F sched_setaffinity c i32 pid:i32,size:usize,set:handle
+F sched_getaffinity c i32 pid:i32,size:usize,set:*usize
+F personality c i32 how:u32
+F chroot c i32 path:&str8
+F mount c i32 source:&str8,target:&str8,kind:&str8,flags:usize,data:handle
+F umount c i32 target:&str8
+F unshare c i32 flags:u32
+F setns c i32 fd:i32,kind:i32
+F reboot c i32 command:u32
+F daemon c i32 stayinfolder:i32,keepoutput:i32
+F clock_nanosleep c i32 clock:LX_CLOCK,flags:i32,time:&LX_TIMESPEC,rest:*LX_TIMESPEC
+F clock_getres c i32 clock:LX_CLOCK,time:*LX_TIMESPEC
+F time64 c i64 to:*i64
+F difftime c f64 a:i64,b:i64
+F localtime64 c &TM time:&time
+F gmtime64 c &TM time:&time
+F localtime_r c handle time:&time,to:*TM
+F gmtime_r c handle time:&time,to:*TM
+F localtime_s c i32 to:*TM,time:&time
+F gmtime_s c i32 to:*TM,time:&time
+F mktime c time time:&TM
+F timegm c i64 time:&TM
+F strptime c &str8 text:&str8,format:&str8,time:*TM
+F asctime c &str8 time:&TM
+F ctime c &str8 time:&time
+F tzset c void
+F socketpair c i32 family:LX_AF,type:LX_SOCK,protocol:i32,fds:*[2]i32
+F accept4 c i32 socket:i32,address:*SOCKADDR,size:handle,flags:LX_SOCK
+F getsockname c i32 socket:i32,address:*SOCKADDR,size:handle
+F getpeername c i32 socket:i32,address:*SOCKADDR,size:handle
+F sendmsg c isize socket:i32,message:handle,flags:LX_MSG
+F recvmsg c isize socket:i32,message:handle,flags:LX_MSG
+F getsockopt c i32 socket:i32,level:LX_LEVEL,option:i32,value:*u32,size:handle
+F freeaddrinfo c void list:handle
+F gai_strerror c &str8 error:i32
+F getnameinfo c i32 address:&SOCKADDR,addresssize:i32,host:*str8,hostsize:i32,service:*str8,servicesize:i32,flags:i32
+F inet_ntoa c &str8 address:u32
+F inet_aton c i32 text:&str8,to:*IN_ADDR
+F inet_ntop c &str8 family:LX_AF,address:handle,to:*str8,size:i32
+F ntohs c u16 port:u16
+F ntohl c u32 number:u32
+F if_nametoindex c u32 name:&str8
+F getifaddrs c i32 list:*handle
+F epoll_create c i32 size:i32
+F epoll_create1 c i32 flags:i32
+F epoll_ctl c i32 epoll:i32,what:LX_EPOLL,fd:i32,event:handle
+F epoll_wait c i32 epoll:i32,events:handle,count:i32,milliseconds:i32
+F eventfd c i32 start:u32,flags:i32
+F timerfd_create c i32 clock:LX_CLOCK,flags:i32
+F inotify_init c i32
+F inotify_add_watch c i32 inotify:i32,path:&str8,mask:u32
+F pthread_exit c void result:handle
+F pthread_self c usize
+F pthread_detach c i32 thread:usize
+F pthread_kill c i32 thread:usize,signal:LX_SIG
+F pthread_cancel c i32 thread:usize
+F pthread_once c i32 once:handle,function:code
+F pthread_key_create c i32 key:*u32,free:code
+F pthread_getspecific c handle key:u32
+F pthread_setspecific c i32 key:u32,value:handle
+F pthread_cond_init c i32 condition:handle,attributes:handle
+F pthread_cond_wait c i32 condition:handle,mutex:handle
+F pthread_cond_signal c i32 condition:handle
+F pthread_cond_broadcast c i32 condition:handle
+F pthread_rwlock_rdlock c i32 lock:handle
+F pthread_rwlock_wrlock c i32 lock:handle
+F pthread_rwlock_unlock c i32 lock:handle
+F sem_init c i32 semaphore:handle,shared:i32,value:u32
+F sem_open c handle name:&str8,flags:LX_OPEN
+F sem_wait c i32 semaphore:handle
+F sem_post c i32 semaphore:handle
+F shmget c i32 key:i32,size:usize,flags:i32
+F shmat c handle id:i32,address:handle,flags:i32
+F semget c i32 key:i32,count:i32,flags:i32
+F dlmopen c handle space:usize,path:&str8,flags:LX_DL
+F dlvsym c handle library:handle,name:&str8,version:&str8
+F dladdr c i32 address:handle,info:handle
+F dl_iterate_phdr c i32 function:code,data:handle
+F strsep c &str8 text:handle,letters:&str8
+F stpcpy c void to:*str8,from:&str8
+F strlcpy c usize to:*str8,from:&str8,size:usize
+F strlcat c usize to:*str8,from:&str8,size:usize
+F strverscmp c i32 a:&str8,b:&str8
+F strxfrm c usize to:*str8,from:&str8,size:usize
+F strerror_r c &str8 error:LX_ERRNO,to:*str8,size:usize
+F memrchr c handle data:&u8,value:i32,size:usize
+F rawmemchr c handle data:handle,value:i32
+F memccpy c handle to:*u8,from:&u8,letter:i32,size:usize
+F mempcpy c void to:*u8,from:&u8,size:usize
+F explicit_bzero c void to:*void,size:usize
+F strtof c f32 text:&str8,rest:handle
+F strtoimax c i64 text:&str8,rest:handle,base:i32
+F strtoumax c u64 text:&str8,rest:handle,base:i32
+F reallocarray c handle old:handle,count:usize,size:usize
+F malloc_usable_size c usize memory:handle
+F rand_r c i32 seed:*u32
+F rand_s c i32 number:*u32
+F drand48 c f64
+F arc4random c u32
+F getentropy c i32 buffer:*u8,size:usize
+F nl_langinfo c &str8 item:i32
+F iconv_open c handle to:&str8,from:&str8
+F gettext c &str8 text:&str8
+F dcgettext c &str8 domain:&str8,text:&str8,what:i32
+F ungetc c i32 letter:i32,file:handle
+F getdelim c isize line:handle,size:*usize,end:i32,file:handle
+F vprintf c i32 format:&str8,values:va_list
+F vfprintf c i32 file:handle,format:&str8,values:va_list
+F vsprintf c i32 to:*str8,format:&str8,values:va_list
+F vsnprintf c i32 to:*str8,size:usize,format:&str8,values:va_list
+F asprintf c i32 to:handle,format:&str8,...
+F getopt c i32 count:i32,arguments:handle,letters:&str8
+F getopt_long c i32 count:i32,arguments:handle,letters:&str8,names:handle,index:*i32
+F regcomp c i32 regex:handle,pattern:&str8,flags:i32
+F regexec c i32 regex:handle,text:&str8,count:usize,matches:handle,flags:i32
+F setjmp c i32 place:handle
+F longjmp c void place:handle,value:i32
+F assert_fail c void text:&str8,file:&str8,line:u32,function:&str8
+F ctype_b_loc c handle
+F fgets_chk c handle to:*str8,room:usize,size:i32,file:handle
+F read_chk c isize fd:i32,buffer:*u8,size:usize,room:usize
+F memcpy_chk c void to:*u8,from:&u8,size:usize,room:usize
+F memset_chk c void to:*void,value:i32,size:usize,room:usize
+F strcpy_chk c void to:*str8,from:&str8,room:usize
+F strncpy_chk c void to:*str8,from:&str8,count:usize,room:usize
+F strcat_chk c void to:*str8,from:&str8,room:usize
+F kbhit c i32
+F getch c i32
+F sin c f64 value:f64
+F sinf c f32 value:f32
+F cos c f64 value:f64
+F cosf c f32 value:f32
+F tan c f64 value:f64
+F tanf c f32 value:f32
+F asin c f64 value:f64
+F asinf c f32 value:f32
+F acos c f64 value:f64
+F acosf c f32 value:f32
+F atan c f64 value:f64
+F atanf c f32 value:f32
+F sinh c f64 value:f64
+F sinhf c f32 value:f32
+F cosh c f64 value:f64
+F coshf c f32 value:f32
+F tanh c f64 value:f64
+F tanhf c f32 value:f32
+F exp c f64 value:f64
+F expf c f32 value:f32
+F exp2 c f64 value:f64
+F exp2f c f32 value:f32
+F expm1 c f64 value:f64
+F expm1f c f32 value:f32
+F log c f64 value:f64
+F logf c f32 value:f32
+F log2 c f64 value:f64
+F log2f c f32 value:f32
+F log10 c f64 value:f64
+F log10f c f32 value:f32
+F log1p c f64 value:f64
+F log1pf c f32 value:f32
+F sqrt c f64 value:f64
+F sqrtf c f32 value:f32
+F cbrt c f64 value:f64
+F cbrtf c f32 value:f32
+F floor c f64 value:f64
+F floorf c f32 value:f32
+F ceil c f64 value:f64
+F ceilf c f32 value:f32
+F round c f64 value:f64
+F roundf c f32 value:f32
+F trunc c f64 value:f64
+F truncf c f32 value:f32
+F rint c f64 value:f64
+F rintf c f32 value:f32
+F nearbyint c f64 value:f64
+F nearbyintf c f32 value:f32
+F fabs c f64 value:f64
+F fabsf c f32 value:f32
+F erf c f64 value:f64
+F erff c f32 value:f32
+F tgamma c f64 value:f64
+F tgammaf c f32 value:f32
+F lgamma c f64 value:f64
+F lgammaf c f32 value:f32
+F pow c f64 a:f64,b:f64
+F powf c f32 a:f32,b:f32
+F fmod c f64 a:f64,b:f64
+F fmodf c f32 a:f32,b:f32
+F atan2 c f64 a:f64,b:f64
+F atan2f c f32 a:f32,b:f32
+F hypot c f64 a:f64,b:f64
+F hypotf c f32 a:f32,b:f32
+F fmin c f64 a:f64,b:f64
+F fminf c f32 a:f32,b:f32
+F fmax c f64 a:f64,b:f64
+F fmaxf c f32 a:f32,b:f32
+F remainder c f64 a:f64,b:f64
+F remainderf c f32 a:f32,b:f32
+F copysign c f64 a:f64,b:f64
+F copysignf c f32 a:f32,b:f32
+F ldexp c f64 value:f64,power:i32
+F modf c f64 value:f64,whole:*f64
+F frexp c f64 value:f64,power:*i32
+F vprintf_chk c i32 flag:i32,format:&str8,values:va_list
+F vfprintf_chk c i32 file:handle,flag:i32,format:&str8,values:va_list
+F vsnprintf_chk c i32 to:*str8,size:usize,flag:i32,room:usize,format:&str8,values:va_list
+F acrt_iob_func c handle number:u32
+F stdio_common_vfprintf c i32 options:u64,file:handle,format:&str8,locale:handle,values:va_list
+F stdio_common_vfprintf_s c i32 options:u64,file:handle,format:&str8,locale:handle,values:va_list
+F stdio_common_vfwprintf c i32 options:u64,file:handle,format:&str16,locale:handle,values:va_list
+F stdio_common_vsprintf c i32 options:u64,to:*str8,size:usize,format:&str8,locale:handle,values:va_list
+F stdio_common_vsprintf_s c i32 options:u64,to:*str8,size:usize,format:&str8,locale:handle,values:va_list
+F stdio_common_vsnprintf_s c i32 options:u64,to:*str8,size:usize,most:usize,format:&str8,locale:handle,values:va_list
+F stdio_common_vswprintf c i32 options:u64,to:*str16,size:usize,format:&str16,locale:handle,values:va_list
+F stdio_common_vswprintf_s c i32 options:u64,to:*str16,size:usize,format:&str16,locale:handle,values:va_list
+F stdio_common_vsscanf c i32 options:u64,text:&str8,size:usize,format:&str8,locale:handle,places:va_list
+F stdio_common_vfscanf c i32 options:u64,file:handle,format:&str8,locale:handle,places:va_list

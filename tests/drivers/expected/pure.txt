@@ -1,0 +1,32 @@
+compare 1 0
+equal 1 prefix 1
+ansi Hello World
+upper HELLO WORLD
+number 31
+guid {12345678-1234-5678-9abc-def012345678}
+format 0042|ab   |beef
+hash 32a8d484
+time 2022-11-24 12:26:38
+bits 20 set, clear run at 30, next at 30
+~random [0-9a-f]+
+compare memory 3
+crc e3069283
+tree 50 elements, sum 40425
+tree empty 1
+spin irql 2 old 0 lock 1
+queued irql 2 held 1
+irql 0 lock 0
+list 2
+lookaside same 1
+rundown 1
+rundown after 0
+ace 0
+acl 1 1, 240 bytes, valid 1
+sid 16 bytes
+process 4 System, id again 4
+system 1, thread is of it 1
+type 1 1
+mode 0, time 156250
+apcs off 1
+apcs off 0
+pure.sys: waits: no driver has anything to do: pure is unloaded

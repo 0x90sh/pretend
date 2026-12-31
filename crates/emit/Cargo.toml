@@ -1,0 +1,18 @@
+[package]
+name = "pretend-emit"
+description = "Machine code for functions in static single assignment form"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-ssa = { path = "../ssa" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "encoder", "block_encoder", "nasm", "instr_info", "op_code_info"] }
+pretend-core = { path = "../core" }
+regalloc2 = { version = "0.15", default-features = false }
+
+[dev-dependencies]
+pretend-bare = { path = "../bare" }
+pretend-recover = { path = "../recover" }

@@ -1,0 +1,5 @@
+value: 0x3
+~mov \[r\w+\+0x38\],r\w+: 8 bytes at ADDRESS from r\w+ = 0x3
+~mov \w+,\[r\w+\+0x10\]: r\w+ from 4 bytes at ADDRESS = 0x3
+?: the system
+~stops: reached +write to ADDRESS, the instruction before ADDRESS hello\.sys\+0x\w+

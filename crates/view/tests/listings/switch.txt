@@ -1,0 +1,44 @@
+--- function
+func 0x140001000 64 ?
+abi (rcx: i32, rdx: i32) -> (rax: i32) keeps f0e8 ffc0
+b0(v0: i32, v1: i32) @0x140001000
+  switch v0 0x1: b1() 0x2: b2(v1) 0x3: b3() 0x4: b3() 0x61: b5() else b4()
+b1() @0x140001010
+  v2: i32 = con 0x5
+  v3: i32 = add v1 v2
+  jump b2(v3)
+b2(v4: i32) @0x140001020
+  v5: i32 = con 0x3
+  v6: i32 = mul v4 v5
+  jump b6(v6)
+b3() @0x140001030
+  v7: i64 = image 0x140010000
+  v8: i32 = store v7 v1
+  jump b6(v1)
+b4() @0x140001040
+  v9: i32 = con 0xffffffff
+  ret v9
+b5() @0x140001050
+  v10 = call import 0x140003000 sp -0x28 () -> () keeps f0e8 ffc0 reads writes stops
+  stop
+b6(v11: i32) @0x140001060
+  v12: i32 = xor v11 v0
+  ret v12
+--- view
+            extern u32 g_140010000;
+140001000   u32 sub_140001000(u32 a1, u32 a2) {
+140001000       switch (a1) {
+                case 1:
+140001010           a2 += 5;
+                case 2:
+140001020           a2 *= 3;
+140001060           return a2 ^ a1;
+                case 3: case 4:
+140001030           g_140010000 = a2;
+140001060           return a2 ^ a1;
+                case 97:
+140001050           sub_140003000(); // does not return
+                default:
+140001040           return -1;
+                }
+            }

@@ -1,0 +1,84 @@
+the start: room above 1, functions of the kernel 5
+pool 25 of 25
+timer 0
+, itself 1, context 0000000000001234
+large stack 0, right 1, way back 2
+, too large c00000f1
+in a DPC: limits right 1, way back 2, exception c000003e
+each processor 1, one is first 1 1
+processors told 1
+callback nobody made c0000034
+, of the system 0
+bugcheck callback 1, again 0, gone 1
+below 4 GB 1, in one row 1
+pages of a list 1 1, their bytes 1
+walk 1, by the system 1, other process 0
+dump header 0, 2000 bytes, PAGEDU64, tables 1, ranges 3, pages 1
+block for debuggers 1, hidden 1
+points abc ab -0007 -0007 05  |
+clock of programs 1
+numbered locks 17, the last in the kernel 1
+tables found 1 time
+page: led to by its entry 1, used 1, state 6
+, its table 1
+, the highest table is its own 1
+invalid 1, kept 1, back 1 1, entry valid 1
+type 0
+, object 0
+handle 0, second 0, 
+by its type 0 1, by another c0000024
+one handle is closed
+object ends, right 1
+written 0
+value List type 1, 8 bytes: one
+value List type 1, 8 bytes: two
+value List type 1, 12 bytes: three
+all of them 0, back at the top 1
+5000 empty lists 0
+priority 8, further up 0, then 2
+, now 7
+, at last 8
+breakpoint 80000003, context at it 1
+int 2dh 80000003
+bound callback 1, checked build 0, disks 1
+lower device c0000010, its routine saw the same 1
+window of 100000 bytes
+link 0
+, again c0000035
+, over a drive c0000035
+, gone 0
+file closed, cleanup 1 close 1
+, then 1 1
+file closed, cleanup 2 close 1
+, still of its device 1
+, then 2 2
+handle from the file 0, cleanup 3
+, then 4, close 2, still of its device 1
+handle from the file 0, cleanup 4
+, then 5, close 2, still of its device 1
+given back, cleanup 5 close 3
+uses of the device 0
+file by its object 0 0, 18 bytes, same 1
+, too small c0000004
+, its size 0 1
+section 0, view 0
+, an image 1, whole 1, gone 0
+, without a file c0000008
+closed 0
+functions of others in the kernel: 1, all there 1, none its own 1, integrity 1
+signature 0, digest 32 bytes, kind 800c
+secure boot 0: 1, 1 bytes, attributes 6
+, system information 0: 1 1
+no such variable c0000100
+, cycles of a process 1
+, no manifest c0eb0006
+, firmware 2, session of the system 0
+found in the list 1
+it answers 0
+, chance 0 1
+logs 0
+log file 0, 8 bytes
+, back 0 written
+debugger c0000022
+the end: room above 1, functions of the kernel 4
+~edges\.sys: waits: no driver has anything to do: edges is unloaded.*

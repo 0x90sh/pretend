@@ -1,0 +1,254 @@
+# Constant files below /proc and /sys: mode, path, content.
+444 /proc/filesystems nodev\tsysfs\nnodev\ttmpfs\nnodev\tbdev\nnodev\tproc\nnodev\tcgroup\nnodev\tcgroup2\nnodev\tcpuset\nnodev\tdevtmpfs\nnodev\tconfigfs\nnodev\tdebugfs\nnodev\ttracefs\nnodev\tsecurityfs\nnodev\tsockfs\nnodev\tbpf\nnodev\tpipefs\nnodev\tramfs\nnodev\thugetlbfs\nnodev\tdevpts\n\text3\n\text2\n\text4\n\tsquashfs\n\tvfat\nnodev\tecryptfs\n\tfuseblk\nnodev\tfuse\nnodev\tfusectl\nnodev\tefivarfs\nnodev\tmqueue\nnodev\tpstore\nnodev\tautofs\nnodev\tbinfmt_misc\n
+444 /proc/devices Character devices:\n  1 mem\n  4 /dev/vc/0\n  4 tty\n  4 ttyS\n  5 /dev/tty\n  5 /dev/console\n  5 /dev/ptmx\n  7 vcs\n 10 misc\n 13 input\n 21 sg\n 29 fb\n 81 video4linux\n 89 i2c\n116 alsa\n128 ptm\n136 pts\n180 usb\n189 usb_device\n226 drm\n240 hidraw\n248 rtc\n\nBlock devices:\n  7 loop\n  8 sd\n  9 md\n 11 sr\n 65 sd\n253 device-mapper\n254 mdp\n259 blkext\n
+444 /proc/partitions major minor  #blocks  name\n\n   8        0  500107608 sda\n   8        1       1024 sda1\n   8        2     524288 sda2\n   8        3  499580928 sda3\n
+444 /proc/diskstats    8       0 sda 41822 12904 3104226 9120 22017 31944 1702650 30312 0 21488 41020 0 0 0 0 1920 1588\n   8       1 sda1 61 0 8480 14 0 0 0 0 0 20 14 0 0 0 0 0 0\n   8       2 sda2 184 1022 14470 46 2 0 2 0 0 52 46 0 0 0 0 0 0\n   8       3 sda3 41488 11882 3075180 9052 22015 31944 1702648 30312 0 21460 39364 0 0 0 0 0 0\n
+444 /proc/swaps Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/swap.img                               file\t\t4194300\t\t0\t\t-2\n
+444 /proc/cmdline BOOT_IMAGE=/boot/vmlinuz-6.8.0-52-generic root=UUID=2f6c51d0-6b7e-4c55-9e0e-41c7b0a5d3f8 ro quiet splash vt.handoff=7\n
+444 /proc/modules r8169 118784 0 - Live 0x0000000000000000\nrealtek 45056 1 - Live 0x0000000000000000\nsnd_hda_intel 61440 2 - Live 0x0000000000000000\nsnd_hda_codec 204800 1 snd_hda_intel, Live 0x0000000000000000\nsnd_pcm 192512 2 snd_hda_intel,snd_hda_codec, Live 0x0000000000000000\nsnd_timer 49152 1 snd_pcm, Live 0x0000000000000000\nsnd 143360 6 snd_hda_intel,snd_hda_codec,snd_pcm,snd_timer, Live 0x0000000000000000\ni915 4296704 14 - Live 0x0000000000000000\ndrm_buddy 20480 1 i915, Live 0x0000000000000000\nttm 110592 1 i915, Live 0x0000000000000000\nvideo 73728 1 i915, Live 0x0000000000000000\nintel_rapl_msr 20480 0 - Live 0x0000000000000000\ncoretemp 24576 0 - Live 0x0000000000000000\nusbhid 77824 0 - Live 0x0000000000000000\nahci 49152 3 - Live 0x0000000000000000\nlibahci 53248 1 ahci, Live 0x0000000000000000\next4 1200128 1 - Live 0x0000000000000000\n
+444 /proc/misc 126 udmabuf\n235 autofs\n236 device-mapper\n237 loop-control\n 59 ecryptfs\n229 fuse\n200 tun\n  1 psaux\n183 hw_random\n231 snapshot\n227 mcelog\n228 hpet\n
+444 /proc/consoles tty0                 -WU (EC p  )    4:1\n
+444 /proc/execdomains 0-0\tLinux           \t[kernel]\n
+444 /proc/dma  4: cascade\n
+444 /proc/version_signature Ubuntu 6.8.0-52.53-generic 6.8.12\n
+444 /proc/cgroups #subsys_name\thierarchy\tnum_cgroups\tenabled\ncpuset\t0\t148\t1\ncpu\t0\t148\t1\ncpuacct\t0\t148\t1\nblkio\t0\t148\t1\nmemory\t0\t148\t1\ndevices\t0\t148\t1\nfreezer\t0\t148\t1\nnet_cls\t0\t148\t1\nperf_event\t0\t148\t1\nnet_prio\t0\t148\t1\nhugetlb\t0\t148\t1\npids\t0\t148\t1\nrdma\t0\t148\t1\nmisc\t0\t148\t1\n
+444 /proc/buddyinfo Node 0, zone      DMA      0      0      0      0      0      0      0      0      1      1      2 \nNode 0, zone    DMA32      7      8      7      7      8      6      7      7      5      6    412 \nNode 0, zone   Normal   1204   2210   1933   1204    811    402    198     92     51     22   1744 \n
+444 /proc/tty/drivers /dev/tty             /dev/tty        5       0 system:/dev/tty\n/dev/console         /dev/console    5       1 system:console\n/dev/ptmx            /dev/ptmx       5       2 system\n/dev/vc/0            /dev/vc/0       4       0 system:vtmaster\nserial               /dev/ttyS       4 64-95 serial\npty_slave            /dev/pts      136 0-1048575 pty:slave\npty_master           /dev/ptm      128 0-1048575 pty:master\nunknown              /dev/tty        4 1-63 console\n
+444 /proc/fs/ext4/sda3/options rw\nbarrier\nerrors=remount-ro\n
+400 /proc/kmsg -
+400 /proc/slabinfo -
+400 /proc/kcore -
+444 /proc/sys/abi/vsyscall32 1
+444 /proc/sys/dev/cdrom/info CD-ROM information, Id: cdrom.c 3.20 2003/12/17\n\ndrive name:\t\t\n
+644 /proc/sys/fs/aio-max-nr 65536
+444 /proc/sys/fs/aio-nr 0
+444 /proc/sys/fs/dentry-state 148202\t120411\t45\t0\t51422\t0
+644 /proc/sys/fs/epoll/max_user_watches 3601152
+444 /proc/sys/fs/file-nr 11424\t0\t9223372036854775807
+644 /proc/sys/fs/file-max 9223372036854775807
+444 /proc/sys/fs/inode-nr 131204\t44120
+444 /proc/sys/fs/inode-state 131204\t44120\t0\t0\t0\t0\t0
+644 /proc/sys/fs/inotify/max_queued_events 16384
+644 /proc/sys/fs/inotify/max_user_instances 128
+644 /proc/sys/fs/inotify/max_user_watches 122376
+644 /proc/sys/fs/lease-break-time 45
+644 /proc/sys/fs/leases-enable 1
+644 /proc/sys/fs/mount-max 100000
+644 /proc/sys/fs/mqueue/msg_default 10
+644 /proc/sys/fs/mqueue/msg_max 10
+644 /proc/sys/fs/mqueue/msgsize_default 8192
+644 /proc/sys/fs/mqueue/msgsize_max 8192
+644 /proc/sys/fs/mqueue/queues_max 256
+644 /proc/sys/fs/nr_open 1048576
+644 /proc/sys/fs/overflowgid 65534
+644 /proc/sys/fs/overflowuid 65534
+644 /proc/sys/fs/pipe-max-size 1048576
+644 /proc/sys/fs/pipe-user-pages-hard 0
+644 /proc/sys/fs/pipe-user-pages-soft 16384
+644 /proc/sys/fs/protected_fifos 1
+644 /proc/sys/fs/protected_hardlinks 1
+644 /proc/sys/fs/protected_regular 2
+644 /proc/sys/fs/protected_symlinks 1
+644 /proc/sys/fs/suid_dumpable 2
+644 /proc/sys/kernel/auto_msgmni 0
+444 /proc/sys/kernel/arch x86_64
+444 /proc/sys/kernel/bootloader_type 114
+444 /proc/sys/kernel/bootloader_version 2
+444 /proc/sys/kernel/cap_last_cap 40
+644 /proc/sys/kernel/core_pattern |/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -- %E
+644 /proc/sys/kernel/core_pipe_limit 10
+644 /proc/sys/kernel/core_uses_pid 0
+644 /proc/sys/kernel/ctrl-alt-del 0
+644 /proc/sys/kernel/dmesg_restrict 1
+644 /proc/sys/kernel/domainname (none)
+644 /proc/sys/kernel/hostname {host}
+644 /proc/sys/kernel/hung_task_timeout_secs 120
+444 /proc/sys/kernel/io_uring_disabled 0
+644 /proc/sys/kernel/keys/maxbytes 20000
+644 /proc/sys/kernel/keys/maxkeys 200
+644 /proc/sys/kernel/keys/root_maxbytes 25000000
+644 /proc/sys/kernel/keys/root_maxkeys 1000000
+644 /proc/sys/kernel/kptr_restrict 1
+644 /proc/sys/kernel/modules_disabled 0
+644 /proc/sys/kernel/msgmax 8192
+644 /proc/sys/kernel/msgmnb 16384
+644 /proc/sys/kernel/msgmni 32000
+444 /proc/sys/kernel/ngroups_max 65536
+644 /proc/sys/kernel/nmi_watchdog 1
+644 /proc/sys/kernel/numa_balancing 0
+444 /proc/sys/kernel/osrelease 6.8.0-52-generic
+444 /proc/sys/kernel/ostype Linux
+644 /proc/sys/kernel/overflowgid 65534
+644 /proc/sys/kernel/overflowuid 65534
+644 /proc/sys/kernel/panic 0
+644 /proc/sys/kernel/panic_on_oops 0
+644 /proc/sys/kernel/perf_cpu_time_max_percent 25
+644 /proc/sys/kernel/perf_event_max_sample_rate 100000
+644 /proc/sys/kernel/perf_event_mlock_kb 516
+644 /proc/sys/kernel/perf_event_paranoid 4
+644 /proc/sys/kernel/pid_max 4194304
+644 /proc/sys/kernel/printk 4\t4\t1\t7
+644 /proc/sys/kernel/printk_ratelimit 5
+444 /proc/sys/kernel/random/boot_id {boot}
+444 /proc/sys/kernel/random/entropy_avail 256
+444 /proc/sys/kernel/random/poolsize 256
+644 /proc/sys/kernel/random/urandom_min_reseed_secs 60
+644 /proc/sys/kernel/random/write_wakeup_threshold 256
+644 /proc/sys/kernel/randomize_va_space 0
+644 /proc/sys/kernel/sched_autogroup_enabled 1
+644 /proc/sys/kernel/sched_child_runs_first 0
+644 /proc/sys/kernel/sched_rr_timeslice_ms 100
+644 /proc/sys/kernel/sched_rt_period_us 1000000
+644 /proc/sys/kernel/sched_rt_runtime_us 950000
+444 /proc/sys/kernel/seccomp/actions_avail kill_process kill_thread trap errno user_notif trace log allow
+644 /proc/sys/kernel/seccomp/actions_logged kill_process kill_thread trap errno user_notif trace log
+644 /proc/sys/kernel/sem 32000\t1024000000\t500\t32000
+644 /proc/sys/kernel/shm_rmid_forced 0
+644 /proc/sys/kernel/shmall 18446744073692774399
+644 /proc/sys/kernel/shmmax 18446744073692774399
+644 /proc/sys/kernel/shmmni 4096
+644 /proc/sys/kernel/sysrq 176
+644 /proc/sys/kernel/tainted 0
+644 /proc/sys/kernel/threads-max 127409
+644 /proc/sys/kernel/unprivileged_bpf_disabled 2
+644 /proc/sys/kernel/unprivileged_userns_clone 1
+444 /proc/sys/kernel/version #53-Ubuntu SMP PREEMPT_DYNAMIC Sat Jan 11 00:06:25 UTC 2025
+644 /proc/sys/kernel/watchdog 1
+644 /proc/sys/kernel/watchdog_thresh 10
+644 /proc/sys/kernel/yama/ptrace_scope 1
+644 /proc/sys/net/core/bpf_jit_enable 1
+644 /proc/sys/net/core/default_qdisc fq_codel
+644 /proc/sys/net/core/netdev_max_backlog 1000
+644 /proc/sys/net/core/optmem_max 131072
+644 /proc/sys/net/core/rmem_default 212992
+644 /proc/sys/net/core/rmem_max 212992
+644 /proc/sys/net/core/somaxconn 4096
+644 /proc/sys/net/core/wmem_default 212992
+644 /proc/sys/net/core/wmem_max 212992
+644 /proc/sys/net/ipv4/conf/all/forwarding 0
+644 /proc/sys/net/ipv4/conf/default/forwarding 0
+644 /proc/sys/net/ipv4/icmp_echo_ignore_all 0
+644 /proc/sys/net/ipv4/ip_default_ttl 64
+644 /proc/sys/net/ipv4/ip_forward 0
+644 /proc/sys/net/ipv4/ip_local_port_range 32768\t60999
+644 /proc/sys/net/ipv4/ip_nonlocal_bind 0
+644 /proc/sys/net/ipv4/ip_unprivileged_port_start 1024
+644 /proc/sys/net/ipv4/ping_group_range 0\t2147483647
+444 /proc/sys/net/ipv4/tcp_available_congestion_control reno cubic
+644 /proc/sys/net/ipv4/tcp_congestion_control cubic
+644 /proc/sys/net/ipv4/tcp_fastopen 1
+644 /proc/sys/net/ipv4/tcp_fin_timeout 60
+644 /proc/sys/net/ipv4/tcp_keepalive_intvl 75
+644 /proc/sys/net/ipv4/tcp_keepalive_probes 9
+644 /proc/sys/net/ipv4/tcp_keepalive_time 7200
+644 /proc/sys/net/ipv4/tcp_max_syn_backlog 1024
+644 /proc/sys/net/ipv4/tcp_mem 188457\t251278\t376914
+644 /proc/sys/net/ipv4/tcp_rmem 4096\t131072\t6291456
+644 /proc/sys/net/ipv4/tcp_sack 1
+644 /proc/sys/net/ipv4/tcp_syncookies 1
+644 /proc/sys/net/ipv4/tcp_timestamps 1
+644 /proc/sys/net/ipv4/tcp_tw_reuse 2
+644 /proc/sys/net/ipv4/tcp_window_scaling 1
+644 /proc/sys/net/ipv4/tcp_wmem 4096\t16384\t4194304
+644 /proc/sys/net/ipv4/udp_mem 376914\t502556\t753828
+644 /proc/sys/net/ipv6/bindv6only 0
+644 /proc/sys/net/ipv6/conf/all/disable_ipv6 0
+644 /proc/sys/net/ipv6/conf/all/forwarding 0
+644 /proc/sys/net/ipv6/conf/default/disable_ipv6 0
+644 /proc/sys/net/ipv6/conf/lo/disable_ipv6 0
+644 /proc/sys/net/unix/max_dgram_qlen 512
+644 /proc/sys/user/max_user_namespaces 63704
+644 /proc/sys/vm/admin_reserve_kbytes 8192
+644 /proc/sys/vm/dirty_background_ratio 10
+644 /proc/sys/vm/dirty_expire_centisecs 3000
+644 /proc/sys/vm/dirty_ratio 20
+644 /proc/sys/vm/dirty_writeback_centisecs 500
+644 /proc/sys/vm/drop_caches 0
+644 /proc/sys/vm/legacy_va_layout 0
+644 /proc/sys/vm/max_map_count 1048576
+644 /proc/sys/vm/min_free_kbytes 67584
+644 /proc/sys/vm/mmap_min_addr 65536
+644 /proc/sys/vm/mmap_rnd_bits 32
+644 /proc/sys/vm/mmap_rnd_compat_bits 16
+644 /proc/sys/vm/nr_hugepages 0
+644 /proc/sys/vm/nr_overcommit_hugepages 0
+644 /proc/sys/vm/oom_kill_allocating_task 0
+644 /proc/sys/vm/overcommit_kbytes 0
+644 /proc/sys/vm/overcommit_memory 0
+644 /proc/sys/vm/overcommit_ratio 50
+644 /proc/sys/vm/page-cluster 3
+644 /proc/sys/vm/panic_on_oom 0
+644 /proc/sys/vm/swappiness 60
+644 /proc/sys/vm/unprivileged_userfaultfd 0
+644 /proc/sys/vm/user_reserve_kbytes 131072
+644 /proc/sys/vm/vfs_cache_pressure 100
+644 /proc/sys/vm/zone_reclaim_mode 0
+444 /sys/block/sda/dev 8:0
+444 /sys/block/sda/device/model Samsung SSD 860
+444 /sys/block/sda/device/rev RVT0
+444 /sys/block/sda/device/vendor ATA
+444 /sys/block/sda/queue/hw_sector_size 512
+444 /sys/block/sda/queue/logical_block_size 512
+444 /sys/block/sda/queue/minimum_io_size 4096
+444 /sys/block/sda/queue/optimal_io_size 0
+444 /sys/block/sda/queue/physical_block_size 512
+644 /sys/block/sda/queue/read_ahead_kb 128
+644 /sys/block/sda/queue/rotational 0
+644 /sys/block/sda/queue/scheduler none [mq-deadline]
+444 /sys/block/sda/removable 0
+444 /sys/block/sda/ro 0
+444 /sys/block/sda/size 1000215216
+444 /sys/block/sda/sda1/dev 8:1
+444 /sys/block/sda/sda1/partition 1
+444 /sys/block/sda/sda1/size 2048
+444 /sys/block/sda/sda2/dev 8:2
+444 /sys/block/sda/sda2/partition 2
+444 /sys/block/sda/sda2/size 1048576
+444 /sys/block/sda/sda3/dev 8:3
+444 /sys/block/sda/sda3/partition 3
+444 /sys/block/sda/sda3/size 999161856
+444 /sys/class/dmi/id/bios_date 11/30/2023
+444 /sys/class/dmi/id/bios_release 5.27
+444 /sys/class/dmi/id/bios_vendor American Megatrends International, LLC.
+444 /sys/class/dmi/id/bios_version F28
+444 /sys/class/dmi/id/board_asset_tag Default string
+444 /sys/class/dmi/id/board_name Z690 AORUS ELITE DDR4
+400 /sys/class/dmi/id/board_serial Default string
+444 /sys/class/dmi/id/board_vendor Gigabyte Technology Co., Ltd.
+444 /sys/class/dmi/id/board_version x.x
+444 /sys/class/dmi/id/chassis_asset_tag Default string
+400 /sys/class/dmi/id/chassis_serial Default string
+444 /sys/class/dmi/id/chassis_type 3
+444 /sys/class/dmi/id/chassis_vendor Default string
+444 /sys/class/dmi/id/chassis_version Default string
+444 /sys/class/dmi/id/modalias dmi:bvnAmericanMegatrendsInternational,LLC.:bvrF28:bd11/30/2023:br5.27:svnGigabyteTechnologyCo.,Ltd.:pnZ690AORUSELITEDDR4:pvr-CF:rvnGigabyteTechnologyCo.,Ltd.:rnZ690AORUSELITEDDR4:rvrx.x:cvnDefaultstring:ct3:cvrDefaultstring:skuDefaultstring:
+444 /sys/class/dmi/id/product_family Z690 MB
+444 /sys/class/dmi/id/product_name Z690 AORUS ELITE DDR4
+400 /sys/class/dmi/id/product_serial Default string
+444 /sys/class/dmi/id/product_sku Default string
+400 /sys/class/dmi/id/product_uuid {uuid}
+444 /sys/class/dmi/id/product_version -CF
+444 /sys/class/dmi/id/sys_vendor Gigabyte Technology Co., Ltd.
+444 /sys/class/hwmon/hwmon0/name coretemp
+444 /sys/class/hwmon/hwmon0/temp1_input 41000
+444 /sys/class/hwmon/hwmon0/temp1_label Package id 0
+444 /sys/class/hwmon/hwmon0/temp1_max 80000
+444 /sys/class/thermal/thermal_zone0/temp 27800
+444 /sys/class/thermal/thermal_zone0/type acpitz
+444 /sys/class/thermal/thermal_zone1/temp 41000
+444 /sys/class/thermal/thermal_zone1/type x86_pkg_temp
+444 /sys/devices/system/clocksource/clocksource0/available_clocksource tsc hpet acpi_pm
+644 /sys/devices/system/clocksource/clocksource0/current_clocksource tsc
+444 /sys/fs/cgroup/cgroup.controllers cpuset cpu io memory hugetlb pids rdma misc
+644 /sys/fs/cgroup/cgroup.subtree_control cpuset cpu io memory hugetlb pids rdma misc
+444 /sys/kernel/fscaps 1
+644 /sys/kernel/mm/transparent_hugepage/defrag always defer defer+madvise [madvise] never
+644 /sys/kernel/mm/transparent_hugepage/enabled always [madvise] never
+444 /sys/kernel/mm/transparent_hugepage/hpage_pmd_size 2097152
+644 /sys/kernel/mm/transparent_hugepage/shmem_enabled always within_size advise [never] deny force
+644 /sys/kernel/mm/ksm/run 0
+644 /sys/kernel/mm/lru_gen/enabled 0x0007
+444 /sys/kernel/profiling 0
+444 /sys/kernel/security/lsm lockdown,capability,landlock,yama,apparmor
+444 /sys/module/apparmor/parameters/enabled Y
+644 /sys/power/state freeze mem disk

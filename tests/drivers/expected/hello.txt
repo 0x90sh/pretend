@@ -1,0 +1,5 @@
+hello from \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Services\\hello, pid 4, irql 0
+request: 0, 3 bytes: 5b 58 a5
+request: INVALID_DEVICE_REQUEST
+hello is gone
+hello.sys: waits: no driver has anything to do: hello is unloaded

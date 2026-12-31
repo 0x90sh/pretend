@@ -1,0 +1,431 @@
+# System calls: number on x86-64, number on i386, name, arguments with their kind.
+#   d signed, u unsigned, x hex, p address, s string, fd, at directory fd, o octal,
+#   got bytes, as many as the result says, span duration, time and pair filled in by the call,
+#   stat file status, words strings of fixed length, sa address followed by its length,
+#   b:N bytes with the length in argument N (counted from 0), nb flags as in open.
+#   open prot map clock sig err? whence futex sock family how fcntl limit level option ioctl lock mask clone:
+#   the constants of the corresponding call.
+0 3 read fd:fd buf:got n:u
+1 4 write fd:fd buf:b:2 n:u
+2 5 open path:s flags:open mode:o
+3 6 close fd:fd
+4 195 stat path:s st:stat
+5 197 fstat fd:fd st:stat
+6 196 lstat path:s st:stat
+7 168 poll fds:p n:u timeout:d
+8 - lseek fd:fd off:d whence:whence
+9 192 mmap at:p len:x prot:prot flags:map fd:fd off:x
+10 125 mprotect at:p len:x prot:prot
+11 91 munmap at:p len:x
+12 45 brk at:p
+13 174 rt_sigaction sig:sig act:p old:p size:mask
+14 175 rt_sigprocmask how:how set:p old:p size:mask
+15 173 rt_sigreturn
+16 54 ioctl fd:fd cmd:ioctl arg:x
+17 180 pread64 fd:fd buf:got n:u off:d
+18 181 pwrite64 fd:fd buf:b:2 n:u off:d
+19 145 readv fd:fd vec:p n:u
+20 146 writev fd:fd vec:p n:u
+21 33 access path:s mode:may
+22 42 pipe fds:pair
+23 142 select n:u read:p write:p except:p timeout:p
+24 158 sched_yield
+25 163 mremap at:p old:x new:x flags:x to:p
+26 144 msync at:p len:x flags:x
+27 218 mincore at:p len:x vec:p
+28 219 madvise at:p len:x advice:u
+29 395 shmget key:x size:x flags:x
+30 397 shmat id:d at:p flags:x
+31 396 shmctl id:d cmd:x buf:p
+32 41 dup fd:fd
+33 63 dup2 fd:fd to:fd
+34 29 pause
+35 162 nanosleep time:span left:p
+36 105 getitimer which:u value:p
+37 27 alarm seconds:u
+38 104 setitimer which:u value:p old:p
+39 20 getpid
+40 239 sendfile out:fd in:fd off:p n:u
+41 359 socket family:family type:sock protocol:u
+42 362 connect fd:fd addr:sa len:u
+43 - accept fd:fd addr:p len:p
+44 369 sendto fd:fd buf:b:2 n:u flags:x addr:sa len:u
+45 371 recvfrom fd:fd buf:got n:u flags:x addr:p len:p
+46 370 sendmsg fd:fd msg:p flags:x
+47 372 recvmsg fd:fd msg:p flags:x
+48 373 shutdown fd:fd how:u
+49 361 bind fd:fd addr:sa len:u
+50 363 listen fd:fd backlog:u
+51 367 getsockname fd:fd addr:name len:p
+52 368 getpeername fd:fd addr:name len:p
+53 360 socketpair family:family type:sock protocol:u fds:p
+54 366 setsockopt fd:fd level:level name:option value:p len:u
+55 365 getsockopt fd:fd level:level name:option value:int len:p
+56 120 clone flags:clone stack:p parent_tid:p child_tid:p tls:p
+57 2 fork
+58 190 vfork
+59 11 execve path:s argv:p env:p
+60 1 exit code:d
+61 114 wait4 pid:d status:p options:x usage:p
+62 37 kill pid:d sig:sig
+63 122 uname buf:words
+64 393 semget key:x n:u flags:x
+65 - semop id:d ops:p n:u
+66 394 semctl id:d num:u cmd:x arg:x
+67 398 shmdt at:p
+68 399 msgget key:x flags:x
+69 400 msgsnd id:d msg:p n:u flags:x
+70 401 msgrcv id:d msg:p n:u type:d flags:x
+71 402 msgctl id:d cmd:x buf:p
+72 221 fcntl fd:fd cmd:fcntl arg:x
+73 143 flock fd:fd op:u
+74 118 fsync fd:fd
+75 148 fdatasync fd:fd
+76 193 truncate path:s len:u
+77 194 ftruncate fd:fd len:u
+78 141 getdents fd:fd buf:p n:u
+79 183 getcwd buf:got n:u
+80 12 chdir path:s
+81 133 fchdir fd:fd
+82 38 rename from:s to:s
+83 39 mkdir path:s mode:o
+84 40 rmdir path:s
+85 8 creat path:s mode:o
+86 9 link from:s to:s
+87 10 unlink path:s
+88 83 symlink to:s path:s
+89 85 readlink path:s buf:got n:u
+90 15 chmod path:s mode:o
+91 94 fchmod fd:fd mode:o
+92 212 chown path:s uid:d gid:d
+93 207 fchown fd:fd uid:d gid:d
+94 198 lchown path:s uid:d gid:d
+95 60 umask mask:o
+96 78 gettimeofday time:timeval zone:p
+97 191 getrlimit what:limit limit:limits
+98 77 getrusage who:d usage:usage
+99 116 sysinfo info:sysinfo
+100 43 times buf:p
+101 26 ptrace request:u pid:d at:p data:x
+102 199 getuid
+103 103 syslog type:u buf:p n:u
+104 200 getgid
+105 213 setuid uid:u
+106 214 setgid gid:u
+107 201 geteuid
+108 202 getegid
+109 57 setpgid pid:d group:d
+110 64 getppid
+111 65 getpgrp
+112 66 setsid
+113 203 setreuid real:d effective:d
+114 204 setregid real:d effective:d
+115 205 getgroups n:u list:p
+116 206 setgroups n:u list:p
+117 208 setresuid real:d effective:d saved:d
+118 209 getresuid real:int effective:int saved:int
+119 210 setresgid real:d effective:d saved:d
+120 211 getresgid real:int effective:int saved:int
+121 132 getpgid pid:d
+122 215 setfsuid uid:u
+123 216 setfsgid gid:u
+124 147 getsid pid:d
+125 184 capget header:p data:p
+126 185 capset header:p data:p
+127 176 rt_sigpending set:p size:u
+128 177 rt_sigtimedwait set:p info:p timeout:p size:mask
+129 178 rt_sigqueueinfo pid:d sig:sig info:p
+130 179 rt_sigsuspend mask:p size:mask
+131 186 sigaltstack new:p old:p
+132 30 utime path:s times:p
+133 14 mknod path:s mode:o dev:x
+134 86 uselib path:s
+135 136 personality kind:x
+136 62 ustat dev:x buf:p
+137 99 statfs path:s buf:statfs
+138 100 fstatfs fd:fd buf:statfs
+139 135 sysfs option:u arg1:x arg2:x
+140 96 getpriority which:u who:u
+141 97 setpriority which:u who:u value:d
+142 154 sched_setparam pid:d param:p
+143 155 sched_getparam pid:d param:int
+144 156 sched_setscheduler pid:d policy:u param:p
+145 157 sched_getscheduler pid:d
+146 159 sched_get_priority_max policy:u
+147 160 sched_get_priority_min policy:u
+148 161 sched_rr_get_interval pid:d time:p
+149 150 mlock at:p len:x
+150 151 munlock at:p len:x
+151 152 mlockall flags:lock
+152 153 munlockall
+153 111 vhangup
+154 123 modify_ldt func:u ptr:p n:u
+155 217 pivot_root new:s old:s
+156 149 _sysctl args:p
+157 172 prctl option:u arg2:x arg3:x arg4:x arg5:x
+158 384 arch_prctl code:x at:p
+159 124 adjtimex buf:p
+160 75 setrlimit what:limit limit:limits
+161 61 chroot path:s
+162 36 sync
+163 51 acct path:s
+164 79 settimeofday time:p zone:p
+165 21 mount from:s to:s type:s flags:x data:p
+166 52 umount2 path:s flags:x
+167 87 swapon path:s flags:x
+168 115 swapoff path:s
+169 88 reboot magic:x magic2:x cmd:x arg:p
+170 74 sethostname name:s n:u
+171 121 setdomainname name:s n:u
+172 110 iopl level:u
+173 101 ioperm from:x n:u on:u
+175 128 init_module image:p n:u args:s
+176 129 delete_module name:s flags:x
+179 131 quotactl cmd:x special:s id:u at:p
+186 224 gettid
+187 225 readahead fd:fd off:d n:u
+188 226 setxattr path:s name:s value:p n:u flags:x
+189 227 lsetxattr path:s name:s value:p n:u flags:x
+190 228 fsetxattr fd:fd name:s value:p n:u flags:x
+191 229 getxattr path:s name:s value:got n:u
+192 230 lgetxattr path:s name:s value:got n:u
+193 231 fgetxattr fd:fd name:s value:got n:u
+194 232 listxattr path:s list:got n:u
+195 233 llistxattr path:s list:got n:u
+196 234 flistxattr fd:fd list:got n:u
+197 235 removexattr path:s name:s
+198 236 lremovexattr path:s name:s
+199 237 fremovexattr fd:fd name:s
+200 238 tkill tid:d sig:sig
+201 13 time out:p
+202 240 futex at:p op:futex value:u timeout:p at2:p value3:x
+203 241 sched_setaffinity pid:d n:u mask:p
+204 242 sched_getaffinity pid:d n:u mask:cpus
+205 243 set_thread_area info:p
+206 245 io_setup n:u ctx:p
+207 246 io_destroy ctx:p
+208 247 io_getevents ctx:p min:u n:u events:p timeout:p
+209 248 io_submit ctx:p n:u list:p
+210 249 io_cancel ctx:p cb:p result:p
+211 244 get_thread_area info:p
+213 254 epoll_create size:u
+216 257 remap_file_pages at:p size:x prot:x off:x flags:x
+217 220 getdents64 fd:fd buf:p n:u
+218 258 set_tid_address at:p
+219 0 restart_syscall
+220 - semtimedop id:d ops:p n:u timeout:p
+221 250 fadvise64 fd:fd off:d len:u advice:u
+222 259 timer_create clock:clock event:p id:p
+223 260 timer_settime id:u flags:x new:p old:p
+224 261 timer_gettime id:u value:p
+225 262 timer_getoverrun id:u
+226 263 timer_delete id:u
+227 264 clock_settime clock:clock time:p
+228 265 clock_gettime clock:clock time:time
+229 266 clock_getres clock:clock time:time
+230 267 clock_nanosleep clock:clock flags:x time:span left:p
+231 252 exit_group code:d
+232 256 epoll_wait fd:fd events:p n:u timeout:d
+233 255 epoll_ctl fd:fd op:u target:fd event:p
+234 270 tgkill pid:d tid:d sig:sig
+235 271 utimes path:s times:p
+237 274 mbind at:p len:x mode:u mask:p max:u flags:x
+238 276 set_mempolicy mode:u mask:p max:u
+239 275 get_mempolicy mode:p mask:p max:u at:p flags:x
+240 277 mq_open name:s flags:open mode:o attr:p
+241 278 mq_unlink name:s
+242 279 mq_timedsend q:fd msg:p n:u prio:u timeout:p
+243 280 mq_timedreceive q:fd msg:p n:u prio:p timeout:p
+244 281 mq_notify q:fd event:p
+245 282 mq_getsetattr q:fd new:p old:p
+246 283 kexec_load entry:p n:u segments:p flags:x
+247 284 waitid type:u id:d info:p options:x usage:p
+248 286 add_key type:s name:s data:p n:u ring:d
+249 287 request_key type:s name:s info:s ring:d
+250 288 keyctl op:u arg2:x arg3:x arg4:x arg5:x
+251 289 ioprio_set which:u who:d prio:x
+252 290 ioprio_get which:u who:d
+253 291 inotify_init
+254 292 inotify_add_watch fd:fd path:s mask:x
+255 293 inotify_rm_watch fd:fd wd:d
+257 295 openat dir:at path:s flags:open mode:o
+258 296 mkdirat dir:at path:s mode:o
+259 297 mknodat dir:at path:s mode:o dev:x
+260 298 fchownat dir:at path:s uid:d gid:d flags:x
+261 299 futimesat dir:at path:s times:p
+262 300 newfstatat dir:at path:s st:stat flags:x
+263 301 unlinkat dir:at path:s flags:x
+264 302 renameat dir:at from:s dir2:at to:s
+265 303 linkat dir:at from:s dir2:at to:s flags:x
+266 304 symlinkat to:s dir:at path:s
+267 305 readlinkat dir:at path:s buf:got n:u
+268 306 fchmodat dir:at path:s mode:o
+269 307 faccessat dir:at path:s mode:o
+270 308 pselect6 n:u read:p write:p except:p timeout:p mask:p
+271 309 ppoll fds:p n:u timeout:p mask:p size:mask
+272 310 unshare flags:x
+273 311 set_robust_list head:p len:u
+274 312 get_robust_list pid:d head:p len:p
+275 313 splice in:fd off_in:p out:fd off_out:p n:u flags:x
+276 315 tee in:fd out:fd n:u flags:x
+277 314 sync_file_range fd:fd off:d n:u flags:x
+278 316 vmsplice fd:fd vec:p n:u flags:x
+279 317 move_pages pid:d n:u pages:p nodes:p status:p flags:x
+280 320 utimensat dir:at path:s times:p flags:x
+281 319 epoll_pwait fd:fd events:p n:u timeout:d mask:p size:mask
+282 321 signalfd fd:fd mask:p size:mask
+283 322 timerfd_create clock:clock flags:nb
+284 323 eventfd value:u
+285 324 fallocate fd:fd mode:x off:d len:u
+286 325 timerfd_settime fd:fd flags:x new:p old:p
+287 326 timerfd_gettime fd:fd value:p
+288 364 accept4 fd:fd addr:p len:p flags:nb
+289 327 signalfd4 fd:fd mask:p size:mask flags:nb
+290 328 eventfd2 value:u flags:nb
+291 329 epoll_create1 flags:nb
+292 330 dup3 fd:fd to:fd flags:open
+293 331 pipe2 fds:pair flags:open
+294 332 inotify_init1 flags:nb
+295 333 preadv fd:fd vec:p n:u off:d
+296 334 pwritev fd:fd vec:p n:u off:d
+297 335 rt_tgsigqueueinfo pid:d tid:d sig:sig info:p
+298 336 perf_event_open attr:p pid:d cpu:d group:fd flags:x
+299 337 recvmmsg fd:fd msgs:p n:u flags:x timeout:p
+300 338 fanotify_init flags:x event_flags:x
+301 339 fanotify_mark fd:fd flags:x mask:x dir:at path:s
+302 340 prlimit64 pid:d what:limit new:limits old:limits
+303 341 name_to_handle_at dir:at path:s handle:p mount:p flags:x
+304 342 open_by_handle_at mount:fd handle:p flags:open
+305 343 clock_adjtime clock:clock buf:p
+306 344 syncfs fd:fd
+307 345 sendmmsg fd:fd msgs:p n:u flags:x
+308 346 setns fd:fd type:x
+309 318 getcpu cpu:int node:int cache:p
+310 347 process_vm_readv pid:d local:p n:u remote:p m:u flags:x
+311 348 process_vm_writev pid:d local:p n:u remote:p m:u flags:x
+312 349 kcmp pid1:d pid2:d type:u a:x b:x
+313 350 finit_module fd:fd args:s flags:x
+314 351 sched_setattr pid:d attr:p flags:x
+315 352 sched_getattr pid:d attr:p n:u flags:x
+316 353 renameat2 dir:at from:s dir2:at to:s flags:x
+317 354 seccomp op:u flags:x args:p
+318 355 getrandom buf:got n:u flags:x
+319 356 memfd_create name:s flags:x
+320 - kexec_file_load kernel:fd initrd:fd n:u cmdline:s flags:x
+321 357 bpf cmd:u attr:p n:u
+322 358 execveat dir:at path:s argv:p env:p flags:x
+323 374 userfaultfd flags:nb
+324 375 membarrier cmd:x flags:x cpu:d
+325 376 mlock2 at:p len:x flags:x
+326 377 copy_file_range in:fd off_in:p out:fd off_out:p n:u flags:x
+327 378 preadv2 fd:fd vec:p n:u off:d off2:d flags:x
+328 379 pwritev2 fd:fd vec:p n:u off:d off2:d flags:x
+329 380 pkey_mprotect at:p len:x prot:prot key:d
+330 381 pkey_alloc flags:x rights:x
+331 382 pkey_free key:d
+332 383 statx dir:at path:s flags:x mask:x st:statx
+333 385 io_pgetevents ctx:p min:u n:u events:p timeout:p sig:p
+334 386 rseq at:p len:x flags:x sig:x
+424 424 pidfd_send_signal fd:fd sig:sig info:p flags:x
+425 425 io_uring_setup n:u params:p
+426 426 io_uring_enter fd:fd n:u min:u flags:x sig:p size:u
+427 427 io_uring_register fd:fd op:u arg:p n:u
+428 428 open_tree dir:at path:s flags:x
+429 429 move_mount dir:at from:s dir2:at to:s flags:x
+430 430 fsopen name:s flags:x
+431 431 fsconfig fd:fd cmd:u key:s value:p aux:d
+432 432 fsmount fd:fd flags:x attrs:x
+433 433 fspick dir:at path:s flags:x
+434 434 pidfd_open pid:d flags:nb
+435 435 clone3 args:p size:u
+436 436 close_range first:u last:u flags:x
+437 437 openat2 dir:at path:s how:p size:u
+438 438 pidfd_getfd pid:fd fd:u flags:x
+439 439 faccessat2 dir:at path:s mode:o flags:x
+440 440 process_madvise pid:fd vec:p n:u advice:u flags:x
+441 441 epoll_pwait2 fd:fd events:p n:u timeout:p mask:p size:mask
+442 442 mount_setattr dir:at path:s flags:x attr:p size:u
+443 443 quotactl_fd fd:fd cmd:x id:u at:p
+444 444 landlock_create_ruleset attr:p size:u flags:x
+445 445 landlock_add_rule fd:fd type:u attr:p flags:x
+446 446 landlock_restrict_self fd:fd flags:x
+447 447 memfd_secret flags:nb
+448 448 process_mrelease pid:fd flags:x
+449 449 futex_waitv waiters:p n:u flags:x timeout:p clock:clock
+450 450 set_mempolicy_home_node at:p len:x node:u flags:x
+451 451 cachestat fd:fd range:p stat:p flags:x
+452 452 fchmodat2 dir:at path:s mode:o flags:x
+453 453 map_shadow_stack at:p size:x flags:x
+454 454 futex_wake at:p mask:x n:u flags:x
+455 455 futex_wait at:p value:x mask:x flags:x timeout:p clock:clock
+456 456 futex_requeue waiters:p flags:x wake:u requeue:u
+462 462 mseal at:p len:x flags:x
+# only in 32 bit code
+- 7 waitpid pid:d status:p options:x
+- 16 lchown16 path:s uid:d gid:d
+- 18 oldstat path:s st:p
+- 19 lseek32 fd:fd off:d whence:whence
+- 23 setuid16 uid:u
+- 24 getuid16
+- 25 stime time:p
+- 28 oldfstat fd:fd st:p
+- 46 setgid16 gid:u
+- 47 getgid16
+- 48 signal sig:sig handler:p
+- 49 geteuid16
+- 50 getegid16
+- 55 fcntl32 fd:fd cmd:fcntl arg:x
+- 59 oldolduname buf:p
+- 67 sigaction sig:sig act:p old:p
+- 68 sgetmask
+- 69 ssetmask mask:x
+- 72 sigsuspend a:x b:x mask:x
+- 73 sigpending set:p
+- 76 old_getrlimit what:limit limit:limits
+- 82 old_select args:p
+- 84 oldlstat path:s st:p
+- 89 readdir fd:fd entry:p n:u
+- 90 old_mmap args:p
+- 92 truncate32 path:s len:u
+- 93 ftruncate32 fd:fd len:u
+- 95 fchown16 fd:fd uid:d gid:d
+- 102 socketcall call:u args:p
+- 106 oldnewstat path:s st:p
+- 107 oldnewlstat path:s st:p
+- 108 oldnewfstat fd:fd st:p
+- 109 olduname buf:p
+- 117 ipc call:u first:x second:x third:x ptr:p fifth:x
+- 119 sigreturn
+- 126 sigprocmask how:how set:p old:p
+- 140 _llseek fd:fd high:x low:x result:p whence:whence
+- 182 chown16 path:s uid:d gid:d
+- 187 sendfile32 out:fd in:fd off:p n:u
+- 268 statfs64 path:s size:u buf:statfs
+- 269 fstatfs64 fd:fd size:u buf:statfs
+- 272 fadvise64_64 fd:fd off:d off2:d len:u len2:u advice:u
+- 403 clock_gettime64 clock:clock time:time
+- 404 clock_settime64 clock:clock time:p
+- 406 clock_getres_time64 clock:clock time:p
+- 407 clock_nanosleep_time64 clock:clock flags:x time:p left:p
+- 408 timer_gettime64 id:u value:p
+- 409 timer_settime64 id:u flags:x new:p old:p
+- 410 timerfd_gettime64 fd:fd value:p
+- 411 timerfd_settime64 fd:fd flags:x new:p old:p
+- 412 utimensat_time64 dir:at path:s times:p flags:x
+- 413 pselect6_time64 n:u read:p write:p except:p timeout:p mask:p
+- 414 ppoll_time64 fds:p n:u timeout:p mask:p size:mask
+- 417 recvmmsg_time64 fd:fd msgs:p n:u flags:x timeout:p
+- 418 mq_timedsend_time64 q:fd msg:p n:u prio:u timeout:p
+- 419 mq_timedreceive_time64 q:fd msg:p n:u prio:p timeout:p
+- 420 semtimedop_time64 id:d ops:p n:u timeout:p
+- 421 rt_sigtimedwait_time64 set:p info:p timeout:p size:mask
+- 422 futex_time64 at:p op:futex value:u timeout:p at2:p value3:x
+- 423 sched_rr_get_interval_time64 pid:d time:p
+# not on x86
+- - set_tls at:p
+- - get_tls
+- - cacheflush from:p to:p flags:x
+- - riscv_flush_icache from:p to:p flags:x
+- - riscv_hwprobe pairs:p n:u size:u cpus:p flags:x
+- - send fd:fd buf:b:2 n:u flags:x
+- - recv fd:fd buf:got n:u flags:x

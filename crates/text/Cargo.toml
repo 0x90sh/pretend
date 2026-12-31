@@ -1,0 +1,13 @@
+[package]
+name = "pretend-text"
+description = "Disassembly for processors other than x86"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "nasm"] }
+capstone = { version = "0.14", default-features = false, features = ["std", "full", "arch_arm", "arch_arm64", "arch_mips", "arch_powerpc", "arch_riscv", "arch_sparc", "arch_sysz", "arch_m68k", "arch_tricore"] }

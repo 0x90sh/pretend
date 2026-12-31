@@ -1,0 +1,8 @@
+exit code 0
+errors: work.cpp:211:5: warning: floating constant exceeds range of ‘double’ [-Woverflow]
+  211 |     std::cout << std::string(b, to.ptr) << ' ' << std::stod("1e-310") * 1e310 << ' ' << std::hypot(3, 4) << ' ' << std::lgamma(10.5) << ' ' << std::fma(1e16, 1.0, 1.0) << '\n';
+      |     ^~~
+work.cpp: In function ‘int main(int, char**)’:
+work.cpp:197:18: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  197 |     fs::file_size(dir / "none", ec);
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~

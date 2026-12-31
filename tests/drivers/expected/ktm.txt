@@ -1,0 +1,106 @@
+manager 0
+resource manager 0
+its object 0
+no routine c0000001
+routine 0
+  0 hears 2000 at clock 1, manager 77, 0 more, irql 0
+  answered 0
+recover 103
+no transaction in this thread 1
+all steps
+an id 1, active 1
+  1 hears 1 at clock 1, manager 77, 0 more, irql 0
+  answered 103
+  1 hears 2 at clock 1, manager 77, 0 more, irql 0
+  answered 0
+  2 hears 2 at clock 1, manager 77, 0 more, irql 0
+  answered 103
+  1 hears 4 at clock 2, manager 77, 0 more, irql 0
+  answered 0
+  2 hears 4 at clock 2, manager 77, 0 more, irql 0
+  answered 0
+commit 0
+outcome 2, active 0
+answers from another thread
+  3 hears 2 at clock 2, manager 77, 0 more, irql 0
+  3 hears 4 at clock 3, manager 77, 0 more, irql 0
+later: 103
+commit 0
+later: 0
+outcome 2, active 0
+it undoes it
+  4 hears 2 at clock 3, manager 77, 0 more, irql 0
+  answered 103
+  4 hears 8 at clock 3, manager 77, 0 more, irql 0
+  answered 0
+commit c0190015
+outcome 3, active 0
+somebody else does
+key 0
+ is 5, 
+back 0 last 0, 
+back 0 last 1, 
+once more c0000001 c0000001
+  5 hears 8 at clock 3, manager 77, 0 more, irql 0
+  answered 0
+roll back 0
+too late c0190015 c0190014
+outcome 3, active 0
+it leaves early
+only read 0
+commit 0
+outcome 2, active 0
+clock 0 3
+the routine leaves with an exception
+  10 hears 8 at clock 3, manager 77, 0 more, irql 0
+exception c0000225
+outcome 3, active 0
+  11 hears 8 at clock 3, manager 77, 0 more, irql 0
+  answered 0
+roll back 0
+outcome 3, active 0
+two at the same time
+  12 hears 2 at clock 3, manager 77, 0 more, irql 0
+  13 hears 8 at clock 3, manager 77, 0 more, irql 0
+  the other one was told 0
+  answered 0
+other: roll back 0
+  answered 103
+  12 hears 4 at clock 4, manager 77, 0 more, irql 0
+  answered 0
+commit 0
+outcome 3, active 0
+outcome 2, active 0
+its thread ends in the routine
+  18 hears 8 at clock 4, manager 77, 0 more, irql 0
+outcome 3, active 0
+in the steps
+  14 hears 2 at clock 4, manager 77, 0 more, irql 0
+  still active 0
+  answered 103
+  14 hears 4 at clock 5, manager 77, 0 more, irql 0
+  still active 0
+  answered 0
+commit 0
+outcome 2, active 0
+only a pointer to the enlistment
+outcome 1
+  15 hears 2 at clock 5, manager 77, 0 more, irql 0
+  answered 103
+  15 hears 4 at clock 6, manager 77, 0 more, irql 0
+  answered 0
+end 0
+outcome 2
+outcome 1
+  16 hears 8 at clock 6, manager 77, 0 more, irql 0
+  answered 0
+end 0
+outcome 3
+only a pointer to the resource manager
+outcome 1
+without the pointer 3
+commit c0190015
+outcome 3, active 0
+  19 hears 8 at clock 4, manager 77, 0 more, irql 0
+  answered 0
+ktm.sys: waits: no driver has anything to do: ktm is unloaded

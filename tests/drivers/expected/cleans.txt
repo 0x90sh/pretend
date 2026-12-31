@@ -1,0 +1,7 @@
+flattened
+same as the original in 3 calls of the run
+replaced: 1
+prints the same: True
+811c9dc5
+e40c2981
+2ed9fbd1

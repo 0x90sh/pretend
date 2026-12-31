@@ -1,0 +1,12 @@
+no service 1063
+without a signature 577
+with a hash only 577
+with one 0
+again 1056
+state 4, kind 1
+device 1
+request 0, 3 bytes: 5b 58 a5
+stop 0, state 1
+stop again 1062
+away 1 1 1
+ended exit code 0

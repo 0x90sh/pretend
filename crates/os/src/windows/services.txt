@@ -1,0 +1,322 @@
+# Services and drivers of Windows, one per line: name|title|type|start|error control|account|group|program|library|
+# dependencies|DisplayName|Description|controls. "*" stands for svchost.exe or System32, "^" for svchost.exe with that
+# directory in upper case, "=" for the title. "+" after the start type: trigger started, and running soon after boot.
+# Accepted controls are hexadecimal, empty means stop only. "+" after them: never runs in a process of its own.
+ACPI|Microsoft ACPI Driver|1|0|3||Core|System32\drivers\ACPI.sys|||@acpi.inf,%ACPI.SvcDesc%;Microsoft ACPI Driver
+acpiex|Microsoft ACPIEx Driver|1|0|3||Boot Bus Extender|System32\Drivers\acpiex.sys|||=
+acpipagr|ACPI Processor Aggregator Driver|1|3+|1|||\SystemRoot\System32\DriverStore\FileRepository\acpipagr.inf_amd64_d1093347a27ff89c\acpipagr.sys|||@acpipagr.inf,%SvcDesc%;ACPI Processor Aggregator Driver
+ADPSvc|Aggregated Data Platform Service|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceAndNoImpersonation -p|*adpsvc.dll|RpcSs|*adpsvc.dll,-102|*adpsvc.dll,-103
+AFD|Ancillary Function Driver for Winsock|1|1|1||PNP_TDI|\SystemRoot\system32\drivers\afd.sys|||*drivers\afd.sys,-1000|*drivers\afd.sys,-1000
+afunix|afunix|1|1|1||PNP_TDI|\SystemRoot\system32\drivers\afunix.sys|||=
+ahcache|Application Compatibility Cache|1|1|1|||system32\DRIVERS\ahcache.sys|||*drivers\ahcache.sys,-102|*drivers\ahcache.sys,-101
+ALG|Application Layer Gateway Service|16|3|1|NT AUTHORITY\LocalService||%SystemRoot%\System32\alg.exe|||*Alg.exe,-112|*Alg.exe,-113
+AppIDSvc|Application Identity|32|3|1|NT Authority\LocalService|ProfSvc_Group|* -k LocalServiceNetworkRestricted -p|*appidsvc.dll|RpcSs AppID CryptSvc|*appidsvc.dll,-100|*appidsvc.dll,-101
+Appinfo|Application Information|32|3+|1|LocalSystem||* -k netsvcs -p|*appinfo.dll|RpcSs ProfSvc|*appinfo.dll,-100|*appinfo.dll,-101|81
+AppMgmt|Application Management|32|3|1|LocalSystem||* -k netsvcs -p|*appmgmts.dll||@appmgmts.dll,-3250|@appmgmts.dll,-3251
+AppReadiness|App Readiness|32|3|1|LocalSystem||^ -k AppReadiness -p|*AppReadiness.dll||*AppReadiness.dll,-1000|*AppReadiness.dll,-1001
+AppVClient|Microsoft App-V Client|16|4|1|LocalSystem||%systemroot%\system32\AppVClient.exe||RpcSS netprofm AppvVfs AppVStrm|*AppVClient.exe,-102|*AppVClient.exe,-101
+AppXSvc|AppX Deployment Service (AppXSVC)|32|2|1|LocalSystem||* -k wsappx -p|*appxdeploymentserver.dll|rpcss staterepository|*appxdeploymentserver.dll,-1|*appxdeploymentserver.dll,-2|85
+AssignedAccessManagerSvc|AssignedAccessManager Service|32|3|1|LocalSystem||* -k AssignedAccessManagerSvc|*assignedaccessmanagersvc.dll||*assignedaccessmanagersvc.dll,-100|*assignedaccessmanagersvc.dll,-101
+AudioEndpointBuilder|Windows Audio Endpoint Builder|32|2|1|LocalSystem|AudioGroup|^ -k LocalSystemNetworkRestricted -p|*AudioEndpointBuilder.dll||*AudioEndpointBuilder.dll,-204|*AudioEndpointBuilder.dll,-205|c1
+Audiosrv|Windows Audio|16|2|1|NT AUTHORITY\LocalService|AudioGroup|^ -k LocalServiceNetworkRestricted -p|*Audiosrv.dll|AudioEndpointBuilder RpcSs|*audiosrv.dll,-200|*audiosrv.dll,-201|c1
+autotimesvc|Cellular Time|16|3|1|NT AUTHORITY\LocalService||* -k autoTimeSvc|*autotimesvc.dll|rpcss|*autotimesvc.dll,-6|*autotimesvc.dll,-7
+AxInstSV|ActiveX Installer (AxInstSV)|32|3|1|LocalSystem||* -k AxInstSVGroup|*AxInstSV.dll|rpcss|*AxInstSV.dll,-103|*AxInstSV.dll,-104
+bam|Background Activity Moderator Driver|1|1|1|||system32\drivers\bam.sys|||*drivers\bam.sys,-100|*drivers\bam.sys,-101
+BasicDisplay||1|1|0||Video|\SystemRoot\System32\DriverStore\FileRepository\basicdisplay.inf_amd64_0861091c1cbe863a\BasicDisplay.sys|||=|=
+BasicRender||1|1|0||Video|\SystemRoot\System32\DriverStore\FileRepository\basicrender.inf_amd64_827ea113451a5f31\BasicRender.sys|||=|=
+BDESVC|BitLocker Drive Encryption Service|32|3|1|localSystem||^ -k netsvcs -p|*bdesvc.dll||*bdesvc.dll,-100|*bdesvc.dll,-101
+Beep|Beep|1|1|1||Base||||=
+BFE|Base Filtering Engine|32|2|1|NT AUTHORITY\LocalService|NetworkProvider|* -k LocalServiceNoNetworkFirewall -p|*bfe.dll|RpcSs|*bfe.dll,-1001|*bfe.dll,-1002|41+
+bfs|Brokering File System|2|2|1||FSFilter Virtualization|\SystemRoot\system32\drivers\bfs.sys||FltMgr|*drivers\bfs.sys,-100|*drivers\bfs.sys,-101
+bindflt|Windows Bind Filter Driver|2|2|1||FSFilter Top|\SystemRoot\system32\drivers\bindflt.sys||FltMgr|*drivers\bindflt.sys,-100|*drivers\bindflt.sys,-101
+BITS|Background Intelligent Transfer Service|32|2|1|LocalSystem||^ -k netsvcs -p|*qmgr.dll|RpcSs|*qmgr.dll,-1000|*qmgr.dll,-1001|1301
+BrokerInfrastructure|Background Tasks Infrastructure Service|32|2|1|LocalSystem|COM Infrastructure|* -k DcomLaunch -p|*psmsrv.dll|RpcEptMapper DcomLaunch RpcSs|@%windir%\system32\bisrv.dll,-100|@%windir%\system32\bisrv.dll,-101|10c0+
+BTAGService|Bluetooth Audio Gateway Service|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceNetworkRestricted|*BTAGService.dll|rpcss|*BTAGService.dll,-101|*BTAGService.dll,-102|c1
+BthAvctpSvc|AVCTP service|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceRedirectionGuard -p|*BthAvctpSvc.dll|rpcss|*BthAvctpSvc.dll,-101|*BthAvctpSvc.dll,-102
+bthserv|Bluetooth Support Service|32|3|1|NT AUTHORITY\LocalService||* -k LocalService -p|*bthserv.dll||*bthserv.dll,-101|*bthserv.dll,-102|85
+camsvc|Capability Access Manager Service|32|2|1|LocalSystem||* -k osprivacy -p|*CapabilityAccessManager.dll|rpcss staterepository CoreMessagingRegistrar|*CapabilityAccessManager.dll,-1|*CapabilityAccessManager.dll,-2|85
+CDD|Canonical Display Driver|1|3+|0||Video Init|\SystemRoot\System32\cdd.dll|||*cdd.dll,-101|*cdd.dll,-102
+CDPSvc|Connected Devices Platform Service|32|2|1|NT AUTHORITY\LocalService||* -k LocalService -p|*CDPSvc.dll|ncbservice RpcSS Tcpip|*cdpsvc.dll,-100|*cdpsvc.dll,-101|c1
+cdrom|CD-ROM Driver|1|1|1||SCSI CDROM Class|\SystemRoot\System32\drivers\cdrom.sys|||@cdrom.inf,%cdrom_ServiceDesc%;CD-ROM Driver
+CertPropSvc|Certificate Propagation|32|3|1|LocalSystem||* -k netsvcs|*certprop.dll|RpcSs|*certprop.dll,-11|*certprop.dll,-12|85
+CimFS||2|1|1||File system||||=|=
+CldFlt|Windows Cloud Files Filter Driver|2|2|1||FSFilter HSM|system32\drivers\cldflt.sys||FltMgr|=
+CLFS|Common Log (CLFS)|1|0|3||Filter|System32\drivers\CLFS.sys|||*drivers\clfs.sys,-100|*drivers\clfs.sys,-101
+ClipSVC|Client License Service (ClipSVC)|32|3|1|LocalSystem||^ -k wsappx -p|*ClipSVC.dll|rpcss|*ClipSVC.dll,-103|*ClipSVC.dll,-104
+cloudidsvc|Microsoft Cloud Identity Service|16|3|1|NT AUTHORITY\NetworkService||* -k CloudIdServiceGroup -p|*cloudidsvc.dll||*cloudidsvc.dll,-100|*cloudidsvc.dll,-101
+CNG||1|0|3||Core|System32\Drivers\cng.sys|||=|=
+COMSysApp|COM+ System Application|16|3|1|LocalSystem||%SystemRoot%\system32\dllhost.exe /Processid:{02D4B3F1-FD88-11D1-960D-00805FC79235}||RpcSs EventSystem SENS|@comres.dll,-947|@comres.dll,-948
+condrv|Console Driver|1|3+|1||Base|System32\drivers\condrv.sys|||=
+CoreMessagingRegistrar|CoreMessaging|32|2|1|NT AUTHORITY\LocalService||* -k LocalServiceNoNetwork -p|*coremessaging.dll|rpcss|*coremessaging.dll,-1|*coremessaging.dll,-2|0
+CryptSvc|Cryptographic Services|16|2|1|NT Authority\NetworkService||* -k NetworkService -p|*cryptsvc.dll|RpcSs|*cryptsvc.dll,-1001|*cryptsvc.dll,-1002|85
+CSC|Offline Files Driver|1|1|1||network|system32\drivers\csc.sys||rdbss|*cscsvc.dll,-202|*cscsvc.dll,-203
+CscService|Offline Files|32|3|1|LocalSystem|ProfSvc_Group|^ -k LocalSystemNetworkRestricted -p|*cscsvc.dll|RpcSs|*cscsvc.dll,-200|*cscsvc.dll,-201
+DcomLaunch|DCOM Server Process Launcher|32|2|1|LocalSystem|COM Infrastructure|* -k DcomLaunch -p|*rpcss.dll||@combase.dll,-5012|@combase.dll,-5013|80+
+dcsvc|Declared Configuration(DC) service|16|3|1|LocalSystem||* -k netsvcs -p|*dcsvc.dll|rpcss|*dcsvc.dll,-101|*dcsvc.dll,-102
+defragsvc|Optimize drives|16|3|1|localSystem||* -k defragsvc|*defragsvc.dll|RPCSS|*defragsvc.dll,-101|*defragsvc.dll,-102
+DeviceAssociationService|Device Association Service|32|2|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*das.dll||*das.dll,-100|*das.dll,-101|405
+DeviceInstall|Device Install Service|32|3|1|LocalSystem|PlugPlay|* -k DcomLaunch -p|*umpnpmgr.dll||*umpnpmgr.dll,-100|*umpnpmgr.dll,-101|509
+DevQueryBroker|DevQuery Background Discovery Broker|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*DevQueryBroker.dll||*DevQueryBroker.dll,-100|*DevQueryBroker.dll,-101|25
+Dfsc|DFS Namespace Client Driver|2|1|1||Network|System32\Drivers\dfsc.sys||Mup|*wkssvc.dll,-1008|*wkssvc.dll,-1009
+Dhcp|DHCP Client|32|2|1|NT Authority\LocalService|TDI|* -k LocalServiceNetworkRestricted -p|*dhcpcore.dll|NSI Afd|*dhcpcore.dll,-100|*dhcpcore.dll,-101|5
+diagsvc|Diagnostic Execution Service|32|3|1|LocalSystem||^ -k diagnostics|*DiagSvc.dll|RpcSs|*DiagSvc.dll,-100|*DiagSvc.dll,-101
+DiagTrack|Connected User Experiences and Telemetry|16|2|1|LocalSystem||^ -k utcsvc -p|*diagtrack.dll|RpcSs|*diagtrack.dll,-3001|*diagtrack.dll,-3002|13c5
+DialogBlockingService|DialogBlockingService|32|4|1|LocalSystem||* -k DialogBlockingService|*DialogBlockingService.dll||*DialogBlockingService.dll,-100|*DialogBlockingService.dll,-101
+disk|Disk Driver|1|0|1|||System32\drivers\disk.sys|||@disk.inf,%disk_ServiceDesc%;Laufwerktreiber
+DispBrokerDesktopSvc|Display Policy Service|32|2|1|NT AUTHORITY\LocalService||* -k LocalService -p|*DispBroker.Desktop.dll|RpcSS|*dispbroker.desktop.dll,-101|*dispbroker.desktop.dll,-102
+DisplayEnhancementService|Display Enhancement Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*Microsoft.Graphics.Display.DisplayEnhancementService.dll||*Microsoft.Graphics.Display.DisplayEnhancementService.dll,-1000|*Microsoft.Graphics.Display.DisplayEnhancementService.dll,-1001
+DmEnrollmentSvc|Device Management Enrollment Service|16|3|1|LocalSystem||* -k netsvcs -p|*Windows.Internal.Management.dll|rpcss|*Windows.Internal.Management.dll,-100|*Windows.Internal.Management.dll,-101
+dmwappushservice|Device Management Wireless Application Protocol (WAP) Push message Routing Service|32|3|1|LocalSystem||* -k netsvcs -p|*dmwappushsvc.dll|rpcss|*dmwappushsvc.dll,-200|*dmwappushsvc.dll,-201
+Dnscache|DNS Client|16|2|1|NT AUTHORITY\NetworkService|TDI|* -k NetworkService -p|*dnsrslvr.dll|nsi Afd|*dnsapi.dll,-101|*dnsapi.dll,-102|58
+DoSvc|Delivery Optimization|16|2|1|NT Authority\NetworkService||^ -k NetworkService -p|*dosvc.dll|rpcss|*dosvc.dll,-100|*dosvc.dll,-101|5c1
+dot3svc|Wired AutoConfig|32|3|1|localSystem|TDI|* -k LocalSystemNetworkRestricted -p|*dot3svc.dll|RpcSs Ndisuio Eaphost|*dot3svc.dll,-1102|*dot3svc.dll,-1103
+DPS|Diagnostic Policy Service|32|2|1|NT AUTHORITY\LocalService||^ -k LocalServiceNoNetwork -p|*dps.dll||*dps.dll,-500|*dps.dll,-501|5
+DsmSvc|Device Setup Manager|32|3|1|LocalSystem||* -k netsvcs -p|*DeviceSetupManager.dll|RpcSs|*DeviceSetupManager.dll,-1000|*DeviceSetupManager.dll,-1001
+DsSvc|Data Sharing Service|32|3|0|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*DsSvc.dll||*dssvc.dll,-10003|*dssvc.dll,-10002|501
+DusmSvc|Data Usage|16|2|1|NT Authority\LocalService|TDI|^ -k LocalServiceNetworkRestricted -p -s DusmSvc|*dusmsvc.dll|RpcSs|*dusmsvc.dll,-1|*dusmsvc.dll,-2
+DXGKrnl|LDDM Graphics Subsystem|1|0|0||Video Init|System32\drivers\dxgkrnl.sys|||=|Controls the underlying video driver stacks to provide fully-featured display capabilities.
+EapHost|Extensible Authentication Protocol|16|3|1|localSystem||^ -k netsvcs -p|*eapsvc.dll|RPCSS KeyIso|*eapsvc.dll,-1|*eapsvc.dll,-2
+EFS|Encrypting File System (EFS)|32|3|1|LocalSystem||%SystemRoot%\System32\lsass.exe|*efssvc.dll|RPCSS|*efssvc.dll,-100|*efssvc.dll,-101
+EhStorClass|Enhanced Storage Filter Driver|1|0|1||SCSI Class|System32\drivers\EhStorClass.sys|||*drivers\EhStorClass.sys,-100|*drivers\EhStorClass.sys,-101
+embeddedmode|Embedded Mode|32|3|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*embeddedmodesvc.dll|BrokerInfrastructure|*embeddedmodesvc.dll,-201|*embeddedmodesvc.dll,-202
+EntAppSvc|Enterprise App Management Service|32|3|1|LocalSystem||* -k appmodelRedirectionGuard -p|*EnterpriseAppMgmtSvc.dll|rpcss|@EnterpriseAppMgmtSvc.dll,-1|@EnterpriseAppMgmtSvc.dll,-2
+EventLog|Windows Event Log|32|2|1|NT AUTHORITY\LocalService|Event Log|^ -k LocalServiceNetworkRestricted -p|*wevtsvc.dll||*wevtsvc.dll,-200|*wevtsvc.dll,-201|205
+EventSystem|COM+ Event System|32|2|1|NT AUTHORITY\LocalService||* -k LocalServiceRedirectionGuard -p|*es.dll|rpcss|@comres.dll,-2450|@comres.dll,-2451
+fdPHost|Function Discovery Provider Host|32|3|1|NT AUTHORITY\LocalService||* -k LocalService -p|*fdPHost.dll|RpcSs http|*fdPHost.dll,-100|*fdPHost.dll,-101|81
+FDResPub|Function Discovery Resource Publication|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceAndNoImpersonation -p|*fdrespub.dll|RpcSs http fdphost|*fdrespub.dll,-100|*fdrespub.dll,-101|45
+fhsvc|File History Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*fhsvc.dll|RpcSs|*fhsvc.dll,-101|*fhsvc.dll,-102
+FileCrypt|FileCrypt|2|1|3||FSFilter Encryption|system32\drivers\filecrypt.sys||FltMgr|*drivers\filecrypt.sys,-100|*drivers\filecrypt.sys,-101
+FileInfo|File Information FS MiniFilter|2|0|1||FSFilter Bottom|System32\drivers\fileinfo.sys||fltmgr|*drivers\fileinfo.sys,-100|*drivers\fileinfo.sys,-101
+FltMgr|FltMgr|2|0|3||FSFilter Infrastructure|system32\drivers\fltmgr.sys|||*drivers\fltmgr.sys,-10001|*drivers\fltmgr.sys,-10000
+FontCache|Windows Font Cache Service|32|2|1|NT AUTHORITY\LocalService|AudioGroup|* -k LocalService -p|*FntCache.dll||*FntCache.dll,-100|*FntCache.dll,-101|5
+FontCache3.0.0.0|Windows Presentation Foundation Font Cache 3.0.0.0|16|3|1|NT Authority\LocalService||%systemroot%\Microsoft.Net\Framework64\v3.0\WPF\PresentationFontCache.exe|||*PresentationHost.exe,-3309|*PresentationHost.exe,-3310
+FrameServer|Windows Camera Frame Server|32|3|1|NT AUTHORITY\LocalService||^ -k Camera|*FrameServer.dll|rpcss|*FrameServer.dll,-100|*FrameServer.dll,-101|405
+FrameServerMonitor|Windows Camera Frame Server Monitor|16|3|1|LocalSystem||^ -k CameraMonitor|*FrameServerMonitor.dll|rpcss|*FrameServerMonitor.dll,-100|*FrameServerMonitor.dll,-101
+fse|Flow steering engine|1|0|1||NDIS Wrapper|system32\drivers\fse.sys|||=
+fvevol|BitLocker Drive Encryption Filter Driver|1|0|3||PnP Filter|System32\DRIVERS\fvevol.sys|||*drivers\fvevol.sys,-100|*drivers\fvevol.sys,-100
+GPIOClx0101|Microsoft GPIO Class Extension Driver|1|3+|3||System Bus Extender|System32\Drivers\msgpioclx.sys||acpiex|=
+gpsvc|Group Policy Client|16|2|1|LocalSystem|ProfSvc_Group|%windir%\system32\svchost.exe -k GPSvcGroup|*gpsvc.dll|RPCSS Mup|@gpapi.dll,-112|@gpapi.dll,-113|541
+GraphicsPerfSvc|GraphicsPerfSvc|32|3|0|LocalSystem||^ -k GraphicsPerfSvcGroup|*GraphicsPerfSvc.dll||*GraphicsPerfSvc.dll,-100|*GraphicsPerfSvc.dll,-101
+HgClientService|Host Guardian Client Service|32|3|1|LocalSystem||^ -k netsvcsRedirectionGuard -p|*hgclientservice.dll|Winmgmt|*hgclientservice.dll,-100|*hgclientservice.dll,-101
+hidserv|Human Interface Device Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*hidserv.dll||*hidserv.dll,-101|*hidserv.dll,-102|85
+hpatchmon|Hotpatch Monitoring Service|16|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*hpatchmon.dll||*hpatchmon.dll,-100|*hpatchmon.dll,-101
+HTTP|HTTP Service|1|3+|1|||system32\drivers\HTTP.sys|||*drivers\http.sys,-1|*drivers\http.sys,-2
+icssvc|Windows Mobile Hotspot Service|32|3|1|NT Authority\LocalService|TDI|* -k LocalServiceNetworkRestricted -p|*tetheringservice.dll|RpcSs wcmsvc|*tetheringservice.dll,-4097|*tetheringservice.dll,-4098
+IKEEXT|IKE and AuthIP IPsec Keying Modules|32|2|1|LocalSystem||* -k netsvcs -p|*ikeext.dll|BFE nsi|*ikeext.dll,-501|*ikeext.dll,-502|45
+InstallService|Microsoft Store Install Service|16|3|0|LocalSystem||^ -k netsvcs -p|*InstallService.dll|rpcss|*InstallService.dll,-200|*InstallService.dll,-201|1041
+InventorySvc|Inventory and Compatibility Appraisal service|32|2|1|LocalSystem||* -k InvSvcGroup -p|*inventorysvc.dll|RpcSs|*inventorysvc.dll,-501|*inventorysvc.dll,-502|5
+iorate|Disk I/O Rate Filter Driver|1|0|3||PnP Filter|system32\drivers\iorate.sys|||*drivers\iorate.sys,-101|*drivers\iorate.sys,-102
+iphlpsvc|IP Helper|32|2|1|LocalSystem||^ -k NetSvcs -p|*iphlpsvc.dll|RpcSS tcpip nsi WinHttpAutoProxySvc|*iphlpsvc.dll,-500|*iphlpsvc.dll,-501|c9
+IpxlatCfgSvc|IP Translation Configuration Service|32|3|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*IpxlatCfg.dll|nsi|*ipxlatcfg.dll,-500|*ipxlatcfg.dll,-501
+kbdclass|Keyboard Class Driver|1|3+|1|||\SystemRoot\System32\drivers\kbdclass.sys|||@keyboard.inf,%kbdclass.SvcDesc%;Tastaturklassentreiber
+KeyIso|CNG Key Isolation|32|3|1|LocalSystem||%SystemRoot%\system32\lsass.exe|*keyiso.dll|RpcSs|@keyiso.dll,-100|@keyiso.dll,-101
+KSecDD||1|0|3||Base|System32\Drivers\ksecdd.sys|||=|=
+KSecPkg||1|0|3||Cryptography|System32\Drivers\ksecpkg.sys|||=|=
+KtmRm|KtmRm for Distributed Transaction Coordinator|32|3|1|NT AUTHORITY\NetworkService||^ -k NetworkServiceAndNoImpersonation -p|*msdtckrm.dll|RPCSS SamSS|@comres.dll,-2946|@comres.dll,-2947
+LanmanServer|Server|32|2|1|LocalSystem||* -k netsvcs -p|*srvsvc.dll|SamSS Srv2|*srvsvc.dll,-100|*srvsvc.dll,-101
+LanmanWorkstation|Workstation|32|2|1|NT AUTHORITY\NetworkService|NetworkProvider|^ -k NetworkService -p|*wkssvc.dll|MRxSmb20 NSI Bowser|*wkssvc.dll,-100|*wkssvc.dll,-101|43
+lfsvc|Geolocation Service|32|3|1|LocalSystem||* -k netsvcsRedirectionGuard -p|*lfsvc.dll|RpcSs|*lfsvc.dll,-1|*lfsvc.dll,-2|1081
+LicenseManager|Windows License Manager Service|32|3|0|NT Authority\LocalService||^ -k LocalService -p|*LicenseManagerSvc.dll|rpcss|*licensemanagersvc.dll,-200|*licensemanagersvc.dll,-201
+lltdio|Link-Layer Topology Discovery Mapper I/O Driver|1|2|1||NDIS|system32\drivers\lltdio.sys|||*lltdres.dll,-6|*lltdres.dll,-6
+lltdsvc|Link-Layer Topology Discovery Mapper|32|3|1|NT AUTHORITY\LocalService||^ -k LocalService -p|*lltdsvc.dll|rpcss lltdio|*lltdres.dll,-1|*lltdres.dll,-2
+lmhosts|TCP/IP NetBIOS Helper|32|3|1|NT AUTHORITY\LocalService|TDI|^ -k LocalServiceNetworkRestricted -p||Afd|*lmhsvc.dll,-101|*lmhsvc.dll,-102
+LSM|Local Session Manager|32|2|1|LocalSystem|COM Infrastructure|* -k DcomLaunch -p|*lsm.dll|RpcEptMapper DcomLaunch RpcSs|@%windir%\system32\lsm.dll,-1001|@%windir%\system32\lsm.dll,-1002|0
+luafv|UAC File Virtualization|2|2|1||FSFilter Virtualization|\SystemRoot\system32\drivers\luafv.sys||FltMgr|*drivers\luafv.sys,-100|*drivers\luafv.sys,-101
+LxpSvc|Language Experience Service|32|3|0|LocalSystem||* -k netsvcs|*LanguageOverlayServer.dll||*LanguageOverlayServer.dll,-100|*LanguageOverlayServer.dll,-101
+MapsBroker|Downloaded Maps Manager|16|2|1|NT AUTHORITY\NetworkService|NetworkService|^ -k NetworkService -p|*moshost.dll|rpcss|*moshost.dll,-100|*moshost.dll,-101
+McmSvc|Mobile Connectivity Management Service|16|3|1|NT SERVICE\McmSvc|TDI|* -k McmSvc -p -s McmSvc|*McmSvc.dll|wlpasvc wwansvc|*mcmsvc.dll,-257|*mcmsvc.dll,-258
+McpManagementService|McpManagementService|16|3|1|LocalSystem||* -k McpManagementServiceGroup|*McpManagementService.dll|RpcSs|*McpManagementService.dll,-100|*McpManagementService.dll,-101
+midisrv|Windows MIDI Service|16|3|1|NT AUTHORITY\LocalService||%systemroot%\system32\midisrv.exe||rpcss AudioEndpointBuilder|*midisrv.exe,-101|*midisrv.exe,-102
+MMCSS|Multimedia Class Scheduler|1|2|1|||\SystemRoot\system32\drivers\mmcss.sys|||*drivers\mmcss.sys,-100|*drivers\mmcss.sys,-101
+monitor|Microsoft Monitor Class Function Driver Service|1|3+|1|||\SystemRoot\System32\drivers\monitor.sys|||@monitor.inf,%Monitor.SVCDESC%;Microsoft Monitor Class Function Driver Service
+mouclass|Mouse Class Driver|1|3+|1|||\SystemRoot\System32\drivers\mouclass.sys|||@msmouse.inf,%mouclass.SvcDesc%;Mausklassentreiber
+mountmgr|Mount Point Manager|1|0|3||System Bus Extender|System32\drivers\mountmgr.sys|||*drivers\mountmgr.sys,-100|*drivers\mountmgr.sys,-101
+mpsdrv|Windows Defender Firewall Authorization Driver|1|3+|1||network|System32\drivers\mpsdrv.sys|||*drivers\mpsdrv.sys,-23092|*drivers\mpsdrv.sys,-23093
+mpssvc|Windows Defender Firewall|32|2|1|NT Authority\LocalService|NetworkProvider|* -k LocalServiceNoNetworkFirewall -p|*mpssvc.dll|mpsdrv bfe nsi|*FirewallAPI.dll,-23090|*FirewallAPI.dll,-23091|0+
+mrxsmb|SMB MiniRedirector Wrapper and Engine|2|3+|1||Network|system32\DRIVERS\mrxsmb.sys||rdbss|*wkssvc.dll,-1002|*wkssvc.dll,-1003
+mrxsmb20|SMB 2.0 MiniRedirector|2|3+|1||Network|system32\DRIVERS\mrxsmb20.sys||mrxsmb|*wkssvc.dll,-1006|*wkssvc.dll,-1007
+MSDTC|Distributed Transaction Coordinator|16|3|1|NT AUTHORITY\NetworkService||%SystemRoot%\System32\msdtc.exe||RPCSS SamSS|@comres.dll,-2797|@comres.dll,-2798|5
+Msfs||2|1|1||File system||||=|=
+msisadrv||1|0|3||Boot Bus Extender|System32\drivers\msisadrv.sys|||=|=
+MSiSCSI|Microsoft iSCSI Initiator Service|32|3|1|LocalSystem|iSCSI|* -k netsvcs -p|*iscsiexe.dll||*iscsidsc.dll,-5000|*iscsidsc.dll,-5001
+msiserver|Windows Installer|16|3|1|LocalSystem||%systemroot%\system32\msiexec.exe /V||rpcss|*msimsg.dll,-27|*msimsg.dll,-32
+MsKeyboardFilter|Microsoft Keyboard Filter|32|4|1|LocalSystem||* -k netsvcs -p|*KeyboardFilterSvc.dll||*KeyboardFilterSvc.dll,-101|*KeyboardFilterSvc.dll,-102
+MsLldp|Microsoft Link-Layer Discovery Protocol|1|2|1||NDIS|system32\drivers\mslldp.sys|||*drivers\mslldp.sys,-200|*drivers\mslldp.sys,-201
+mssmbios|Microsoft System Management BIOS Driver|1|1|1|||\SystemRoot\System32\drivers\mssmbios.sys|||@mssmbios.inf,%mssmbios_svcdesc%;Microsoft System Management BIOS Driver
+Mup|MUP|2|0|1||Network|System32\Drivers\mup.sys|||*drivers\mup.sys,-101|*drivers\mup.sys,-102
+NaturalAuthentication|Natural Authentication|32|3|1|LocalSystem||* -k netsvcs -p|*NaturalAuth.dll|RpcSs ProfSvc Schedule|*NaturalAuth.dll,-100|*NaturalAuth.dll,-101
+NcaSvc|Network Connectivity Assistant|32|3|1|LocalSystem||^ -k NetSvcs -p|*ncasvc.dll|BFE dnscache NSI iphlpsvc|*ncasvc.dll,-3009|*ncasvc.dll,-3008
+NcbService|Network Connection Broker|32|3+|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*ncbservice.dll|RpcSS tcpip BrokerInfrastructure|*ncbservice.dll,-500|*ncbservice.dll,-501|81
+NcdAutoSetup|Network Connected Devices Auto-Setup|32|3|1|NT AUTHORITY\LocalService||^ -k LocalServiceNoNetwork -p|*NcdAutoSetup.dll|netprofm|*NcdAutoSetup.dll,-100|*NcdAutoSetup.dll,-101
+NDIS|NDIS System Driver|1|0|3||NDIS Wrapper|system32\drivers\ndis.sys|||*drivers\ndis.sys,-200|*drivers\ndis.sys,-201
+NdisCap|Microsoft NDIS Capture|1|1|1||NDIS|System32\drivers\ndiscap.sys|||*drivers\ndiscap.sys,-5000|*drivers\ndiscap.sys,-5000
+Ndisuio|NDIS Usermode I/O Protocol|1|3+|1||NDIS|system32\drivers\ndisuio.sys|||=
+ndproxy|NDIS Proxy Driver|1|3+|1||PNP_TDI|System32\DRIVERS\NDProxy.sys|||*drivers\ndproxy.sys,-6000|*drivers\ndproxy.sys,-6000
+Ndu|Windows Network Data Usage Monitoring Driver|1|2|1|||system32\drivers\Ndu.sys||tcpip|*drivers\Ndu.sys,-10001|*drivers\Ndu.sys,-10002
+NetBIOS|NetBIOS Interface|2|1|1||NetBIOSGroup|system32\drivers\netbios.sys|||@%windir%\system32\drivers\netbios.sys,-503|@%windir%\system32\drivers\netbios.sys,-502
+NetBT|NETBT|1|1|1||PNP_TDI|System32\DRIVERS\netbt.sys||Tdx tcpip|*drivers\netbt.sys,-2|*drivers\netbt.sys,-1
+Netlogon|Netlogon|32|3|1|LocalSystem|MS_WindowsRemoteValidation|%systemroot%\system32\lsass.exe|*netlogon.dll|LanmanWorkstation|*netlogon.dll,-102|*netlogon.dll,-103
+Netman|Network Connections|32|3|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*netman.dll|RpcSs nsi|*netman.dll,-109|*netman.dll,-110
+netprofm|Network List Service|32|3+|1|NT AUTHORITY\NetworkService||^ -k netprofm -p|*netprofmsvc.dll|NSI RpcSs TcpIp|*netprofmsvc.dll,-202|*netprofmsvc.dll,-203|481
+NetSetupSvc|Network Setup Service|32|3|1|LocalSystem||^ -k netsvcs -p|*NetSetupSvc.dll|RpcSs|*NetSetupSvc.dll,-3|*NetSetupSvc.dll,-4
+NetTcpPortSharing|Net.Tcp Port Sharing Service|32|4|1|NT AUTHORITY\LocalService||%systemroot%\Microsoft.NET\Framework64\v4.0.30319\SMSvcHost.exe|||@%systemroot%\Microsoft.NET\Framework64\v4.0.30319\ServiceModelInstallRC.dll,-8201|@%systemroot%\Microsoft.NET\Framework64\v4.0.30319\ServiceModelInstallRC.dll,-8200
+NgcCtnrSvc|Microsoft Passport Container|16|3|1|NT AUTHORITY\LocalService|Cryptography|* -k LocalServiceNetworkRestricted -p|*NgcCtnrSvc.dll|RpcSs|*NgcCtnrSvc.dll,-1|*NgcCtnrSvc.dll,-2
+NgcSvc|Microsoft Passport|32|3|1|LocalSystem|Cryptography|* -k LocalSystemNetworkRestricted -p|*ngcsvc.dll|RpcSs|*ngcsvc.dll,-100|*ngcsvc.dll,-101
+NlaSvc|Network Location Awareness|32|3|1|NT AUTHORITY\NetworkService||^ -k netprofm -p|*netprofmsvc.dll||*netprofmsvc.dll,-208|*netprofmsvc.dll,-209
+Npfs||2|1|1||File system||||=|=
+npsvctrig|Named pipe service trigger provider|1|1|2|||\SystemRoot\System32\drivers\npsvctrig.sys|||@npsvctrig.inf,%NPSVCTRIG.SvcDisplayName%;Named pipe service trigger provider
+nsi|Network Store Interface Service|32|2|1|NT Authority\LocalService||* -k LocalService -p||rpcss nsiproxy|*nsisvc.dll,-200|*nsisvc.dll,-201
+nsiproxy|NSI Proxy Service Driver|1|1|1|||system32\drivers\nsiproxy.sys|||*drivers\nsiproxy.sys,-2|*drivers\nsiproxy.sys,-1
+Ntfs||2|3+|1||Boot File System||||=|=
+Null||1|1|1||Base||||=|=
+nvagent|Network Virtualization Service|32|3|1|LocalSystem||* -k NetSvcs|*NvAgent.dll||*NvAgent.dll,-100|*NvAgent.dll,-101|d
+partmgr|Partition driver|1|0|3||Boot Bus Extender|System32\drivers\partmgr.sys|||*drivers\partmgr.sys,-100|*drivers\partmgr.sys,-101
+PcaSvc|Program Compatibility Assistant Service|32|2|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*pcasvc.dll|RpcSs|*pcasvc.dll,-1|*pcasvc.dll,-2|85
+pci|PCI Bus Driver|1|0|3||Boot Bus Extender|System32\drivers\pci.sys|||@pci.inf,%pci_svcdesc%;PCI-Bus-Treiber
+pcw|Performance Counters for Windows Driver|1|0|1||System Reserved|System32\drivers\pcw.sys|||=
+pdc|PDC|1|0|3||Boot Bus Extender|system32\drivers\pdc.sys|||*drivers\pdc.sys,-100|*drivers\pdc.sys,-101
+PEAUTH|PEAUTH|1|2|1|||system32\drivers\peauth.sys|||=
+PeerDistSvc|BranchCache|32|3|1|NT AUTHORITY\NetworkService||^ -k PeerDist|*peerdistsvc.dll|http|*peerdistsvc.dll,-9000|*peerdistsvc.dll,-9001
+PerfHost|Performance Counter DLL Host|16|3|1|NT AUTHORITY\LocalService||%SystemRoot%\SysWow64\perfhost.exe||RPCSS|@%systemroot%\sysWow64\perfhost.exe,-2|@%systemroot%\SysWow64\perfhost.exe,-1
+PhoneSvc|Phone Service|32|3|1|NT Authority\LocalService||* -k LocalService -p|*PhoneService.dll|RpcSs|*PhoneserviceRes.dll,-10000|*PhoneserviceRes.dll,-10001|401
+pla|Performance Logs & Alerts|32|3|1|NT AUTHORITY\LocalService||^ -k LocalServiceNoNetwork -p|*pla.dll|RPCSS|*pla.dll,-500|*pla.dll,-501
+PlugPlay|Plug and Play|32|3|1|LocalSystem|PlugPlay|* -k DcomLaunch -p|*umpnpmgr.dll||*umpnpmgr.dll,-200|*umpnpmgr.dll,-101|5+
+PolicyAgent|IPsec Policy Agent|32|3|1|NT Authority\NetworkService||* -k NetworkServiceNetworkRestricted -p|*ipsecsvc.dll|Tcpip bfe|*polstore.dll,-5010|*polstore.dll,-5011|5
+Power|Power|32|2|1|LocalSystem|Plugplay|* -k DcomLaunch -p|*umpo.dll||*umpo.dll,-100|*umpo.dll,-101|0+
+PrintDeviceConfigurationService|Print Device Configuration Service|32|3|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*PrintDeviceConfigurationService.dll|RPCSS|*PrintDeviceConfigurationService.dll,-3|*PrintDeviceConfigurationService.dll,-4
+ProfSvc|User Profile Service|32|2|1|LocalSystem|profsvc_group|* -k UserProfileService -p|*profsvc.dll|RpcSs|*profsvc.dll,-300|*profsvc.dll,-301|5
+Psched|QoS Packet Scheduler|1|1|1||NDIS|System32\drivers\pacer.sys|||@%windir%\System32\drivers\pacer.sys,-101|@%windir%\System32\drivers\pacer.sys,-101
+PushToInstall|Windows PushToInstall Service|32|3|0|LocalSystem||^ -k netsvcs -p|*PushToInstall.dll|rpcss|*pushtoinstall.dll,-200|*pushtoinstall.dll,-201
+QWAVE|Quality Windows Audio Video Experience|32|3|1|NT AUTHORITY\LocalService||%windir%\system32\svchost.exe -k LocalServiceAndNoImpersonation -p|%windir%\system32\qwave.dll|rpcss psched QWAVEdrv LLTDIO|*qwave.dll,-1|*qwave.dll,-2|45
+RasAuto|Remote Access Auto Connection Manager|32|3|1|localSystem||^ -k netsvcs -p|*rasauto.dll|RasAcd|*rasauto.dll,-200|*rasauto.dll,-201
+RasMan|Remote Access Connection Manager|32|2|1|localSystem||^ -k netsvcs|*rasmans.dll|TapiSrv SstpSvc|*rasmans.dll,-200|*rasmans.dll,-201|10c5+
+rdbss|Redirected Buffering Sub System|2|1|1||Network|system32\DRIVERS\rdbss.sys||Mup|*wkssvc.dll,-1000|*wkssvc.dll,-1001
+rdpbus|Remote Desktop Device Redirector Bus Driver|1|3+|1|||\SystemRoot\System32\drivers\rdpbus.sys|||@rdpbus.inf,%rdpbus_svcdesc%;Remote Desktop Device Redirector Bus Driver
+rdyboost|ReadyBoost|1|0|3||PnP Filter|System32\drivers\rdyboost.sys|||=|=
+refsdedupsvc|ReFS Dedup Service|16|3|1|LocalSystem||%SystemRoot%\System32\ReFsDedupSvc.exe||RpcSs schedule|*ReFsDedupSvc.exe,-100|*ReFsDedupSvc.exe,-101
+RemoteAccess|Routing and Remote Access|32|4|1|localSystem||^ -k netsvcs|*mprdim.dll|RpcSS Bfe RasMan Http|*mprdim.dll,-200|*mprdim.dll,-201|+
+RemoteRegistry|Remote Registry|32|4|1|NT AUTHORITY\LocalService||* -k localService -p|*regsvc.dll|RPCSS|@regsvc.dll,-1|@regsvc.dll,-2
+RetailDemo|Retail Demo Service|32|3|1|LocalSystem||^ -k rdxgroup|*RDXService.dll||*RDXService.dll,-256|*RDXService.dll,-257
+RmSvc|Radio Management Service|32|3+|1|NT AUTHORITY\LocalService||^ -k LocalServiceNetworkRestricted|*RMapi.dll|RpcSs|*RMapi.dll,-1001|*RMapi.dll,-1002|401
+RpcEptMapper|RPC Endpoint Mapper|32|2|1|NT AUTHORITY\NetworkService|COM Infrastructure|* -k RPCSS -p|*RpcEpMap.dll||@%windir%\system32\RpcEpMap.dll,-1001|@%windir%\system32\RpcEpMap.dll,-1002|0+
+RpcLocator|Remote Procedure Call (RPC) Locator|16|3|1|NT AUTHORITY\NetworkService||%SystemRoot%\system32\locator.exe|||*Locator.exe,-2|*Locator.exe,-3
+RpcSs|Remote Procedure Call (RPC)|32|2|1|NT AUTHORITY\NetworkService|COM Infrastructure|* -k rpcss -p|*rpcss.dll|RpcEptMapper DcomLaunch|@combase.dll,-5010|@combase.dll,-5011|c0+
+rspndr|Link-Layer Topology Discovery Responder|1|2|1||NDIS|system32\drivers\rspndr.sys|||*lltdres.dll,-5|*lltdres.dll,-5
+SamSs|Security Accounts Manager|32|2|1|LocalSystem|MS_WindowsLocalValidation|%SystemRoot%\system32\lsass.exe||RPCSS|*samsrv.dll,-1|*samsrv.dll,-2|0
+SCardSvr|Smart Card|32|3|1|NT AUTHORITY\LocalService|SmartCardGroup|* -k LocalServiceAndNoImpersonation|*SCardSvr.dll||*SCardSvr.dll,-1|*SCardSvr.dll,-5|481
+ScDeviceEnum|Smart Card Device Enumeration Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted|*ScDeviceEnum.dll||*ScDeviceEnum.dll,-100|*ScDeviceEnum.dll,-101
+Schedule|Task Scheduler|32|2|1|LocalSystem|SchedulerGroup|* -k netsvcs -p|*schedsvc.dll|RPCSS SystemEventsBroker|*schedsvc.dll,-100|*schedsvc.dll,-101|12c5
+SCPolicySvc|Smart Card Removal Policy|32|3|1|LocalSystem||* -k netsvcs|*certprop.dll|RpcSs|*certprop.dll,-13|*certprop.dll,-14
+SDRSVC|Windows Backup|16|3|1|localSystem||* -k SDRSVC|*SDRSVC.dll|RPCSS|*sdrsvc.dll,-107|*sdrsvc.dll,-102
+seclogon|Secondary Logon|32|3|1|LocalSystem||%windir%\system32\svchost.exe -k netsvcs -p|%windir%\system32\seclogon.dll||*seclogon.dll,-7001|*seclogon.dll,-7000|82
+SecurityHealthService|Windows Security Service|16|3|1|LocalSystem||%SystemRoot%\system32\SecurityHealthService.exe||RpcSs|*SecurityHealthAgent.dll,-1002|*SecurityHealthAgent.dll,-1001|1c0
+SEMgrSvc|Payments and NFC/SE Manager|16|3|0|NT AUTHORITY\LocalService||* -k LocalService -p|*SEMgrSvc.dll|RpcSs|*SEMgrSvc.dll,-1001|*SEMgrSvc.dll,-1002
+SENS|System Event Notification Service|32|2|1|LocalSystem|ProfSvc_Group|* -k netsvcsRedirectionGuard -p|*sens.dll|EventSystem|*Sens.dll,-200|*Sens.dll,-201|41
+SensorDataService|Sensor Data Service|16|3|1|LocalSystem||%SystemRoot%\System32\SensorDataService.exe|||*SensorDataService.exe,-101|*SensorDataService.exe,-102
+SensorService|Sensor Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*SensorService.dll||*sensorservice.dll,-1000|*sensorservice.dll,-1001|101
+SensrSvc|Sensor Monitoring Service|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceAndNoImpersonation -p|*sensrsvc.dll||*sensrsvc.dll,-1000|*sensrsvc.dll,-1001
+SessionEnv|Remote Desktop Configuration|32|3|1|localSystem||^ -k SessionEnvSvc -p|*sessenv.dll|RPCSS LanmanWorkstation|*SessEnv.dll,-1026|*SessEnv.dll,-1027|281
+SharedAccess|Internet Connection Sharing (ICS)|32|3|1|LocalSystem||^ -k netsvcs -p|*ipnathlp.dll|BFE|*ipnathlp.dll,-106|*ipnathlp.dll,-107
+ShellHWDetection|Shell Hardware Detection|32|2|0|LocalSystem|ShellSvcGroup|^ -k netsvcs -p|*shsvcs.dll|RpcSs|*shsvcs.dll,-12288|*shsvcs.dll,-12289|c1
+shpamsvc|Shared PC Account Manager|32|4|1|LocalSystem||^ -k netsvcsRedirectionGuard -p|*Windows.SharedPC.AccountManager.dll|RpcSs ProfSvc|*Windows.SharedPC.AccountManager.dll,-100|*Windows.SharedPC.AccountManager.dll,-101
+smphost|Microsoft Storage Spaces SMP|16|3|1|NT AUTHORITY\NetworkService||^ -k smphost|*smphost.dll|RPCSS|*smphost.dll,-102|*smphost.dll,-101
+SmsRouter|Microsoft Windows SMS Router Service.|32|3|1|NT Authority\LocalService||* -k LocalServiceNetworkRestricted -p|*SmsRouterSvc.dll|RpcSs|*SmsRouterSvc.dll,-10001|*SmsRouterSvc.dll,-10002
+spaceport|Storage Spaces Driver|1|0|3||System Bus Extender|System32\drivers\spaceport.sys|||@spaceport.inf,%Spaceport_ServiceDesc%;Storage Spaces Driver
+Spooler|Print Spooler|272|2|1|LocalSystem|SpoolerGroup|%SystemRoot%\System32\spoolsv.exe||RPCSS http|*spoolsv.exe,-1|*spoolsv.exe,-2|4c1
+sppsvc|Software Protection|16|2|1|NT AUTHORITY\NetworkService||%SystemRoot%\system32\sppsvc.exe||RpcSs|*sppsvc.exe,-101|*sppsvc.exe,-100
+srv2|Server SMB 2.xxx Driver|2|3+|1||Network|System32\DRIVERS\srv2.sys||srvnet|*srvsvc.dll,-104|*srvsvc.dll,-105
+srvnet||2|3+|1||Network|System32\DRIVERS\srvnet.sys|||=|=
+SSDPSRV|SSDP Discovery|32|3+|1|NT AUTHORITY\LocalService||* -k LocalServiceAndNoImpersonationRedirectionGuard -p|*ssdpsrv.dll|HTTP NSI|*ssdpsrv.dll,-100|*ssdpsrv.dll,-101|5
+SstpSvc|Secure Socket Tunneling Protocol Service|32|3|1|NT Authority\LocalService||* -k LocalService -p|*sstpsvc.dll||*sstpsvc.dll,-200|*sstpsvc.dll,-201|5
+StateRepository|State Repository Service|32|2|1|LocalSystem||* -k appmodel -p|*windows.staterepository.dll|rpcss|*windows.staterepository.dll,-1|*windows.staterepository.dll,-2|d
+StiSvc|Windows Image Acquisition (WIA)|16|2|1|NT Authority\LocalService||* -k imgsvc|*wiaservc.dll|RpcSs|*wiaservc.dll,-9|*wiaservc.dll,-10
+storahci|Microsoft Standard SATA AHCI Driver|1|0|3||SCSI Miniport|System32\drivers\storahci.sys|||@mshdc.inf,%storahci_ServiceDescription%;Microsoft Standard SATA AHCI Driver
+stornvme|Microsoft Standard NVM Express Driver|1|0|3||SCSI Miniport|System32\drivers\stornvme.sys|||@stornvme.inf,%StorNVMe_ServiceDesc%;Microsoft Standard NVM Express Driver
+storqosflt|Storage QoS Filter Driver|2|2|1||FSFilter Quota Management|system32\drivers\storqosflt.sys||FltMgr|*drivers\storqosflt.sys,-101|*drivers\storqosflt.sys,-102
+StorSvc|Storage Service|16|2|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*storsvc.dll||*StorSvc.dll,-100|*StorSvc.dll,-101|601
+svsvc|Spot Verifier|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*svsvc.dll||*svsvc.dll,-101|*svsvc.dll,-102
+swprv|Microsoft Software Shadow Copy Provider|16|3|1|LocalSystem||^ -k swprv|*swprv.dll|RPCSS|*swprv.dll,-103|*swprv.dll,-102
+SysMain|SysMain|32|2|0|LocalSystem|profsvc_group|* -k LocalSystemNetworkRestricted -p|*sysmain.dll|rpcss fileinfo|*sysmain.dll,-1000|*sysmain.dll,-1001|c5
+SystemEventsBroker|System Events Broker|32|2|1|LocalSystem||* -k DcomLaunch -p|*SystemEventsBrokerServer.dll|RpcEptMapper RpcSs|@%windir%\system32\SystemEventsBrokerServer.dll,-1001|@%windir%\system32\SystemEventsBrokerServer.dll,-1002|12c1+
+TapiSrv|Telephony|32|3|1|NT AUTHORITY\NetworkService||^ -k NetworkService -p|*tapisrv.dll|RpcSs|*tapisrv.dll,-10100|*tapisrv.dll,-10101|3
+Tcpip|TCP/IP Protocol Driver|1|0|1||PNP_TDI|System32\drivers\tcpip.sys|||*drivers\tcpip.sys,-10001|*tcpipcfg.dll,-50003
+tcpipreg||1|2|1|||System32\drivers\tcpipreg.sys||tcpip|*drivers\tcpipreg.sys,-10110,|*drivers\tcpipreg.sys,-10111
+tdx|NetIO Legacy TDI Support Driver|1|1|1||PNP_TDI|\SystemRoot\system32\DRIVERS\tdx.sys||tcpip|*tcpipcfg.dll,-50004|*tcpipcfg.dll,-50004
+TermService|Remote Desktop Services|32|3|1|NT Authority\NetworkService||^ -k NetworkService|*termsrv.dll|RPCSS StateRepository|*termsrv.dll,-268|*termsrv.dll,-267|5
+TextInputManagementService|Text Input Management Service|32|2|1|LocalSystem|PlugPlay|^ -k LocalSystemNetworkRestricted -p|*TabSvc.dll|RpcSs CoreMessagingRegistrar|*TabSvc.dll,-100|*TabSvc.dll,-101|c0
+Themes|Themes|32|2|1|LocalSystem|ProfSvc_Group|^ -k netsvcs -p|*themeservice.dll||*themeservice.dll,-8192|*themeservice.dll,-8193
+TieringEngineService|Storage Tiers Management|16|3|1|localSystem||%SystemRoot%\system32\TieringEngineService.exe|||*TieringEngineService.exe,-702|*TieringEngineService.exe,-701
+TimeBrokerSvc|Time Broker|32|3+|1|NT AUTHORITY\LocalService||* -k LocalServiceNetworkRestricted -p|*TimeBrokerServer.dll||@%windir%\system32\TimeBrokerServer.dll,-1001|@%windir%\system32\TimeBrokerServer.dll,-1002|241
+TokenBroker|Web Account Manager|16|3+|1|LocalSystem||* -k netsvcs -p|*TokenBroker.dll|UserManager BrokerInfrastructure|*tokenbroker.dll,-100|*tokenbroker.dll,-101|1081
+TrkWks|Distributed Link Tracking Client|32|2|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*trkwks.dll|RpcSs|*trkwks.dll,-1|*trkwks.dll,-2|5
+TroubleshootingSvc|Recommended Troubleshooting Service|32|3|1|LocalSystem||* -k netsvcs -p|*MitigationClient.dll|rpcss|*MitigationClient.dll,-103|*MitigationClient.dll,-104
+TrustedInstaller|Windows Modules Installer|16|3|1|localSystem|ProfSvc_Group|%SystemRoot%\servicing\TrustedInstaller.exe|||@%SystemRoot%\servicing\TrustedInstaller.exe,-100|@%SystemRoot%\servicing\TrustedInstaller.exe,-101
+tzautoupdate|Auto Time Zone Updater|32|4|1|NT AUTHORITY\LocalService||* -k LocalService -p|*tzautoupdate.dll||*tzautoupdate.dll,-200|*tzautoupdate.dll,-201
+UCPD||2|1|1||FSFilter Activity Monitor|system32\drivers\UCPD.sys|||*drivers\UCPD.sys,-200|*drivers\UCPD.sys,-201
+UEFI|Microsoft UEFI Driver|1|3+|1|||\SystemRoot\System32\DriverStore\FileRepository\uefi.inf_amd64_3da9b4f73a33895b\UEFI.sys|||@uefi.inf,%UEFI.SvcDesc%;Microsoft UEFI Driver
+UevAgentService|User Experience Virtualization Service|16|4|1|LocalSystem|ProfSvc_Group|%systemroot%\system32\AgentService.exe|||*AgentService.exe,-102|*AgentService.exe,-101
+UmRdpService|Remote Desktop Services UserMode Port Redirector|32|3|1|localSystem||^ -k LocalSystemNetworkRestricted -p|*umrdp.dll|TermService RDPDR|*umrdp.dll,-1000|*umrdp.dll,-1001|85
+upnphost|UPnP Device Host|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceAndNoImpersonationRedirectionGuard -p|*upnphost.dll|SSDPSRV HTTP|*upnphost.dll,-213|*upnphost.dll,-214
+UserManager|User Manager|32|2|1|LocalSystem||* -k netsvcs -p|*usermgr.dll|RpcSs ProfSvc|*usermgr.dll,-100|*usermgr.dll,-101
+UsoSvc|Update Orchestrator Service|32|2|1|LocalSystem||* -k netsvcs -p|*usosvc.dll|rpcss|*usosvc.dll,-101|*usosvc.dll,-102|105
+VaultSvc|Credential Manager|32|3|1|LocalSystem||%SystemRoot%\system32\lsass.exe|C:\Windows\System32\vaultsvc.dll|rpcss|*vaultsvc.dll,-1003|*vaultsvc.dll,-1004|85
+vdrvroot|Microsoft Virtual Drive Enumerator|1|0|3||Boot Bus Extender|System32\drivers\vdrvroot.sys|||@vdrvroot.inf,%vdrvroot_svcdesc%;Microsoft Virtual Drive Enumerator
+vds|Virtual Disk|16|3|1|LocalSystem||%SystemRoot%\System32\vds.exe||RpcSs|*vds.exe,-100|*vds.exe,-112
+vhdmp||1|3+|1||SCSI miniport|\SystemRoot\System32\drivers\vhdmp.sys|||=|=
+volmgr|Volume Manager Driver|1|0|3||System Bus Extender|System32\drivers\volmgr.sys|||@volmgr.inf,%volmgr_svcdesc%;Volume Manager Driver
+volmgrx|Dynamic Volume Manager|1|0|3||System Bus Extender|System32\drivers\volmgrx.sys|||*drivers\volmgrx.sys,-100|*drivers\volmgrx.sys,-101
+volsnap|Volume Shadow Copy driver|1|0|3|||System32\drivers\volsnap.sys|||*drivers\volsnap.sys,-100|*drivers\volsnap.sys,-101
+volume|Volume driver|1|0|3|||System32\drivers\volume.sys|||@volume.inf,%VolumeServiceDesc%;Volumetreiber
+VSS|Volume Shadow Copy|16|3|1|LocalSystem||%systemroot%\system32\vssvc.exe||RPCSS|*vssvc.exe,-102|*vssvc.exe,-101
+vwififlt|Virtual WiFi Filter Driver|1|1|1||NDIS|System32\drivers\vwififlt.sys|||*drivers\vwififlt.sys,-259|*drivers\vwififlt.sys,-260
+WalletService|WalletService|32|3|0|LocalSystem||^ -k appmodel -p|*WalletService.dll||*WalletService.dll,-1000|*WalletService.dll,-1001
+wanarp|Remote Access IP ARP Driver|1|2|1||NDIS|System32\DRIVERS\wanarp.sys|||*mprmsg.dll,-32011|*mprmsg.dll,-32011
+WarpJITSvc|Warp JIT Service|16|3|0|NT Authority\LocalService||^ -k LocalServiceNetworkRestricted|*Windows.WARP.JITService.dll||*Windows.WARP.JITService.dll,-100|*Windows.WARP.JITService.dll,-101
+wbengine|Block Level Backup Engine Service|16|3|1|localSystem||"%systemroot%\system32\wbengine.exe"|||*wbengine.exe,-104|*wbengine.exe,-105
+WbioSrvc|Windows Biometric Service|32|3|1|LocalSystem|SmartCardGroup|* -k WbioSvcGroup|*wbiosrvc.dll|RpcSs|*wbiosrvc.dll,-100|*wbiosrvc.dll,-101
+wcifs|Windows Container Isolation|2|2|1||FSFilter Virtualization|\SystemRoot\system32\drivers\wcifs.sys||FltMgr|*drivers\wcifs.sys,-100|*drivers\wcifs.sys,-101
+Wcmsvc|Windows Connection Manager|16|2|1|NT Authority\LocalService|TDI|* -k LocalServiceNetworkRestricted -p -s Wcmsvc|*wcmsvc.dll|RpcSs NSI WinHttpAutoProxySvc|*wcmsvc.dll,-4097|*wcmsvc.dll,-4098|12c5
+wcncsvc|Windows Connect Now - Config Registrar|32|3|1|NT AUTHORITY\LocalService||^ -k LocalServiceAndNoImpersonation -p|*wcncsvc.dll|rpcss|*wcncsvc.dll,-3|*wcncsvc.dll,-4
+Wdf01000|Kernel Mode Driver Frameworks service|1|0|1||WdfLoadGroup|system32\drivers\Wdf01000.sys|||*drivers\Wdf01000.sys,-1000
+WdFilter|Microsoft Defender Antivirus Mini-Filter Driver|2|0|1||FSFilter Anti-Virus|system32\drivers\wd\WdFilter.sys||FltMgr|@%ProgramFiles%\Windows Defender\MpAsDesc.dll,-330|@%ProgramFiles%\Windows Defender\MpAsDesc.dll,-340
+WdiServiceHost|Diagnostic Service Host|32|3|1|NT AUTHORITY\LocalService||^ -k LocalService -p|*wdi.dll||*wdi.dll,-502|*wdi.dll,-503|5
+WdiSystemHost|Diagnostic System Host|32|3|1|LocalSystem||^ -k LocalSystemNetworkRestricted -p|*wdi.dll||*wdi.dll,-500|*wdi.dll,-501|5
+WebClient|WebClient|32|3|1|NT AUTHORITY\LocalService|NetworkProvider|* -k LocalService -p|*webclnt.dll|MRxDAV|*webclnt.dll,-100|*webclnt.dll,-101
+webthreatdefsvc|Web Threat Defense Service|32|3|1|NT AUTHORITY\LocalService||* -k WebThreatDefense -p|*webthreatdefsvc.dll|RpcSs wtd|*webthreatdefsvc.dll,-100|*webthreatdefsvc.dll,-101|7
+Wecsvc|Windows Event Collector|32|3|1|NT AUTHORITY\NetworkService||* -k NetworkService -p|*wecsvc.dll|HTTP Eventlog|*wecsvc.dll,-200|*wecsvc.dll,-201
+WEPHOSTSVC|Windows Encryption Provider Host Service|32|3|1|NT AUTHORITY\LocalService||* -k WepHostSvcGroup|*wephostsvc.dll|rpcss|*wephostsvc.dll,-100|*wephostsvc.dll,-101
+wercplsupport|Problem Reports Control Panel Support|32|3|1|localSystem||^ -k netsvcs -p|*wercplsupport.dll||*wercplsupport.dll,-101|*wercplsupport.dll,-100
+WerSvc|Windows Error Reporting Service|16|3|0|localSystem||^ -k WerSvcGroup|*WerSvc.dll||*wersvc.dll,-100|*wersvc.dll,-101|403
+WFDSConMgrSvc|Wi-Fi Direct Services Connection Manager Service|32|3|1|NT AUTHORITY\LocalService||* -k LocalServiceNetworkRestricted -p|*wfdsconmgrsvc.dll|RpcSs|*wfdsconmgrsvc.dll,-9000|*wfdsconmgrsvc.dll,-9001
+WFPLWFS|Microsoft Windows Filtering Platform|1|0|1||PNP_TDI|System32\drivers\wfplwfs.sys||ndis|*drivers\wfplwfs.sys,-6000|*drivers\wfplwfs.sys,-6000
+whesvc|Windows Health and Optimized Experiences|32|2|1|LocalSystem||* -k whesvc -p|*whesvc.dll|RpcSs|*whesvc.dll,-100|*whesvc.dll,-101|401
+WiaRpc|Still Image Acquisition Events|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted -p|*wiarpc.dll|RpcSs|*wiarpc.dll,-2|*wiarpc.dll,-1
+WindowsTrustedRT|Windows Trusted Execution Environment Class Extension|1|0|3||Core Security Extensions|system32\drivers\WindowsTrustedRT.sys|||=
+WindowsTrustedRTProxy|Microsoft Windows Trusted Runtime Secure Service|1|0|1||Core Security Extensions|System32\drivers\WindowsTrustedRTProxy.sys|||@windowstrustedrtproxy.inf,%WindowsTrustedRTProxy.SVCDESC%;Microsoft Windows Trusted Runtime Secure Service
+WinHttpAutoProxySvc|WinHTTP Web Proxy Auto-Discovery Service|16|3|1|NT AUTHORITY\LocalService||* -k LocalServiceHttp -p|*winhttp.dll|Dhcp DNSCache|*winhttp.dll,-100|*winhttp.dll,-101|44
+Winmgmt|Windows Management Instrumentation|32|2|0|localSystem||* -k netsvcs -p|*wbem\WMIsvc.dll|RPCSS|*wbem\wmisvc.dll,-205|*wbem\wmisvc.dll,-204|7
+WinRM|Windows Remote Management (WS-Management)|32|3|1|NT AUTHORITY\NetworkService||^ -k NetworkService -p|*WsmSvc.dll|RPCSS HTTP NSI|*wsmsvc.dll,-101|*wsmsvc.dll,-102
+wisvc|Windows Insider Service|32|3|1|LocalSystem||* -k netsvcs -p|*flightsettings.dll|rpcss|*flightsettings.dll,-103|*flightsettings.dll,-104
+WlanSvc|WLAN AutoConfig|16|2|1|LocalSystem|TDI|* -k LocalSystemNetworkRestricted -p -s Wlansvc|*wlansvc.dll|nativewifip RpcSs Ndisuio wcmsvc|*wlansvc.dll,-257|*wlansvc.dll,-258|10c5
+wlidsvc|Microsoft Account Sign-in Assistant|32|3|1|LocalSystem||* -k netsvcs -p|*wlidsvc.dll|RpcSs|*wlidsvc.dll,-100|*wlidsvc.dll,-101
+wlpasvc|Local Profile Assistant Service|32|3|1|NT Authority\LocalService|TDI|* -k LocalServiceNetworkRestricted -p|*lpasvc.dll|WwanSvc RpcSs|*lpasvc.dll,-1000|*lpasvc.dll,-1001
+WManSvc|Windows Management Service|32|3|1|LocalSystem||* -k netsvcs -p|*Windows.Management.Service.dll|rpcss|*Windows.Management.Service.dll,-100|*Windows.Management.Service.dll,-101
+WmiAcpi|Microsoft Windows Management Interface for ACPI|1|3+|1||Extended Base|\SystemRoot\System32\drivers\wmiacpi.sys|||@wmiacpi.inf,%WMIMAP.SvcDesc%;Microsoft Windows Management Interface for ACPI
+wmiApSrv|WMI Performance Adapter|16|3|1|localSystem||%systemroot%\system32\wbem\WmiApSrv.exe|||*wbem\wmiapsrv.exe,-110|*wbem\wmiapsrv.exe,-111
+Wof|Windows Overlay File System Filter Driver|2|0|1||FSFilter Compression|||FltMgr|=
+WpcMonSvc|Parental Controls|16|3|1|LocalSystem||* -k LocalService|*WpcDesktopMonSvc.dll||*WpcRefreshTask.dll,-100|*WpcRefreshTask.dll,-101
+WPDBusEnum|Portable Device Enumerator Service|32|3|1|LocalSystem||* -k LocalSystemNetworkRestricted|*wpdbusenum.dll|RpcSs|*wpdbusenum.dll,-100|*wpdbusenum.dll,-101
+WpnService|Windows Push Notifications System Service|32|2|1|LocalSystem||* -k netsvcs -p|*WpnService.dll|rpcss|*wpnservice.dll,-1|*wpnservice.dll,-2|401
+WSAIFabricSvc|Windows AI Components Host|32|2|1|NT AUTHORITY\LocalService||* -k WSAIFabricSvcGroup -p|*WSAIFabricHost.dll|RPCSS BrokerInfrastructure staterepository appxsvc|*WSAIFabricHost.dll,-112|*WSAIFabricHost.dll,-113|401
+wscsvc|Security Center|32|2|1|NT AUTHORITY\LocalService||^ -k LocalServiceNetworkRestricted -p|*wscsvc.dll|RpcSs|*wscsvc.dll,-200|*wscsvc.dll,-201|85
+WSearch|Windows Search|16|2|1|LocalSystem||%systemroot%\system32\SearchIndexer.exe /Embedding||RPCSS BrokerInfrastructure|*SearchIndexer.exe,-103|*SearchIndexer.exe,-104|1045
+wuappupsvc|Windows Update Automatic App Updater|32|3|1|localSystem||^ -k netsvcs -p|*UOPProviders\Microsoft.Windows.Update.AutomaticAppUpdater\Microsoft.Windows.Update.AutomaticAppUpdater.dll|RpcSs|*UOPProviders\Microsoft.Windows.Update.AutomaticAppUpdater\Microsoft.Windows.Update.AutomaticAppUpdater.dll,-101|*UOPProviders\Microsoft.Windows.Update.AutomaticAppUpdater\Microsoft.Windows.Update.AutomaticAppUpdater.dll,-102
+wuauserv|Windows Update|32|3|1|LocalSystem||* -k netsvcs -p|*wuaueng.dll|rpcss|*wuaueng.dll,-105|*wuaueng.dll,-106
+WUDFRd|Windows Driver Foundation - User-mode Driver Framework Reflector|1|3+|1||base|\SystemRoot\System32\drivers\WUDFRd.sys|||*drivers\WudfRd.sys,-1000|*drivers\WudfRd.sys,-1001
+wuqisvc|Microsoft Usage and Quality Insights|32|3|1|NT AUTHORITY\LocalService||* -k WuqiSvcGroup -p|*Microsoft.Data.UsageAndQualityInsights.dll|RpcSs|*Microsoft.Data.UsageAndQualityInsights.dll,-100|*Microsoft.Data.UsageAndQualityInsights.dll,-101
+WwanSvc|WWAN AutoConfig|32|3|1|localSystem|TDI|* -k LocalSystemNetworkRestrictedRedirectionGuard -p|*wwansvc.dll|RpcSs NdisUio|*wwansvc.dll,-257|*wwansvc.dll,-258
+XblAuthManager|Xbox Live Auth Manager|32|3|1|LocalSystem||* -k netsvcsRedirectionGuard -p|*XblAuthManager.dll|RpcSs|*XblAuthManager.dll,-100|*XblAuthManager.dll,-101|10c1
+XblGameSave|Xbox Live Game Save|32|3|1|LocalSystem||* -k netsvcs -p|*XblGameSave.dll|UserManager XblAuthManager|*XblGameSave.dll,-100|*XblGameSave.dll,-101
+XboxGipSvc|Xbox Accessory Management Service|32|3|1|LocalSystem||* -k netsvcs -p|*XboxGipSvc.dll||*xboxgipsvc.dll,-100|*xboxgipsvc.dll,-101
+XboxNetApiSvc|Xbox Live Networking Service|32|3|1|LocalSystem||* -k netsvcs -p|*XboxNetApiSvc.dll|BFE mpssvc IKEEXT KeyIso|*XboxNetApiSvc.dll,-100|*XboxNetApiSvc.dll,-101
+ZTHELPER|ZTDNS Helper service|16|3|1|LocalSystem||* -k zthelper -p||RpcSs|*zthelper.dll,-100|*zthelper.dll,-101

@@ -1,0 +1,15 @@
+handle of the system process: in the program 0, attached 0
+inside of csrss.exe: made 0, set 0, same build 1
+back home 1, attached 0
+write to 0: c0000005, params 2, kind 1, at 0000000000000000
+division: c0000094
+result 0
+raised: c000009a
+finally 1
+outer: c0000005
+probe kernel address: c0000005
+probe crooked address: 80000002
+probe of the program's memory is fine
+valid 1 0, irql 0
+request: 0, 0 bytes
+trap.sys: waits: no driver has anything to do: trap is loaded

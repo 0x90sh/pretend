@@ -1,0 +1,15 @@
+[package]
+name = "pretend-judge"
+description = "Validates the engine against the host processor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+iced-x86 = { version = "1.22", features = ["code_asm"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

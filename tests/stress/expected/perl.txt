@@ -1,0 +1,41 @@
+22:366 34:355 21:351 63:351 49:340 16:338
+d5bb59517936b78de5412f2ac54c39ffc98703f866fd3c6adb503d9b840cb6b8 d5816f35916d1d9482fb0f1ec201101d
+ABAAAAIBB2FiAACCLA== aa|bb|c
+$VAR1 = {
+  'in' => {
+    'k' => \'ref'
+  },
+  'list' => [
+    1,
+    'two',
+    undef
+  ],
+  're' => qr/a.b/i
+};
+key>value,n>3,other>"a b"
+(a(b)c)
+Hello World
+üöä3
+2024-02-29 0.3 1.234568e+04 1e+21 1010
+165
+5 55
+7
+Illegal division by zero
+1 egassem
+2 egassem
+3 egassem
+4
+26000
+late
+2 3
+3
+2
+1
+Dog Rex wau
+1
+gone
+10 3628800 4
+14886936000
+left    right   3.14
+é 172.32
+exit code 8

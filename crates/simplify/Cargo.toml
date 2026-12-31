@@ -1,0 +1,13 @@
+[package]
+name = "pretend-simplify"
+description = "Simplifies functions in static single assignment form"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+pretend-form = { path = "../form" }
+pretend-ssa = { path = "../ssa" }

@@ -1,0 +1,15 @@
+[package]
+name = "pretend-bench"
+description = "Benchmarks, and lockstep tests of the interpreter against the JIT"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+
+[dev-dependencies]
+pretend-os = { path = "../os" }
+iced-x86 = { version = "1.22", features = ["code_asm"] }

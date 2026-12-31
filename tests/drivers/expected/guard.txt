@@ -1,0 +1,37 @@
+debugger: fine
+own process is not debugged: fine
+debug registers: fine
+no hypervisor bit: fine
+no hypervisor name: fine
+time of cpuid: fine
+registers of a hypervisor fault: fine
+registers that only tell: fine
+one list of the last jumps: fine
+vmread faults: fine
+cr4 has no vmx: fine
+interrupts go to the kernel: fine
+system calls go to the kernel: fine
+entry of system calls: fine
+code of the kernel is that of the file: fine
+\\Driver\\Disk: fine
+\\Driver\\kbdclass: fine
+\\FileSystem\\Ntfs: fine
+system threads seen
+system threads start in drivers: fine
+own stack leads to the kernel: fine
+the same by the other function: fine
+nmi callback 1, came 1
+handles of the system 1, own one found 1
+big pool lists what we have: fine
+drivers need signatures: fine
+secure boot: fine
+tables of the firmware 0, some 1
+disk 0, serial number 1
+memory of a program 0, build 1
+nothing there 8000000d
+clocks agree: fine
+pci devices: fine
+ports without a device: fine
+the first registers: fine
+request: 0, 0 bytes
+guard.sys: waits: no driver has anything to do: guard is loaded

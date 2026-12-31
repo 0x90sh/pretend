@@ -1,0 +1,41 @@
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64, rdx: i32) -> (rax: i64) keeps f0e8 ffc0
+note 2 of 3 ways out of 0x140001050 were never seen
+b0(v0: i64, v1: i32) @0x140001000
+  v2: i64 = undef
+  v3 = call code 0x140002000 sp -0x28 (rcx: v0, rdx: v2, r8: v2) -> (rax: i64) keeps f0e8 ffc0 more reads writes
+  v4: i64 = get 0 v3
+  v5: i64 = con 0xf
+  v6: i64 = add v4 v5
+  v7: i64 = con 0xfffffffffffffff0
+  v8: i64 = and v6 v7
+  v9: i64 = alloc v8
+  v10: i64 = con 0x8
+  v11: i64 = add v9 v10
+  v12: i32 = store v11 v1
+  v13 = native 0fa2 at 0x140001030 (rax: v1, rcx: v1) -> (rax: i32, rbx: i32, rcx: i32, rdx: i32)
+  v14: i32 = get 1 v13
+  v15 = native 0f31 at 0x140001034 () -> (rax: i32, rdx: i32) state
+  v16: i32 = get 0 v15
+  v17: i32 = xor v14 v16
+  v18: i64 = zext v17
+  v19 = native 0f01d0 at 0x140001038 (rcx: v1) -> (rax: i32, rdx: i32) state
+  v20: i32 = get 0 v19
+  v21: i32 = store.gs v18 v20
+  v22 = release v9
+  v23: i64 = mul v18 v18
+  lost v23 (rax: v18, rbx: v2)
+--- view
+// 2 of 3 ways out of 0x140001050 were never seen
+// the arguments of calls with "..." are guesses
+void sub_140001000(u64 a1, u32 a2) {
+    u32 *v1 = alloca((sub_140002000(a1, ...) + 15) & ~0xf);
+    v1[2] = a2;
+    u32 v2 = __cpuid(a2, a2).rbx;
+    u32 v3 = v2 ^ __rdtsc();
+    __writegsdword(v3, _xgetbv(a2));
+    release(v1);
+    // the target of this jump is not known, the original program goes on there
+    __unresolved_jump((u64)v3 * v3, rax = v3, rbx = undefined);
+}

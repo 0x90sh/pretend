@@ -1,0 +1,7 @@
+filter manager in the list 1, its functions 1
+registered c0000034 at 1
+written 0, 5 bytes
+, read back 0: late
+by its object 0: 5 bytes, 24 of the answer
+by its object 0: 5 bytes, 24 of the answer
+~late\.sys: waits: no driver has anything to do: late is unloaded.*

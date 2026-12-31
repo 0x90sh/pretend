@@ -1,0 +1,17 @@
+[package]
+name = "pretend"
+description = "Emulator for reverse engineering Windows and Linux programs and Windows kernel drivers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "pretend"
+path = "src/main.rs"
+
+[dependencies]
+pretend-os = { path = "../os" }
+pretend-session = { path = "../session" }
+serde_json = "1"

@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0x44 MULTIPLE_IRP_COMPLETE_REQUESTS \(0x[0-9a-f]+, .* at trap\.sys.*

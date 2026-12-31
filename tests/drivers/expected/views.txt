@@ -1,0 +1,18 @@
+debugger, kernel debugger: ZwQuerySystemInformation(class 0x23), 1 times
+processor, hypervisor: cpuid 0x40000000 (hypervisor name), 1 times
+processor, processor features: cpuid 0x4 (caches), cpuid 0x4,1 (caches), cpuid 0x4,2 (caches), cpuid 0x4,3 (caches), cpuid 0x4,4 (caches), 5 times
+registry, not found: \Registry\Machine\Software\PdNobodyHasThis, 1 times
+devices, device: \Device\PdShut, 1 times
+devices, symbolic link: \DosDevices\PdShut, 1 times
+callbacks, process start and exit: shut.sys+X, 1 times
+outside, request \\.\PdShut, 0x222400: 0, 0 bytes, 1 times
+unused before the request: process callback shut.sys+X, process:notepad.exe
+unused before the request: request codes of \Device\PdShut that its code compares with (a guess): 0x222400, 0x222404, ioctl:\\.\PdShut:0x222400=hex:00
+unused before the request: unloading shut, unload:shut
+unused behind the request: request codes of \Device\PdShut that its code compares with (a guess): 0x222404, ioctl:\\.\PdShut:0x222404=hex:00
+unused behind the request: unloading shut, unload:shut
+decides: ZwQuerySystemInformation(class 0x23) = 0   (kernel debugger): 0 = 0, 1 times, one way, the other ran
+decides: ZwQuerySystemInformation(class 0x23) = 0   (kernel debugger): 0 = 0, 1 times, one way, the other never ran
+decides: cpuid 0x40000000 (hypervisor name)   (hypervisor): 1 ≠ 0x7263694d (1 against 1,919,117,645), 1 times, one way, the other never ran
+decides: cpuid 0x4 (caches) and cpuid 0x4,1 (caches) and cpuid 0x4,2 (caches) and 2 more   (processor features): first 0x21 '!' & 0x1f = 1, last 0 & 0x1f = 0, 5 times, both ways
+decides: ZwOpenKey("\\Registry\\Machine\\Software\\PdNobodyHasThis") = OBJECT_NAME_NOT_FOUND: 0xc0000034 < 0, 1 times, one way, the other never ran

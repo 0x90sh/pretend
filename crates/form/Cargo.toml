@@ -1,0 +1,11 @@
+[package]
+name = "pretend-form"
+description = "Formulas over bits: construction, simplification, proofs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }

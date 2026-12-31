@@ -1,0 +1,23 @@
+196418 12.566370614359172 6.0 -2.0
+4802 true 49905485578
+{and=2, cat=1, dog=1, end=1, the=3}
+job 13
+2301
+200
+18000 zeile 1402295682
+[ONE, TWO]
+false
+bc43195302067a9f1ca1
+true
+olleh
+a1 b2 SUNDAY 2026-07-01T10:00:00Z PT1H30M
+771541 0.14285714285714285714 0003.142 ff 1,234,567
+deep
+cast
+Index 2 out of bounds for length 2
+null
+10
+got it
+3
+bye
+exit code 14

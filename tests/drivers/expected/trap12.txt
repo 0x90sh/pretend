@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0x1e KMODE_EXCEPTION_NOT_HANDLED \(0xffffffffc0000094, 0x[0-9a-f]+, 0x0, 0x0\) at trap\.sys.*

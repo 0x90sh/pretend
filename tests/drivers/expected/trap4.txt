@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0xe2 MANUALLY_INITIATED_CRASH \(0x1, 0x2, 0x3, 0x4\) at trap\.sys.*

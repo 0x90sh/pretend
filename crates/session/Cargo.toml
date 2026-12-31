@@ -1,0 +1,29 @@
+[package]
+name = "pretend-session"
+description = "Sessions of Pretend: snapshots, branches, data flow and commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+pretend-form = { path = "../form" }
+pretend-text = { path = "../text" }
+pretend-os = { path = "../os" }
+pretend-keep = { path = "../keep" }
+pretend-ssa = { path = "../ssa" }
+pretend-recover = { path = "../recover" }
+pretend-simplify = { path = "../simplify" }
+pretend-emit = { path = "../emit" }
+pretend-image = { path = "../image" }
+pretend-view = { path = "../view" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "encoder", "nasm", "instr_info", "op_code_info"] }
+serde_json = "1"
+cpp_demangle = { version = "0.6", default-features = false, features = ["alloc"] }
+rustc-demangle = { version = "0.1", default-features = false }
+hmac = { version = "0.13", default-features = false }
+sha1 = { version = "0.11", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+md-5 = { version = "0.11", default-features = false }

@@ -1,0 +1,3302 @@
+# Registry of the simulated machine. [key], then name=value. "@" is the default value.
+# Value types: d: DWORD, q: QWORD, x: binary, e: REG_EXPAND_SZ, m: REG_MULTI_SZ separated by "|".
+# "copy a to b" copies the subtree a to b without overwriting. "without a" removes a.
+# "each a|b" followed by lines "+x|1|2" creates a subkey x with a=1 and b=2. x can be a path.
+# Lines between "when FILE" and "end" only apply if the file exists.
+# {build} {ubr} {sid} {user} {computer} {realm} {domain} {flat} {controller} {home} {ip} {card} {machine} {place} {product} are substituted.
+
+# system
+[HKLM\SYSTEM\Select]
+Current=d:1
+Default=d:1
+Failed=d:0
+LastKnownGood=d:1
+[HKLM\SYSTEM\ControlSet001\Control]
+CurrentUser=USERNAME
+BootDriverFlags=d:28
+ServiceControlManagerExtension=e:%systemroot%\system32\scext.dll
+SystemStartOptions= NOEXECUTE=OPTIN
+SystemBootDevice=multi(0)disk(0)rdisk(0)partition(3)
+FirmwareBootDevice=multi(0)disk(0)rdisk(0)partition(1)
+WaitToKillServiceTimeout=5000
+LastBootSucceeded=d:1
+[HKLM\SYSTEM\CurrentControlSet]
+link HKLM\SYSTEM\ControlSet001
+[HKLM\SYSTEM\Setup]
+SystemSetupInProgress=d:0
+SetupPhase=d:0
+SetupType=d:0
+OOBEInProgress=d:0
+CmdLine=
+SystemPartition=\Device\HarddiskVolume1
+OsLoaderPath=\
+[HKLM\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName]
+ComputerName={computer}
+[HKLM\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName]
+ComputerName={computer}
+[HKLM\SYSTEM\CurrentControlSet\Control\CrashControl]
+CrashDumpEnabled=d:7
+[HKLM\SYSTEM\CurrentControlSet\Control\Cryptography\Providers]
+[HKLM\SYSTEM\CurrentControlSet\Control\Cryptography\Configuration]
+[HKLM\SYSTEM\CurrentControlSet\Control\FileSystem]
+LongPathsEnabled=d:0
+NtfsDisable8dot3NameCreation=d:1
+NtfsDisableLastAccessUpdate=d:2147483650
+NtfsMemoryUsage=d:0
+Win31FileSystem=d:0
+Win95TruncatedExtensions=d:1
+[HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
+[HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\00000409]
+Layout Text=US
+Layout File=KBDUS.DLL
+Layout Display Name=e:@%SystemRoot%\system32\input.dll,-5000
+[HKLM\SYSTEM\CurrentControlSet\Control\Lsa]
+Authentication Packages=m:msv1_0
+Security Packages=m:""
+LsaPid=d:{lsass}
+LimitBlankPasswordUse=d:1
+NoLmHash=d:1
+ProductType=d:4
+restrictanonymous=d:0
+restrictanonymoussam=d:1
+SecureBoot=d:1
+auditbasedirectories=d:0
+auditbaseobjects=d:0
+Bounds=x:0030000000200000
+crashonauditfail=d:0
+disabledomaincreds=d:0
+everyoneincludesanonymous=d:0
+forceguest=d:0
+fullprivilegeauditing=x:00
+Notification Packages=m:scecli
+[HKLM\SYSTEM\CurrentControlSet\Control\Lsa\AccessProviders]
+MartaExtension=ntmarta.dll
+ProviderOrder=m:Windows NT Access Provider
+[HKLM\SYSTEM\CurrentControlSet\Control\Lsa\AccessProviders\Windows NT Access Provider]
+ProviderPath=e:%SystemRoot%\system32\ntmarta.dll
+[HKLM\SYSTEM\CurrentControlSet\Control\Lsa\FipsAlgorithmPolicy]
+Enabled=d:0
+[HKLM\SYSTEM\CurrentControlSet\Policies\Microsoft\Cryptography\Configuration]
+[HKLM\SYSTEM\CurrentControlSet\Policies\Microsoft\FipsAlgorithmPolicy]
+[HKLM\SYSTEM\CurrentControlSet\Control\MUI\UILanguages\{lang}]
+LCID=d:{lcid}
+Type=d:145
+[HKLM\SYSTEM\CurrentControlSet\Control\MUI\Settings]
+[HKLM\SYSTEM\CurrentControlSet\Control\MUI\Settings\LanguageConfiguration]
+[HKLM\SYSTEM\CurrentControlSet\Control\MUI\StringCacheSettings]
+StringCacheGeneration=d:1
+[HKLM\SYSTEM\CurrentControlSet\Control\NetworkProvider\ProviderOrder]
+LanmanWorkstation=d:2000
+RDPNP=d:1000
+webclient=d:3000
+[HKLM\SYSTEM\CurrentControlSet\Control\NetworkProvider\Order]
+ProviderOrder=RDPNP,LanmanWorkstation,webclient
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\CodePage]
+10000=c_10000.nls
+10001=c_10001.nls
+10002=c_10002.nls
+10003=c_10003.nls
+10004=c_10004.nls
+10005=c_10005.nls
+10006=c_10006.nls
+10007=c_10007.nls
+10008=c_10008.nls
+10010=c_10010.nls
+10017=c_10017.nls
+10021=c_10021.nls
+10029=c_10029.nls
+10079=c_10079.nls
+10081=c_10081.nls
+10082=c_10082.nls
+1026=c_1026.nls
+1047=c_1047.nls
+1140=c_1140.nls
+1141=c_1141.nls
+1142=c_1142.nls
+1143=c_1143.nls
+1144=c_1144.nls
+1145=c_1145.nls
+1146=c_1146.nls
+1147=c_1147.nls
+1148=c_1148.nls
+1149=c_1149.nls
+1250=c_1250.nls
+1251=c_1251.nls
+1252=c_1252.nls
+1253=c_1253.nls
+1254=c_1254.nls
+1255=c_1255.nls
+1256=c_1256.nls
+1257=c_1257.nls
+1258=c_1258.nls
+1361=c_1361.nls
+20000=c_20000.nls
+20001=c_20001.nls
+20002=c_20002.nls
+20003=c_20003.nls
+20004=c_20004.nls
+20005=c_20005.nls
+20105=c_20105.nls
+20106=c_20106.nls
+20107=c_20107.nls
+20108=c_20108.nls
+20127=c_20127.nls
+20261=c_20261.nls
+20269=c_20269.nls
+20273=c_20273.nls
+20277=c_20277.nls
+20278=c_20278.nls
+20280=c_20280.nls
+20284=c_20284.nls
+20285=c_20285.nls
+20290=c_20290.nls
+20297=c_20297.nls
+20420=c_20420.nls
+20423=c_20423.nls
+20424=c_20424.nls
+20833=c_20833.nls
+20838=c_20838.nls
+20866=c_20866.nls
+20871=c_20871.nls
+20880=c_20880.nls
+20905=c_20905.nls
+20924=c_20924.nls
+20932=c_20932.nls
+20936=c_20936.nls
+20949=c_20949.nls
+21025=c_21025.nls
+21027=c_21027.nls
+21866=c_21866.nls
+28591=C_28591.NLS
+28592=C_28592.NLS
+28593=c_28593.nls
+28594=C_28594.NLS
+28595=C_28595.NLS
+28596=C_28596.NLS
+28597=C_28597.NLS
+28598=c_28598.nls
+28599=c_28599.nls
+28603=c_28603.nls
+28605=c_28605.nls
+37=c_037.nls
+38598=c_28598.nls
+437=c_437.nls
+500=c_500.nls
+50220=c_is2022.dll
+50221=c_is2022.dll
+50222=c_is2022.dll
+50225=c_is2022.dll
+50227=c_is2022.dll
+50229=c_is2022.dll
+51949=c_20949.nls
+52936=c_is2022.dll
+54936=c_g18030.dll
+55000=c_gsm7.dll
+55001=c_gsm7.dll
+55002=c_gsm7.dll
+55003=c_gsm7.dll
+55004=c_gsm7.dll
+57002=c_iscii.dll
+57003=c_iscii.dll
+57004=c_iscii.dll
+57005=c_iscii.dll
+57006=c_iscii.dll
+57007=c_iscii.dll
+57008=c_iscii.dll
+57009=c_iscii.dll
+57010=c_iscii.dll
+57011=c_iscii.dll
+708=c_708.nls
+720=c_720.nls
+737=c_737.nls
+775=c_775.nls
+850=c_850.nls
+852=c_852.nls
+855=c_855.nls
+857=c_857.nls
+858=c_858.nls
+860=c_860.nls
+861=c_861.nls
+862=c_862.nls
+863=c_863.nls
+864=c_864.nls
+865=c_865.nls
+866=c_866.nls
+869=c_869.nls
+870=c_870.nls
+874=c_874.nls
+875=c_875.nls
+932=c_932.nls
+936=c_936.nls
+949=c_949.nls
+950=c_950.nls
+AllowDeprecatedCP=d:1111573537
+OEMHAL=vgaoem.fon
+ACP=1252
+OEMCP=437
+MACCP=10000
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\CodePage\EUDCCodeRange]
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Calendars\Japanese]
+InitialEraYear=元年
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Calendars\Japanese\Eras]
+1868 01 01=明治_明_Meiji_M
+1912 07 30=大正_大_Taisho_T
+1926 12 25=昭和_昭_Showa_S
+1989 01 08=平成_平_Heisei_H
+2019 05 01=令和_令_Reiwa_R
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\CustomLocale]
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\ExtendedLocale]
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Language]
+Default=0409
+InstallLanguage={language}
+InstallLanguageFallback=m:{lang}
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Language Groups]
+1=1
+10=1
+11=1
+2=1
+3=1
+4=1
+5=1
+6=1
+7=1
+8=1
+9=1
+a=1
+b=1
+c=1
+d=1
+e=1
+f=1
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Locale]
+00000401=d
+00000402=5
+00000403=1
+00000404=9
+00000405=2
+00000406=1
+00000407=1
+00000408=4
+00000409=1
+0000040a=1
+0000040b=1
+0000040c=1
+0000040d=c
+0000040e=2
+0000040f=1
+00000410=1
+00000411=7
+00000412=8
+00000413=1
+00000414=1
+00000415=2
+00000416=1
+00000417=1
+00000418=2
+00000419=5
+0000041a=2
+0000041b=2
+0000041c=2
+0000041d=1
+0000041e=b
+0000041f=6
+00000420=d
+00000421=1
+00000422=5
+00000423=5
+00000424=2
+00000425=3
+00000426=3
+00000427=3
+00000428=5
+00000429=d
+0000042a=e
+0000042b=11
+0000042c=2
+0000042d=1
+0000042e=1
+0000042f=5
+00000430=1
+00000431=1
+00000432=1
+00000433=1
+00000434=1
+00000435=1
+00000436=1
+00000437=10
+00000438=1
+00000439=f
+0000043a=1
+0000043b=1
+0000043d=1
+0000043e=1
+0000043f=5
+00000440=5
+00000441=1
+00000442=2
+00000443=2
+00000444=5
+00000445=f
+00000446=f
+00000447=f
+00000448=f
+00000449=f
+0000044a=f
+0000044b=f
+0000044c=f
+0000044d=f
+0000044e=f
+0000044f=f
+00000450=5
+00000451=f
+00000452=1
+00000453=f
+00000454=f
+00000455=1
+00000456=1
+00000457=f
+00000458=1
+00000459=f
+0000045a=d
+0000045b=f
+0000045c=1
+0000045d=1
+0000045e=1
+0000045f=d
+00000461=f
+00000462=1
+00000463=d
+00000464=1
+00000465=d
+00000466=1
+00000467=1
+00000468=1
+00000469=1
+0000046a=1
+0000046b=1
+0000046c=1
+0000046d=5
+0000046e=1
+0000046f=1
+00000470=1
+00000471=1
+00000472=1
+00000473=1
+00000474=1
+00000475=1
+00000476=1
+00000477=1
+00000478=9
+00000479=1
+0000047a=1
+0000047c=1
+0000047e=1
+00000480=d
+00000481=1
+00000482=1
+00000483=1
+00000484=1
+00000485=5
+00000486=1
+00000487=1
+00000488=1
+0000048c=d
+00000491=1
+00000492=d
+00000801=d
+00000803=1
+00000804=a
+00000807=1
+00000809=1
+0000080a=1
+0000080c=1
+00000810=1
+00000813=1
+00000814=1
+00000816=1
+00000818=1
+00000819=1
+0000081a=2
+0000081d=1
+00000820=1
+0000082c=5
+0000082e=1
+00000832=1
+0000083b=1
+0000083c=1
+0000083e=1
+00000843=5
+00000845=f
+00000846=d
+00000849=f
+00000850=f
+00000859=d
+0000085d=1
+0000085f=1
+00000860=f
+00000861=1
+00000867=1
+0000086b=1
+00000873=1
+00000c01=d
+00000c04=9
+00000c07=1
+00000c09=1
+00000c0a=1
+00000c0c=1
+00000c1a=5
+00000c3b=1
+00000c50=f
+00000c51=1
+00000c6b=1
+00001000=1
+00001001=d
+00001004=a
+00001007=1
+00001009=1
+0000100a=1
+0000100c=1
+0000101a=2
+0000103b=1
+0000105f=1
+00001401=d
+00001404=9
+00001407=1
+00001409=1
+0000140a=1
+0000140c=1
+0000141a=2
+0000143b=1
+00001801=d
+00001809=1
+0000180a=1
+0000180c=1
+0000181a=2
+0000183b=1
+00001c01=d
+00001c09=1
+00001c0a=1
+00001c0c=1
+00001c1a=5
+00001c3b=1
+00002001=d
+00002009=1
+0000200a=1
+0000200c=1
+0000201a=5
+0000203b=1
+00002401=d
+00002409=1
+0000240a=1
+0000240c=1
+0000241a=2
+0000243b=1
+00002801=d
+00002809=1
+0000280a=1
+0000280c=1
+0000281a=5
+00002c01=d
+00002c09=1
+00002c0a=1
+00002c0c=1
+00002c1a=2
+00003001=d
+00003009=1
+0000300a=1
+0000300c=1
+0000301a=5
+00003401=d
+00003409=1
+0000340a=1
+0000340c=1
+00003801=d
+00003809=1
+0000380a=1
+0000380c=1
+00003c01=d
+00003c09=1
+00003c0a=1
+00003c0c=1
+00004001=d
+00004009=1
+0000400a=1
+00004409=1
+0000440a=1
+00004809=1
+0000480a=1
+00004c09=1
+00004c0a=1
+0000500a=1
+0000540a=1
+0000580a=1
+00005c0a=1
+=00000407
+(Default)=00000407
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Locale\Alternate Sorts]
+0000040a=1
+0001007f=1
+00010407=1
+0001040e=2
+00010437=10
+00020804=a
+00021004=a
+00021404=9
+00030404=9
+00040404=9
+00040411=7
+00040c04=9
+00041404=9
+00050804=a
+00051004=a
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Normalization]
+1=normnfc.nls
+2=normnfd.nls
+5=normnfkc.nls
+6=normnfkd.nls
+d=normidna.nls
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Sorting\Versions]
+@=00060502
+000601xx=SortWindows61.dll
+000602xx=SortWindows62.dll
+000603xx=SortWindows63.dll
+000604xx=SortWindows64.dll
+000605xx=kernel32.dll
+010300xx=icu.dll
+FF0000xx=SortServer2003Compat.dll
+FF0406xx=SortWindows6Compat.dll
+FF0502xx=SortWindows6Compat.dll
+[HKLM\SYSTEM\CurrentControlSet\Control\Nls\Sorting\Ids]
+@={00000001-57EE-1E5C-00B4-D0000BB1E11E}
+arn={00000012-57EE-1E5C-00B4-D0000BB1E11E}
+as={00000031-57EE-1E5C-00B4-D0000BB1E11E}
+az={00000023-57EE-1E5C-00B4-D0000BB1E11E}
+ba={0000003D-57EE-1E5C-00B4-D0000BB1E11E}
+bg={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+bn={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+bo={00000034-57EE-1E5C-00B4-D0000BB1E11E}
+br={0000000F-57EE-1E5C-00B4-D0000BB1E11E}
+bs={00000019-57EE-1E5C-00B4-D0000BB1E11E}
+co={0000000E-57EE-1E5C-00B4-D0000BB1E11E}
+cs={0000001C-57EE-1E5C-00B4-D0000BB1E11E}
+cy={0000002C-57EE-1E5C-00B4-D0000BB1E11E}
+da={0000001F-57EE-1E5C-00B4-D0000BB1E11E}
+de-DE_phoneb={0000003F-57EE-1E5C-00B4-D0000BB1E11E}
+dv={00000045-57EE-1E5C-00B4-D0000BB1E11E}
+es={0000002B-57EE-1E5C-00B4-D0000BB1E11E}
+es-ES_tradnl={0000002A-57EE-1E5C-00B4-D0000BB1E11E}
+et={00000027-57EE-1E5C-00B4-D0000BB1E11E}
+fa={00000041-57EE-1E5C-00B4-D0000BB1E11E}
+fa-AF={00000016-57EE-1E5C-00B4-D0000BB1E11E}
+fi={0000001A-57EE-1E5C-00B4-D0000BB1E11E}
+fr={00000003-57EE-1E5C-00B4-D0000BB1E11E}
+fy={0000003E-57EE-1E5C-00B4-D0000BB1E11E}
+gu={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+haw={00000002-57EE-1E5C-00B4-D0000BB1E11E}
+hi={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+hr={00000019-57EE-1E5C-00B4-D0000BB1E11E}
+hsb={00000013-57EE-1E5C-00B4-D0000BB1E11E}
+hu={00000004-57EE-1E5C-00B4-D0000BB1E11E}
+hu-HU_technl={00000026-57EE-1E5C-00B4-D0000BB1E11E}
+is={00000025-57EE-1E5C-00B4-D0000BB1E11E}
+ja={00000046-57EE-1E5C-00B4-D0000BB1E11E}
+ja-JP_radstr={00000036-57EE-1E5C-00B4-D0000BB1E11E}
+ka-GE_modern={00000048-57EE-1E5C-00B4-D0000BB1E11E}
+kk={0000000B-57EE-1E5C-00B4-D0000BB1E11E}
+kl={0000001F-57EE-1E5C-00B4-D0000BB1E11E}
+km={0000000C-57EE-1E5C-00B4-D0000BB1E11E}
+kn={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+ko={00000047-57EE-1E5C-00B4-D0000BB1E11E}
+kok={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+ky={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+lo={0000002E-57EE-1E5C-00B4-D0000BB1E11E}
+lt={00000028-57EE-1E5C-00B4-D0000BB1E11E}
+lv={00000005-57EE-1E5C-00B4-D0000BB1E11E}
+lv-LV_tradnl={00000006-57EE-1E5C-00B4-D0000BB1E11E}
+mi={00000014-57EE-1E5C-00B4-D0000BB1E11E}
+mk={0000000A-57EE-1E5C-00B4-D0000BB1E11E}
+ml={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+mn={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+moh={00000010-57EE-1E5C-00B4-D0000BB1E11E}
+mr={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+mt={0000002D-57EE-1E5C-00B4-D0000BB1E11E}
+nb={00000020-57EE-1E5C-00B4-D0000BB1E11E}
+ne={00000033-57EE-1E5C-00B4-D0000BB1E11E}
+nn={00000020-57EE-1E5C-00B4-D0000BB1E11E}
+no={00000020-57EE-1E5C-00B4-D0000BB1E11E}
+oc={00000003-57EE-1E5C-00B4-D0000BB1E11E}
+or={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+pa={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+pa-Arab={00000007-57EE-1E5C-00B4-D0000BB1E11E}
+pl={0000001D-57EE-1E5C-00B4-D0000BB1E11E}
+prs={00000016-57EE-1E5C-00B4-D0000BB1E11E}
+ps={00000016-57EE-1E5C-00B4-D0000BB1E11E}
+quc={0000002B-57EE-1E5C-00B4-D0000BB1E11E}
+qut={0000002B-57EE-1E5C-00B4-D0000BB1E11E}
+rm={00000011-57EE-1E5C-00B4-D0000BB1E11E}
+ro={00000024-57EE-1E5C-00B4-D0000BB1E11E}
+ru={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+sa={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+sah={00000009-57EE-1E5C-00B4-D0000BB1E11E}
+sd={00000007-57EE-1E5C-00B4-D0000BB1E11E}
+se={00000021-57EE-1E5C-00B4-D0000BB1E11E}
+se-FI={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+se-SE={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+si={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+sk={00000029-57EE-1E5C-00B4-D0000BB1E11E}
+sl={0000001E-57EE-1E5C-00B4-D0000BB1E11E}
+sma={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+sma-NO={00000021-57EE-1E5C-00B4-D0000BB1E11E}
+smj={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+smj-NO={00000021-57EE-1E5C-00B4-D0000BB1E11E}
+smn={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+sms={0000001B-57EE-1E5C-00B4-D0000BB1E11E}
+sq={00000018-57EE-1E5C-00B4-D0000BB1E11E}
+sr={00000019-57EE-1E5C-00B4-D0000BB1E11E}
+sv={0000001A-57EE-1E5C-00B4-D0000BB1E11E}
+syr={00000044-57EE-1E5C-00B4-D0000BB1E11E}
+ta={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+te={00000032-57EE-1E5C-00B4-D0000BB1E11E}
+tg={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+th={0000002F-57EE-1E5C-00B4-D0000BB1E11E}
+ti={0000003C-57EE-1E5C-00B4-D0000BB1E11E}
+tk={00000008-57EE-1E5C-00B4-D0000BB1E11E}
+tlh={00000042-57EE-1E5C-00B4-D0000BB1E11E}
+tr={00000022-57EE-1E5C-00B4-D0000BB1E11E}
+tt={00000043-57EE-1E5C-00B4-D0000BB1E11E}
+tzm={0000000D-57EE-1E5C-00B4-D0000BB1E11E}
+ug={00000017-57EE-1E5C-00B4-D0000BB1E11E}
+uk={00000040-57EE-1E5C-00B4-D0000BB1E11E}
+ur={00000015-57EE-1E5C-00B4-D0000BB1E11E}
+uz-Cyrl={0000004A-57EE-1E5C-00B4-D0000BB1E11E}
+vi={00000030-57EE-1E5C-00B4-D0000BB1E11E}
+wo={00000003-57EE-1E5C-00B4-D0000BB1E11E}
+x-IV_mathan={00000035-57EE-1E5C-00B4-D0000BB1E11E}
+zh={0000003A-57EE-1E5C-00B4-D0000BB1E11E}
+zh-CN_phoneb={0000004B-57EE-1E5C-00B4-D0000BB1E11E}
+zh-CN_stroke={00000039-57EE-1E5C-00B4-D0000BB1E11E}
+zh-Hant={00000037-57EE-1E5C-00B4-D0000BB1E11E}
+zh-HK={00000037-57EE-1E5C-00B4-D0000BB1E11E}
+zh-HK_radstr={0000003B-57EE-1E5C-00B4-D0000BB1E11E}
+zh-MO={00000037-57EE-1E5C-00B4-D0000BB1E11E}
+zh-MO_radstr={0000003B-57EE-1E5C-00B4-D0000BB1E11E}
+zh-SG_phoneb={0000004B-57EE-1E5C-00B4-D0000BB1E11E}
+zh-SG_stroke={00000039-57EE-1E5C-00B4-D0000BB1E11E}
+zh-TW={00000037-57EE-1E5C-00B4-D0000BB1E11E}
+zh-TW_pronun={00000038-57EE-1E5C-00B4-D0000BB1E11E}
+zh-TW_radstr={0000003B-57EE-1E5C-00B4-D0000BB1E11E}
+[HKLM\SYSTEM\CurrentControlSet\Control\Power]
+[HKLM\SYSTEM\CurrentControlSet\Control\ProductOptions]
+ProductType=WinNT
+ProductSuite=m:Terminal Server
+OSProductContentId=11111111-2222-3333-4444-555555555555
+[HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot]
+AlternateShell=cmd.exe
+[HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Minimal]
+[HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Network]
+[HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders]
+SecurityProviders=credssp.dll
+[HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL]
+EventLogging=d:1
+[HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SaslProfiles]
+[HKLM\SYSTEM\CurrentControlSet\Control\SecurePipeServers\winreg]
+Description=Registry Server
+[HKLM\SYSTEM\CurrentControlSet\Control\NetworkProvider\HwOrder]
+ProviderOrder=RDPNP,LanmanWorkstation,webclient
+[HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\NetworkProvider]
+DeviceName=\Device\LanmanRedirector
+DisplayName=Microsoft Windows Network
+Name=Microsoft Windows Network
+ProviderPath=e:%SystemRoot%\System32\ntlanman.dll
+[HKLM\SYSTEM\CurrentControlSet\Services\RDPNP\NetworkProvider]
+DeviceName=\Device\RdpDr
+DisplayName=Microsoft Remote Desktop Session Host Server Network Provider
+Name=Microsoft Terminal Services
+ProviderPath=e:%SystemRoot%\System32\drprov.dll
+[HKLM\SYSTEM\CurrentControlSet\Control\ServiceGroupOrder]
+List=m:System Reserved|EMS|WdfLoadGroup|Boot Bus Extender|System Bus Extender|SCSI miniport|Port|Primary Disk|SCSI Class|SCSI CDROM Class|FSFilter Infrastructure|FSFilter System|FSFilter Bottom|FSFilter Copy Protection|FSFilter Security Enhancer|FSFilter Open File|FSFilter Physical Quota Management|FSFilter Virtualization|FSFilter Encryption|FSFilter Compression|FSFilter Imaging|FSFilter HSM|FSFilter Cluster File System|FSFilter System Recovery|FSFilter Quota Management|FSFilter Content Screener|FSFilter Continuous Backup|FSFilter Replication|FSFilter Anti-Virus|FSFilter Undelete|FSFilter Activity Monitor|FSFilter Top|Filter|Boot File System|Base|Pointer Port|Keyboard Port|Pointer Class|Keyboard Class|Video Init|Video|Video Save|File System|Streams Drivers|NDIS Wrapper|COM Infrastructure|Event Log|PerceptionGroup|ProfSvc_Group|AudioGroup|UIGroup|MS_WindowsLocalValidation|PlugPlay|Cryptography|PNP_TDI|NDIS|TDI|iSCSI|NetBIOSGroup|ShellSvcGroup|SchedulerGroup|SpoolerGroup|SmartCardGroup|NetworkProvider|MS_WindowsRemoteValidation|NetDDEGroup|Parallel arbitrator|Extended Base|PCI Configuration|MS Transactions
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager]
+BootExecute=m:autocheck autochk *
+CriticalSectionTimeout=d:2592000
+ExcludeFromKnownDlls=m:
+GlobalFlag=d:0
+HeapDeCommitFreeBlockThreshold=d:0
+HeapDeCommitTotalFreeThreshold=d:0
+HeapSegmentCommit=d:0
+HeapSegmentReserve=d:0
+NumberOfInitialSessions=d:2
+ObjectDirectories=m:\Windows|\RPC Control
+ProcessorControl=d:2
+ProtectionMode=d:1
+ResourceTimeoutCount=d:648000
+SafeDllSearchMode=d:1
+SafeProcessSearchMode=d:0
+SetupExecute=m:
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment]
+ComSpec=e:%SystemRoot%\system32\cmd.exe
+DriverData=C:\Windows\System32\Drivers\DriverData
+OS=Windows_NT
+Path=e:%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;%SYSTEMROOT%\System32\WindowsPowerShell\v1.0\;%SYSTEMROOT%\System32\OpenSSH\
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+PROCESSOR_ARCHITECTURE=AMD64
+PSModulePath=e:%ProgramFiles%\WindowsPowerShell\Modules;%SystemRoot%\system32\WindowsPowerShell\v1.0\Modules
+TEMP=e:%SystemRoot%\TEMP
+TMP=e:%SystemRoot%\TEMP
+USERNAME=SYSTEM
+windir=e:%SystemRoot%
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Executive]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\FileRenameOperations]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\I/O System]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel]
+DisableExceptionChainValidation=d:0
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\KnownDLLs]
+DllDirectory=e:%SystemRoot%\system32
+DllDirectory32=e:%SystemRoot%\syswow64
+kernel32=kernel32.dll
+kernelbase=kernelbase.dll
+advapi32=advapi32.dll
+user32=user32.dll
+gdi32=gdi32.dll
+shell32=SHELL32.dll
+ole32=ole32.dll
+rpcrt4=rpcrt4.dll
+_wow64=wow64.dll
+_wow64cpu=wow64cpu.dll
+_wow64win=wow64win.dll
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management]
+ClearPageFileAtShutdown=d:0
+DisablePagingExecutive=d:0
+LargeSystemCache=d:0
+PagingFiles=m:?:\pagefile.sys
+SessionPoolSize=d:4
+SessionViewSize=d:48
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\NamespaceSeparation]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Quota System]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SubSystems]
+Debug=e:
+Kmode=e:\SystemRoot\System32\win32k.sys
+Optional=m:Posix
+Required=m:Debug|Windows
+Windows=e:%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\WPA]
+[HKLM\SYSTEM\CurrentControlSet\Control\Srp\GP]
+RuleCount=d:0
+[HKLM\SYSTEM\CurrentControlSet\Control\SystemInformation]
+BIOSVersion=2212
+BIOSReleaseDate=08/21/2023
+SystemManufacturer=ASUS
+SystemProductName=System Product Name
+[HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server]
+TSAppCompat=d:0
+TSUserEnabled=d:0
+fDenyTSConnections=d:1
+GlassSessionId=d:1
+ProductVersion=5.1
+[HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation]
+Bias=d:0
+ActiveTimeBias=d:0
+DaylightBias=d:4294967236
+DaylightName=@tzres.dll,-261
+DaylightStart=x:00000300050001000000000000000000
+DynamicDaylightTimeDisabled=d:0
+StandardBias=d:0
+StandardName=@tzres.dll,-262
+StandardStart=x:00000a00050002000000000000000000
+TimeZoneKeyName=GMT Standard Time
+[HKLM\SYSTEM\CurrentControlSet\Control\Video]
+[HKLM\SYSTEM\CurrentControlSet\Control\Video\{6D0E1B5A-27C4-11F0-A1C3-806E6F6E6963}\0000]
+copy HKLM\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000 to HKLM\SYSTEM\ControlSet001\Control\Video\{6D0E1B5A-27C4-11F0-A1C3-806E6F6E6963}\0000
+[HKLM\SYSTEM\CurrentControlSet\Control\Video\{6D0E1B5A-27C4-11F0-A1C3-806E6F6E6963}\Video]
+Service=igfxn
+[HKLM\SYSTEM\CurrentControlSet\Control\Windows]
+CSDVersion=d:0
+CSDReleaseType=d:0
+ComponentizedBuild=d:1
+Directory=e:%SystemRoot%
+ErrorMode=d:0
+NoInteractiveServices=d:1
+SystemDirectory=e:%SystemRoot%\system32
+ShellErrorMode=d:1
+CSDBuildNumber=d:{ubr}
+[HKLM\SYSTEM\CurrentControlSet\Control\WMI\Security]
+[HKLM\SYSTEM\CurrentControlSet\Control\Winlogon\Notifications]
+[HKLM\SYSTEM\CurrentControlSet\Control\Network\{4D36E972-E325-11CE-BFC1-08002BE10318}\{card}\Connection]
+Name=Ethernet
+PnpInstanceID=PCI\VEN_8086&DEV_125C&SUBSYS_87D21043&REV_06\{mac}
+MediaSubType=d:1
+[HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\0001]
+[HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current]
+link HKLM\SYSTEM\ControlSet001\Hardware Profiles\0001
+[HKLM\SYSTEM\MountedDevices]
+\DosDevices\C:=x:5c1f3a9e0000100000000000
+[HKLM\SYSTEM\WPA]
+
+# services
+[HKLM\SYSTEM\CurrentControlSet\Services\bam\State\UserSettings\{sid}]
+[HKLM\SYSTEM\CurrentControlSet\Control\KLoader\Modules\{9C0B898D-6275-48EC-81B4-E5EDBE44B535}]
+ServiceName=ExecutionContext
+[HKLM\SYSTEM\CurrentControlSet\Control\Bluetooth\Audio\Hfp\AudioGateway]
+[HKLM\SYSTEM\CurrentControlSet\Control\Bluetooth\Audio\Hfp\HandsFree]
+[HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters]
+EnablePrefetcher=d:3
+[HKLM\SYSTEM\CurrentControlSet\Control\StSec\SecurityDescriptors]
+SecurityDescriptor=D:PAI(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)(A;OICI;FA;;;BU)(A;OICIIO;SDGXGWGR;;;AU)(A;;LC;;;AU)S:P(ML;OINPIO;NW;;;HI)
+[HKLM\SYSTEM\CurrentControlSet\Services\luafv\Parameters]
+ProgramData=C:\\ProgramData
+[HKLM\SYSTEM\CurrentControlSet\Services\CLFS\Parameters]
+FlushThreshold=d:40000
+EventLogLevel=d:2
+MasterFilePath=\\SystemRoot\\System32\\config
+[HKLM\SYSTEM\CurrentControlSet\Services\crypt32]
+[HKLM\SYSTEM\CurrentControlSet\Services\disk\Enum]
+0=SCSI\Disk&Ven_NVMe&Prod_Samsung_SSD_980\5&{place}&0&000000
+Count=d:1
+NextInstance=d:1
+[HKLM\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters]
+ServiceDll=e:%SystemRoot%\System32\dnsrslvr.dll
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application]
+File=e:%SystemRoot%\system32\winevt\Logs\Application.evtx
+MaxSize=d:20971520
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System]
+File=e:%SystemRoot%\system32\winevt\Logs\System.evtx
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Security]
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\EventLog]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Service Control Manager]
+EventMessageFile=e:%SystemRoot%\system32\services.exe
+ProviderGuid=e:{555908d1-a6d7-4695-8e1e-26931d2012f4}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Kernel-Processor-Power]
+EventMessageFile=e:%SystemRoot%\system32\microsoft-windows-kernel-processor-power-events.dll
+ProviderGuid=e:{0f67e49f-fe51-4e9f-b490-6f2948cc6027}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-DHCP-Client]
+EventMessageFile=e:%SystemRoot%\system32\dhcpcore.dll
+ProviderGuid=e:{15a7a4f8-0072-4eab-abad-f98a4d666aed}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Winlogon]
+EventMessageFile=e:%SystemRoot%\system32\winlogon.exe
+ProviderGuid=e:{dbe9b383-7cf3-4331-91cc-a3cb16a3b538}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-WindowsUpdateClient]
+EventMessageFile=e:%SystemRoot%\system32\wuaueng.dll
+ProviderGuid=e:{945a8954-c147-4acd-923f-40c45405a658}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Kernel-General]
+EventMessageFile=e:%SystemRoot%\system32\Microsoft-Windows-System-Events.dll
+ProviderGuid=e:{a68ca8b7-004f-d7b6-a698-07e2de0f1f5d}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Microsoft-Windows-WMI]
+EventMessageFile=e:%SystemRoot%\system32\wbem\WinMgmtR.dll
+ProviderGuid=e:{1edeee53-0afe-4609-b846-d8c0b2075b1f}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SecurityCenter]
+EventMessageFile=e:%SystemRoot%\System32\wscsvc.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\ESENT]
+CategoryCount=d:16
+CategoryMessageFile=e:%SystemRoot%\system32\esent.dll
+EventMessageFile=e:%SystemRoot%\system32\esent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Windows Error Reporting]
+EventMessageFile=e:%SystemRoot%\system32\wer.dll
+ProviderGuid=e:{0ead09bd-2157-539a-8d6d-c87f95b64d70}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\MsiInstaller]
+EventMessageFile=e:C:\Windows\System32\msimsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\.NET Runtime]
+EventMessageFile=e:C:\Windows\System32\mscoree.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Application Management]
+EventMessageFile=e:%SystemRoot%\System32\appmgmts.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Chkdsk]
+EventMessageFile=e:%SystemRoot%\System32\ulib.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Desktop Window Manager]
+EventMessageFile=e:%SystemRoot%\System32\dwm.exe
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\DiskQuota]
+EventMessageFile=e:%SystemRoot%\System32\dskquota.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Dwminit]
+EventMessageFile=e:%SystemRoot%\System32\dwminit.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Group Policy Client]
+EventMessageFile=e:%SystemRoot%\System32\gpprefcl.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Group Policy Registry]
+EventMessageFile=e:%SystemRoot%\System32\gpprefcl.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\GroupPolicy]
+EventMessageFile=e:%SystemRoot%\System32\gpapi.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Microsoft Fax]
+EventMessageFile=e:%SystemRoot%\System32\fxsevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Microsoft-Windows-Defrag]
+EventMessageFile=e:%SystemRoot%\System32\defragsvc.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\RasClient]
+EventMessageFile=e:%SystemRoot%\System32\mprmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SceCli]
+EventMessageFile=e:%SystemRoot%\System32\scecli.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SceSrv]
+EventMessageFile=e:%SystemRoot%\System32\scesrv.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SideBySide]
+EventMessageFile=e:%SystemRoot%\System32\sxs.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Software Installation]
+EventMessageFile=e:%SystemRoot%\System32\appmgr.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SPP]
+EventMessageFile=e:%SystemRoot%\System32\sxproxy.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\SrmSvc]
+EventMessageFile=e:%SystemRoot%\System32\srm.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\System Restore]
+EventMessageFile=e:%SystemRoot%\System32\srcore.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\usbperf]
+EventMessageFile=e:%SystemRoot%\System32\usbperf.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\VBRuntime]
+EventMessageFile=e:%SystemRoot%\System32\msvbvm60.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\VSS]
+EventMessageFile=e:%SystemRoot%\System32\VSSVC.EXE
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\WerSvc]
+EventMessageFile=e:%SystemRoot%\System32\wersvc.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Windows Backup]
+EventMessageFile=e:%SystemRoot%\System32\sdengin2.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Wow64 Emulation Layer]
+EventMessageFile=e:%SystemRoot%\System32\ntvdm64.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\WSH]
+EventMessageFile=e:%SystemRoot%\System32\wshext.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\AutoEnrollment]
+ProviderGuid=e:{f0db7ef8-b6f3-4005-9937-feb77b9e1b43}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\COM]
+ProviderGuid=e:{bf406804-6afa-46e7-8a48-6c357e1d6d61}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\COM+]
+ProviderGuid=e:{0f177893-4a9c-4709-b921-f432d67f43d5}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\EventSystem]
+ProviderGuid=e:{899daace-4868-4295-afcd-9eb8fb497561}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Folder Redirection]
+ProviderGuid=e:{7d7b0c39-93f6-4100-bd96-4dda859652c5}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\MSDTC]
+ProviderGuid=e:{719be4ed-e9bc-4dd8-a7cf-c85ce8e4975d}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Perflib]
+ProviderGuid=e:{13b197bd-7cee-4b4e-8dd0-59314ce374ce}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Profsvc]
+ProviderGuid=e:{89b1e9f0-5aff-44a6-9b44-0a07a7ce5845}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Software Protection Platform Service]
+ProviderGuid=e:{e23b33b0-c8c9-472c-a5f9-f2bdfea0f156}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Userenv]
+ProviderGuid=e:{db00dfb6-29f9-4a9c-9b3b-1f4f9e7d9770}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Windows Search Service]
+ProviderGuid=e:{ca4e628d-8567-4896-ab6b-835b221f373f}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Wininit]
+ProviderGuid=e:{206f6dea-d3c5-4d10-bc72-989f03c8b84b}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Winlogon]
+ProviderGuid=e:{dbe9b383-7cf3-4331-91cc-a3cb16a3b538}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\WinMgmt]
+ProviderGuid=e:{1edeee53-0afe-4609-b846-d8c0b2075b1f}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Application Error]
+ProviderGuid=e:{a0e9b465-b939-57d7-b27d-95d8e925ff57}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Application Hang]
+ProviderGuid=e:{c631c3dc-c676-59e4-2db3-5c0af00f9675}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\Microsoft-Windows-RestartManager]
+ProviderGuid=e:{0888e5ef-9b98-4695-979d-e92ce4247224}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\ACPI]
+EventMessageFile=e:%SystemRoot%\System32\drivers\acpi.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\AFD]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\atapi]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\beep]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\cdrom]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\disk]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Display]
+EventMessageFile=e:%SystemRoot%\System32\dxgwdi.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Dnsapi]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Dnscache]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\FltMgr]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\i8042prt]
+EventMessageFile=e:%SystemRoot%\System32\drivers\i8042prt.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\intelppm]
+EventMessageFile=e:%SystemRoot%\System32\drivers\intelppm.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\kbdclass]
+EventMessageFile=e:%SystemRoot%\System32\drivers\kbdclass.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\kbdhid]
+EventMessageFile=e:%SystemRoot%\System32\drivers\kbdhid.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\LmHosts]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\mouclass]
+EventMessageFile=e:%SystemRoot%\System32\drivers\mouclass.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\mouhid]
+EventMessageFile=e:%SystemRoot%\System32\drivers\mouhid.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\mrxsmb]
+EventMessageFile=e:%SystemRoot%\System32\iologmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Mup]
+EventMessageFile=e:%SystemRoot%\System32\iologmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\NdisWan]
+EventMessageFile=e:%SystemRoot%\System32\mprmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\NetBIOS]
+EventMessageFile=e:%SystemRoot%\System32\iologmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\NetBT]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Netlogon]
+EventMessageFile=e:%SystemRoot%\System32\netmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Ntfs]
+EventMessageFile=e:%SystemRoot%\System32\drivers\ntfs.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\partmgr]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Power]
+EventMessageFile=e:%SystemRoot%\System32\umpo.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\RasAuto]
+EventMessageFile=e:%SystemRoot%\System32\mprmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Rasman]
+EventMessageFile=e:%SystemRoot%\System32\mprmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\RemoteAccess]
+EventMessageFile=e:%SystemRoot%\System32\mprmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Server]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Srv]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\StillImage]
+EventMessageFile=e:%SystemRoot%\System32\wiaservc.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\storahci]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\stornvme]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Tcpip]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Tcpip6]
+EventMessageFile=e:%SystemRoot%\System32\netevent.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\TCPMon]
+EventMessageFile=e:%SystemRoot%\System32\tcpmon.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\UASPStor]
+EventMessageFile=e:%SystemRoot%\System32\iologmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Virtual Disk Service]
+EventMessageFile=e:%SystemRoot%\System32\vds.exe
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\volmgr]
+EventMessageFile=e:%SystemRoot%\System32\IoLogMsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Win32k]
+EventMessageFile=e:%SystemRoot%\System32\win32kbase.sys
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Windows Script Host]
+EventMessageFile=e:%SystemRoot%\System32\wshext.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Workstation]
+EventMessageFile=e:%SystemRoot%\System32\netmsg.dll
+TypesSupported=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\BugCheck]
+ProviderGuid=e:{abce23e7-de45-4366-8631-84fa6c525952}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\DCOM]
+ProviderGuid=e:{1b562e86-b7aa-4131-badc-b6f3a001407e}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Dhcp]
+ProviderGuid=e:{15a7a4f8-0072-4eab-abad-f98a4d666aed}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Http]
+ProviderGuid=e:{7b6bc78c-898b-4170-bbf8-1a469ea43fc5}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Kerberos]
+ProviderGuid=e:{98e6cfcb-ee0a-41e0-a57b-622d4e1b30b1}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\LSM]
+ProviderGuid=e:{5d896912-022d-40aa-a3a8-4fa5515c76d7}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Print]
+ProviderGuid=e:{747ef6fd-e535-4d16-b510-42c90f6873a1}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\SAM]
+ProviderGuid=e:{0d4fdc09-8c27-494a-bda0-505e4fd8adae}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Schannel]
+ProviderGuid=e:{1f678132-5938-4686-9fdc-c8ff68f15c85}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\LsaSrv]
+ProviderGuid=e:{199fe037-2b82-40a9-82ac-e1d46c792b99}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\TermService]
+ProviderGuid=e:{c76baa63-ae81-421c-b425-340b4b24157f}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\W32Time]
+ProviderGuid=e:{06edcfeb-0fd0-4e53-acca-a6f8bbf81bcb}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\WinDefend]
+ProviderGuid=e:{11cd958a-c507-4ef3-b3f2-5fd9dfbd2c78}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\WinRM]
+ProviderGuid=e:{a7975c8f-ac13-49f1-87da-5a984a4ab417}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Application Popup]
+ProviderGuid=e:{47bfa2b7-bd54-4fac-b70b-29021084ca8f}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Kernel-Boot]
+ProviderGuid=e:{15ca44ff-4d7a-4baa-bba5-0998955e531e}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Kernel-Power]
+ProviderGuid=e:{331c3b3a-2005-44c2-ac5e-77220c37d6b4}
+[HKLM\SYSTEM\CurrentControlSet\Services\EventLog\System\Microsoft-Windows-Eventlog]
+ProviderGuid=e:{fc65ddd8-d6ef-4962-83d5-6e5cfe9ce148}
+[HKLM\SYSTEM\CurrentControlSet\Services\LDAP]
+[HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Linkage]
+Bind=m:\Device\Tcpip_{card}|\Device\Tcpip6_{card}
+Export=m:\Device\NetBT_Tcpip_{card}|\Device\NetBT_Tcpip6_{card}
+Route=m:"Tcpip" "{card}"|"Tcpip6" "{card}"
+[HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters]
+BcastNameQueryCount=d:3
+BcastQueryTimeout=d:750
+CacheTimeout=d:600000
+EnableLMHOSTS=d:1
+NameServerPort=d:137
+NameSrvQueryCount=d:3
+NameSrvQueryTimeout=d:1500
+NbProvider=_tcp
+SessionKeepAlive=d:3600000
+Size/Small/Medium/Large=d:1
+TransportBindName=\Device\
+UseNewSmb=d:1
+[HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces\Tcpip_{card}]
+NameServerList=m:
+NetbiosOptions=d:0
+[HKLM\SYSTEM\CurrentControlSet\Services\Winsock\Parameters]
+Transports=m:Tcpip6|Tcpip|afunix
+[HKLM\SYSTEM\CurrentControlSet\Services\Winsock\Setup Migration]
+Provider List=m:Tcpip6|Tcpip|afunix
+Setup Version=d:4105
+Known Static Providers=m:Tcpip|Tcpip6|NwlnkIpx|NwlnkSpx|AppleTalk|IsoTp|Psched
+[HKLM\SYSTEM\CurrentControlSet\Services\Winsock\Setup Migration\Providers\Tcpip]
+WinSock 2.0 Provider ID=x:a01a0fe78babcf118ca300805f48a192
+[HKLM\SYSTEM\CurrentControlSet\Services\Winsock\Setup Migration\Providers\Tcpip6]
+WinSock 2.0 Provider ID=x:c0b0eaf9d426d011bbbf00aa006c34e4
+[HKLM\SYSTEM\CurrentControlSet\Services\Winsock\Setup Migration\Providers\afunix]
+WinSock 2.0 Provider ID=x:d94309a02e9c33469b590057a3160994
+[HKLM\SYSTEM\CurrentControlSet\Services\afunix\Parameters\Winsock]
+HelperDllName=e:%SystemRoot%\system32\wshunix.dll
+MaxSockAddrLength=d:110
+MinSockAddrLength=d:2
+ProviderGUID=x:d94309a02e9c33469b590057a3160994
+OfflineCapable=d:1
+Mapping=x:0100000003000000010000000100000000000000
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Linkage]
+Bind=m:\Device\{card}
+Export=m:\Device\Tcpip_{card}
+Route=m:"{card}"
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+DataBasePath=e:%SystemRoot%\System32\drivers\etc
+Domain={domain}
+NV Domain={domain}
+Hostname={computer}
+NV Hostname={computer}
+SearchList=
+ICSDomain=mshome.net
+DhcpNameServer=192.168.1.1
+DhcpDomain=home
+IPEnableRouter=d:0
+ForwardBroadcasts=d:0
+UseDomainNameDevolution=d:1
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\DNSRegisteredAdapters]
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Adapters\{card}]
+IpConfig=m:Tcpip\Parameters\Interfaces\{card}
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{card}]
+EnableDHCP=d:1
+DhcpIPAddress={ip}
+DhcpSubnetMask=255.255.255.0
+DhcpServer=192.168.1.1
+DhcpDefaultGateway=m:192.168.1.1
+DhcpNameServer=192.168.1.1
+DhcpDomain=home
+Lease=d:86400
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Winsock]
+HelperDllName=e:%SystemRoot%\System32\wshtcpip.dll
+OfflineCapable=d:1
+ProviderGUID=x:a01a0fe78babcf118ca300805f48a192
+MaxSockAddrLength=d:16
+MinSockAddrLength=d:16
+UseDelayedAcceptance=d:0
+Mapping=x:08000000030000000200000001000000060000000200000001000000000000000200000000000000060000000200000002000000110000000200000002000000000000000200000000000000110000000200000003000000ff000000020000000300000000000000
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6]
+Start=d:3
+Type=d:1
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters]
+DisabledComponents=d:0
+Dhcpv6DUID=x:{duid}
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters\Interfaces\{card}]
+EnableDHCP=d:1
+Dhcpv6Iaid=d:{iaid}
+Dhcpv6State=d:0
+[HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters\Winsock]
+HelperDllName=e:%SystemRoot%\System32\wship6.dll
+OfflineCapable=d:1
+ProviderGUID=x:c0b0eaf9d426d011bbbf00aa006c34e4
+MaxSockAddrLength=d:28
+MinSockAddrLength=d:28
+UseDelayedAcceptance=d:0
+Mapping=x:08000000030000001700000001000000060000001700000001000000000000001700000000000000060000001700000002000000110000001700000002000000000000001700000000000000110000001700000003000000ff000000170000000300000000000000
+[HKLM\SYSTEM\CurrentControlSet\Services\WinDefend]
+DisplayName=@%ProgramFiles%\Windows Defender\MpAsDesc.dll,-310
+ImagePath=e:"%ProgramFiles%\Windows Defender\MsMpEng.exe"
+ObjectName=LocalSystem
+Start=d:2
+Type=d:16
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters]
+Current_NameSpace_Catalog=NameSpace_Catalog5
+Current_Protocol_Catalog=Protocol_Catalog9
+WinSock_Registry_Version=2.0
+AutodialDLL=C:\Windows\System32\rasadhlp.dll
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\AppId_Catalog]
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\Protocol_Catalog9]
+Next_Catalog_Entry_ID=d:1007
+Num_Catalog_Entries=d:6
+Num_Catalog_Entries64=d:6
+Serial_Access_Num=d:7
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5]
+Num_Catalog_Entries=d:3
+Num_Catalog_Entries64=d:3
+Serial_Access_Num=d:12
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5\Catalog_Entries64\000000000001]
+AddressFamily=d:0
+DisplayString=@%SystemRoot%\system32\wshtcpip.dll,-60103
+Enabled=d:1
+LibraryPath=%SystemRoot%\System32\mswsock.dll
+ProviderId=x:409d05229e7ecf11ae5a00aa00a7112b
+ProviderInfo=x:
+StoresServiceClassInfo=d:0
+SupportedNameSpace=d:12
+Version=d:0
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5\Catalog_Entries64\000000000002]
+AddressFamily=d:0
+DisplayString=@%SystemRoot%\system32\napinsp.dll,-1000
+Enabled=d:1
+LibraryPath=%SystemRoot%\system32\napinsp.dll
+ProviderId=x:a2cb4a96bcb2eb408c6aa6db40161cae
+ProviderInfo=x:
+StoresServiceClassInfo=d:0
+SupportedNameSpace=d:37
+Version=d:0
+[HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5\Catalog_Entries64\000000000003]
+AddressFamily=d:0
+DisplayString=@%SystemRoot%\system32\nlasvc.dll,-1000
+Enabled=d:1
+LibraryPath=%SystemRoot%\system32\NLAapi.dll
+ProviderId=x:3a244266a83ba64abaa52e0bd71fdd83
+ProviderInfo=x:
+StoresServiceClassInfo=d:0
+SupportedNameSpace=d:15
+Version=d:0
+copy HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5\Catalog_Entries64 to HKLM\SYSTEM\CurrentControlSet\Services\WinSock2\Parameters\NameSpace_Catalog5\Catalog_Entries
+[HKLM\SYSTEM\CurrentControlSet\Services\WinTrust\TrustProviders\Software Publishing]
+State=d:146432
+
+# software
+[HKLM\SOFTWARE\Classes]
+[HKLM\SOFTWARE\Clients\StartMenuInternet]
+@=FIREFOX.EXE
+[HKLM\SOFTWARE\Microsoft\.NETFramework]
+Enable64Bit=d:1
+InstallRoot=C:\Windows\Microsoft.NET\Framework64\
+UseRyuJIT=d:1
+[HKLM\SOFTWARE\Microsoft\.NETFramework\NGen\Policy\v4.0]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\Standard CLI 2002]
+v4.0.30319=d:4095
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\Standard CLI 2005]
+v4.0.30319=d:4095
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\v1.0.0]
+v4.0.30319=d:30319
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\Upgrades]
+4.0.30319=4.0.0-4.0.30319
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\v4.0]
+30319=30319-30319
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319]
+AspNetEnforceViewStateMac=d:1
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0,Profile=Client]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.1]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.1,Profile=Client]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.2]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.2,Profile=Client]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.3]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.3,Profile=Client]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.1]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.2]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.3]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6.1]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6.2]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7.1]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7.2]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.8]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.8.1]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\Client]
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\Default]
+[HKLM\SOFTWARE\Microsoft\Fusion]
+[HKLM\SOFTWARE\Microsoft\Fusion\GACChangeNotification\Default]
+[HKLM\SOFTWARE\Microsoft\Fusion\NativeImagesIndex]
+[HKLM\SOFTWARE\Microsoft\Fusion\PublisherPolicy\Default]
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+InstallPath=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full\1033]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Client]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+InstallPath=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Client\1033]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4.0]
+@=deprecated
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4.0\Client]
+Install=d:1
+Version=4.0.0.0
+# .NET Framework 3.5 is an optional feature
+when C:\Windows\Microsoft.NET\Framework64\v2.0.50727\mscorwks.dll
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\Upgrades]
+2.0.50727=1.0.0-2.0.50727
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\v2.0]
+50727=50727-50727
+[HKLM\SOFTWARE\Microsoft\.NETFramework\v2.0.50727]
+AspNetEnforceViewStateMac=d:1
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\Standard CLI 2002]
+v2.0.50727=d:4095
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\Standard CLI 2005]
+v2.0.50727=d:4095
+[HKLM\SOFTWARE\Microsoft\.NETFramework\policy\standards\v1.0.0]
+v2.0.50727=d:50727
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v2.0.50727]
+CBS=d:1
+Increment=4927
+Install=d:1
+OCM=d:1
+SP=d:2
+Version=2.0.50727.4927
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v2.0.50727\1033]
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.0]
+CBS=d:1
+Increment=4926
+Install=d:1
+SP=d:2
+Version=3.0.30729.4926
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.0\Setup]
+InstallSuccess=d:1
+Version=3.0.30729.4926
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5]
+CBS=d:1
+Install=d:1
+InstallPath=C:\Windows\Microsoft.NET\Framework64\v3.5\
+SP=d:1
+Version=3.5.30729.4926
+[HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5\1033]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\Upgrades]
+2.0.50727=1.0.0-2.0.50727
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\v2.0]
+50727=50727-50727
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v2.0.50727]
+AspNetEnforceViewStateMac=d:1
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\Standard CLI 2002]
+v2.0.50727=d:4095
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\Standard CLI 2005]
+v2.0.50727=d:4095
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\v1.0.0]
+v2.0.50727=d:50727
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v2.0.50727]
+CBS=d:1
+Increment=4927
+Install=d:1
+OCM=d:1
+SP=d:2
+Version=2.0.50727.4927
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v2.0.50727\1033]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v3.0]
+CBS=d:1
+Increment=4926
+Install=d:1
+SP=d:2
+Version=3.0.30729.4926
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v3.0\Setup]
+InstallSuccess=d:1
+Version=3.0.30729.4926
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v3.5]
+CBS=d:1
+Install=d:1
+InstallPath=C:\Windows\Microsoft.NET\Framework\v3.5\
+SP=d:1
+Version=3.5.30729.4926
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v3.5\1033]
+end
+[HKLM\SOFTWARE\Microsoft\AppModel]
+# package repository, empty because no packages are installed
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Metadata]
+LastChangeId=q:0
+Revision=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache]
+each @
++Activation\Data
++Activation\Index\ActivationKey
++AppExtension\Data
++AppExtension\Index\ExtensionAndName
++AppExtension\Index\Name
++Application\Data
++Application\Index\Package
++Application\Index\PackageAndPackageRelativeApplicationId
++ApplicationExtension\Data
++ApplicationExtension\Index\Application
++ApplicationExtension\Index\ApplicationAndCategory
++ApplicationExtension\Index\Category
++ApplicationUser\Data
++ApplicationUser\Index\Application
++ApplicationUser\Index\PackageUser
++ApplicationUser\Index\PackageUserAndApplication
++ApplicationUser\Index\User
++ApplicationUser\Index\UserAndApplication
++ApplicationUser\Index\UserAndApplicationUserModelId
++AppUriHandler\Data
++AppUriHandler\Index\*HostName
++AppUriHandler\Index\Extension
++AppUriHandler\Index\HostName
++AppUriHandler\Index\HostNameAndExtensionAndPath
++AppUriHandler\Index\ProgID
++AppUriHandler\Index\ProgIDAndExtension
++AppUriHandlerGroup\Data
++AppUriHandlerGroup\Index\Extension
++AppUriHandlerGroup\Index\NameAndExtension
++DependencyGraph\Data
++DependencyGraph\Index\UserAndDependentPackageAndDependencyType
++DynamicAppUriHandler\Data
++DynamicAppUriHandler\Index\*HostName
++DynamicAppUriHandler\Index\DynamicAppUriHandlerGroup
++DynamicAppUriHandler\Index\HostName
++DynamicAppUriHandler\Index\HostNameAndDynamicAppUriHandlerGroupAndPath
++DynamicAppUriHandler\Index\ProgID
++DynamicAppUriHandler\Index\ProgIDAndDynamicAppUriHandlerGroup
++DynamicAppUriHandlerGroup\Data
++DynamicAppUriHandlerGroup\Index\UserAndPackageFamilyAndName
++FileTypeAssociation\Data
++FileTypeAssociation\Index\Extension
++FileTypeAssociation\Index\FileType
++FileTypeAssociation\Index\FileTypeAndExtension
++FileTypeAssociation\Index\ProgID
++HostRuntime\Data
++HostRuntime\Index\HostIdAndPackageExtension
++HostRuntime\Index\PackageExtension
++OptionalBundle\Data
++OptionalBundle\Index\MainBundle
++Package\Data
++Package\Index\PackageFamily
++Package\Index\PackageFullName
++PackageExtension\Data
++PackageExtension\Index\Category
++PackageExtension\Index\Package
++PackageExtension\Index\PackageAndCategory
++PackageExternalLocation\Data
++PackageExternalLocation\Index\UserAndPackage
++PackageFamily\Data
++PackageFamily\Index\PackageFamilyName
++PackageFamily\Index\PackageSID
++PackageFamilyUser\Data
++PackageFamilyUser\Index\PackageFamily
++PackageFamilyUser\Index\User
++PackageFamilyUser\Index\UserAndPackageFamily
++PackageMachineStatus\Data
++PackageMachineStatus\Index\PackageFullName
++PackageMachineStatus\Index\PackageIdentity
++PackageProperty\Data
++PackageProperty\Index\Name
++PackageProperty\Index\Package
++PackageProperty\Index\PackageAndName
++PackageUser\Data
++PackageUser\Index\User
++PackageUser\Index\UserAndPackage
++PackageUserStatus\Data
++PackageUserStatus\Index\UserAndPackageFullName
++PackageUserStatus\Index\UserAndPackageIdentity
++PkgExtension\Data
++PkgExtension\Index\ExtensionAndName
++PkgExtension\Index\Name
++PrimaryTileUser\Data
++PrimaryTileUser\Index\TileUniqueId
++Protocol\Data
++Protocol\Index\Extension
++Protocol\Index\Name
++Protocol\Index\NameAndExtension
++Protocol\Index\ProgID
++SecondaryTileUser\Data
++SecondaryTileUser\Index\TileUniqueId
++User\Data
++User\Index\UserSid
+[HKLM\SOFTWARE\Microsoft\COM3]
+Com+Enabled=d:1
+CurrentSchemaVersion=d:84
+PartitionsEnabled=d:0
+REGDBVersion=x:010000
+RemoteAccessEnabled=d:1
+BuildType=Free
+[HKLM\SOFTWARE\Microsoft\Command Processor]
+CompletionChar=d:64
+DefaultColor=d:0
+EnableExtensions=d:1
+PathCompletionChar=d:64
+[HKLM\SOFTWARE\Microsoft\Cryptography]
+MachineGuid={machine}
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Base Cryptographic Provider v1.0]
+Image Path=e:%SystemRoot%\system32\rsaenh.dll
+SigInFile=d:0
+Type=d:1
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Base DSS and Diffie-Hellman Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\dssenh.dll
+SigInFile=d:0
+Type=d:13
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Base DSS Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\dssenh.dll
+SigInFile=d:0
+Type=d:3
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Base Smart Card Crypto Provider]
+Image Path=C:\Windows\System32\basecsp.dll
+SigInFile=d:0
+Type=d:1
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft DH SChannel Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\dssenh.dll
+SigInFile=d:0
+Type=d:18
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced Cryptographic Provider v1.0]
+Image Path=e:%SystemRoot%\system32\rsaenh.dll
+SigInFile=d:0
+Type=d:1
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced DSS and Diffie-Hellman Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\dssenh.dll
+SigInFile=d:0
+Type=d:13
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced RSA and AES Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\rsaenh.dll
+SigInFile=d:0
+Type=d:24
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft RSA SChannel Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\rsaenh.dll
+SigInFile=d:0
+Type=d:12
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Microsoft Strong Cryptographic Provider]
+Image Path=e:%SystemRoot%\system32\rsaenh.dll
+SigInFile=d:0
+Type=d:1
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 001]
+Name=Microsoft Strong Cryptographic Provider
+TypeName=RSA Full (Signature and Key Exchange)
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 003]
+Name=Microsoft Base DSS Cryptographic Provider
+TypeName=DSS Signature
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 012]
+Name=Microsoft RSA SChannel Cryptographic Provider
+TypeName=RSA SChannel
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 013]
+Name=Microsoft Enhanced DSS and Diffie-Hellman Cryptographic Provider
+TypeName=DSS Signature with Diffie-Hellman Key Exchange
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 018]
+Name=Microsoft DH SChannel Cryptographic Provider
+TypeName=Diffie-Hellman SChannel
+[HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider Types\Type 024]
+Name=Microsoft Enhanced RSA and AES Cryptographic Provider
+TypeName=RSA Full and AES
+[HKLM\SOFTWARE\Microsoft\Cryptography\Offload]
+[HKLM\SOFTWARE\Microsoft\CTF]
+[HKLM\SOFTWARE\Microsoft\Internet Explorer]
+Version=9.11.{build}.0
+svcVersion=11.{ubr}.{build}.0
+[HKLM\SOFTWARE\Microsoft\MSDTC]
+AllowOnlySecureRpcCalls=d:1
+FallbackToUnsecureRPCIfNecessary=d:0
+MaxLogSize=d:512
+TurnOffRpcSecurity=d:0
+[HKLM\SOFTWARE\Microsoft\MSDTC\KtmRm]
+[HKLM\SOFTWARE\Microsoft\MSDTC\MTxOCI]
+OracleOciLib=oci.dll
+OracleOciLibPath=e:%systemroot%\system32
+OracleSqlLib=SQLLib80.dll
+OracleSqlLibPath=e:%systemroot%\system32
+OracleXaLib=xa80.dll
+OracleXaLibPath=e:%systemroot%\system32
+[HKLM\SOFTWARE\Microsoft\MSDTC\Security]
+AccountName=NT AUTHORITY\NetworkService
+DomainControllerState=d:0
+LuTransactions=d:1
+NetworkDtcAccess=d:0
+NetworkDtcAccessAdmin=d:0
+NetworkDtcAccessClients=d:0
+NetworkDtcAccessInbound=d:0
+NetworkDtcAccessOutbound=d:0
+NetworkDtcAccessTip=d:0
+NetworkDtcAccessTransactions=d:0
+XaTransactions=d:0
+[HKLM\SOFTWARE\Microsoft\MSDTC\Tracing\Output]
+[HKLM\SOFTWARE\Microsoft\MSDTC\Tracing\Sources]
+[HKLM\SOFTWARE\Microsoft\MSDTC\XADLL]
+mtxoci.dll=e:%systemroot%\system32\mtxoci.dll
+[HKLM\SOFTWARE\Microsoft\OLE]
+DefaultLaunchPermission=x:010014806000000070000000140000003000000002001c000100000011001400040000000101000000000010001000000200300003000000000014001f000000010100000000000512000000000018001f0000000102000000000005200000002002000001020000000000052000000020020000010200000000000520000000200200000000
+EnableDCOM=Y
+[HKLM\SOFTWARE\Microsoft\OLEAUT]
+[HKLM\SOFTWARE\Microsoft\Rpc]
+DCOM Protocols=m:ncacn_ip_tcp
+UuidSequenceNumber=d:5310021
+[HKLM\SOFTWARE\Microsoft\Rpc\Extensions]
+NdrOleExtDLL=combase.dll
+RemoteRpcDll=rpcrtremote.dll
+[HKLM\SOFTWARE\Microsoft\Rpc\SecurityService]
+[HKLM\SOFTWARE\Microsoft\SecurityManager]
+[HKLM\SOFTWARE\Microsoft\SQMClient\Windows]
+CEIPEnable=d:0
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\ROOT\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\CA\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\CA\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\CA\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\Disallowed\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\Disallowed\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\Disallowed\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\ROOT\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\ROOT\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\SmartCardRoot\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\SmartCardRoot\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\SmartCardRoot\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\trust\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\trust\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\trust\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople\CTLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPublisher\Certificates]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPublisher\CRLs]
+[HKLM\SOFTWARE\Microsoft\SystemCertificates\TrustedPublisher\CTLs]
+[HKLM\SOFTWARE\Microsoft\Tracing]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion]
+CommonFilesDir=C:\Program Files\Common Files
+CommonFilesDir (x86)=C:\Program Files (x86)\Common Files
+CommonW6432Dir=C:\Program Files\Common Files
+DevicePath=e:%SystemRoot%\inf
+MediaPathUnexpanded=e:%SystemRoot%\Media
+ProgramFilesDir=C:\Program Files
+ProgramFilesDir (x86)=C:\Program Files (x86)
+ProgramFilesPath=e:%ProgramFiles%
+ProgramW6432Dir=C:\Program Files
+SM_ConfigureProgramsName=Set Program Access and Defaults
+SM_GamesName=Games
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\cmmgr32.exe]
+CmNative=d:2
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe]
+@=C:\Program Files\Mozilla Firefox\firefox.exe
+Path=C:\Program Files\Mozilla Firefox
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer]
+GlobalAssocChangedCounter=d:41
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders]
+Common Administrative Tools=C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools
+CommonMusic=C:\Users\Public\Music
+CommonPictures=C:\Users\Public\Pictures
+CommonVideo=C:\Users\Public\Videos
+Common Templates=C:\ProgramData\Microsoft\Windows\Templates
+Common AppData=C:\ProgramData
+Common Desktop=C:\Users\Public\Desktop
+Common Documents=C:\Users\Public\Documents
+Common Programs=C:\ProgramData\Microsoft\Windows\Start Menu\Programs
+Common Start Menu=C:\ProgramData\Microsoft\Windows\Start Menu
+Common Startup=C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders]
+{3D644C9B-1FB8-4F30-9B45-F670235F79C0}=e:%PUBLIC%\Downloads
+Common Templates=e:%ProgramData%\Microsoft\Windows\Templates
+CommonMusic=e:%PUBLIC%\Music
+CommonPictures=e:%PUBLIC%\Pictures
+CommonVideo=e:%PUBLIC%\Videos
+Common AppData=e:%ProgramData%
+Common Desktop=e:%PUBLIC%\Desktop
+Common Documents=e:%PUBLIC%\Documents
+Common Programs=e:%ProgramData%\Microsoft\Windows\Start Menu\Programs
+Common Start Menu=e:%ProgramData%\Microsoft\Windows\Start Menu
+Common Startup=e:%ProgramData%\Microsoft\Windows\Start Menu\Programs\Startup
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\GRE_Initialize]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings]
+ActiveXCache=C:\Windows\Downloaded Program Files
+CodeBaseSearchPath=CODEBASE
+EnablePunycode=d:1
+MinorVersion=0
+WarnOnIntranet=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0]
+SpecialDomains=lp. rg.
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Content]
+PerUserItem=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Cookies]
+PerUserItem=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\History]
+PerUserItem=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\User Agent\Post Platform]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Cache]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap]
+AutoDetect=d:1
+IntranetName=d:0
+ProxyByPass=d:0
+UNCAsIntranet=d:0
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Domains]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Ranges]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProtocolDefaults]
+@ivt=d:1
+file=d:3
+ftp=d:3
+http=d:3
+https=d:3
+knownfolder=d:0
+ldap=d:4
+news=d:4
+nntp=d:4
+oecmd=d:4
+shell=d:0
+snews=d:4
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Connections]
+WinHttpSettings=x:1800000000000000010000000000000000000000
+DefaultConnectionSettings=x:4600000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+ConsentPromptBehaviorAdmin=d:5
+ConsentPromptBehaviorUser=d:3
+EnableInstallerDetection=d:1
+EnableLUA=d:1
+EnableSecureUIAPaths=d:1
+EnableUIADesktopToggle=d:0
+EnableVirtualization=d:1
+FilterAdministratorToken=d:0
+PromptOnSecureDesktop=d:1
+ValidateAdminCodeSignatures=d:0
+dontdisplaylastusername=d:0
+legalnoticecaption=
+legalnoticetext=
+shutdownwithoutlogon=d:1
+undockwithoutlogon=d:1
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run]
+SecurityHealth=e:%windir%\system32\SecurityHealthSystray.exe
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup]
+BootDir=C:\
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SideBySide]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\7-Zip]
+DisplayIcon=C:\Program Files\7-Zip\7zFM.exe
+DisplayName=7-Zip 23.01 (x64)
+DisplayVersion=23.01
+EstimatedSize=d:5535
+InstallLocation=C:\Program Files\7-Zip\
+Publisher=Igor Pavlov
+UninstallString="C:\Program Files\7-Zip\Uninstall.exe"
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox 128.0 (x64 en-US)]
+DisplayIcon=C:\Program Files\Mozilla Firefox\firefox.exe,0
+DisplayName=Mozilla Firefox (x64 en-US)
+DisplayVersion=128.0
+InstallLocation=C:\Program Files\Mozilla Firefox
+Publisher=Mozilla
+UninstallString="C:\Program Files\Mozilla Firefox\uninstall\helper.exe"
+[HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting]
+[HKLM\SOFTWARE\Microsoft\Windows Defender]
+ProductStatus=d:0
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion]
+BaseBuildRevisionNumber=d:1
+BuildBranch=ge_release
+BuildLab={build}.ge_release.240331-1435
+BuildLabEx={build}.1.amd64fre.ge_release.240331-1435
+CompositionEditionID=Enterprise
+CurrentBuild={build}
+CurrentBuildNumber={build}
+CurrentMajorVersionNumber=d:10
+CurrentMinorVersionNumber=d:0
+CurrentType=Multiprocessor Free
+CurrentVersion=6.3
+DisplayVersion=24H2
+EditionID=Professional
+InstallationType=Client
+InstallDate=d:1763136611
+PathName=C:\Windows
+ProductId={product}
+ProductName=Windows 10 Pro
+RegisteredOrganization=
+RegisteredOwner={user}
+ReleaseId=2009
+SoftwareType=System
+SystemRoot=C:\WINDOWS
+UBR=d:{ubr}
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AeDebug]
+Auto=1
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Compatibility32]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Console\TrueTypeFont]
+000=Consolas
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Management Infrastructure]
+DefaultLocalProtocol=WMIDCOM
+DefaultRemoteProtocol=WINRM
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Management Infrastructure\Applications]
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Management Infrastructure\Protocols\WINRM\1.0]
+dllEntryPoint=MI_Application_InitializeV1
+dllPath=e:%systemroot%\system32\WsmSvc.dll
+[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Management Infrastructure\Protocols\WMIDCOM\1.0]
+dllEntryPoint=MI_Application_InitializeV1
+dllPath=e:%systemroot%\system32\wmidcom.dll
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile]
+NetworkThrottlingIndex=d:10
+SystemResponsiveness=d:20
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks]
+each Affinity|Background Only|Clock Rate|GPU Priority|Priority|Scheduling Category|SFIO Priority
++Audio|d:0|True|d:10000|d:8|d:6|Medium|Normal
++Capture|d:0|True|d:10000|d:8|d:5|Medium|Normal
++DisplayPostProcessing|d:0|True|d:10000|d:8|d:8|High|Normal
++Distribution|d:0|True|d:10000|d:8|d:4|Medium|Normal
++Games|d:0|False|d:10000|d:8|d:2|Medium|Normal
++Playback|d:0|False|d:10000|d:8|d:3|Medium|Normal
++Pro Audio|d:0|False|d:10000|d:8|d:1|High|Normal
++Window Manager|d:0|True|d:10000|d:8|d:5|Medium|Normal
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing]
+BackgroundPriority=d:8
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback]
+BackgroundPriority=d:4
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32]
+wavemapper=msacm32.drv
+midimapper=midimap.dll
+wave=wdmaud.drv
+midi=wdmaud.drv
+mixer=wdmaud.drv
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\control.ini]
+Color Schemes=#USR:Control Panel\Color Schemes
+Current=#USR:Control Panel\Current
+Custom Colors=#USR:Control Panel\Custom Colors
+don't load=USR:Control Panel\don't load
+drivers.desc=SYS:Microsoft\Windows NT\CurrentVersion\drivers.desc
+MMCPL=USR:Control Panel\MMCPL
+Patterns=#USR:Control Panel\Patterns
+related.desc=SYS:Microsoft\Windows NT\CurrentVersion\related.desc
+Screen Saver.3DText=USR:Control Panel\Screen Saver.3DText
+Userinstallable.drivers=SYS:Microsoft\Windows NT\CurrentVersion\Userinstallable.drivers
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\KeyboardLayout.ini]
+@=
+Preload=USR:Keyboard Layout\Preload
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\KeyboardLayout.ini\Custom]
+@=USR:Keyboard Layout\Custom
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\KeyboardLayout.ini\Keyboard Layout]
+@=\Registry\Machine\System\CurrentControlSet\Control\Keyboard Layout
+Active=USR:Keyboard Layout
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\KeyboardLayout.ini\Substitutes]
+@=USR:Keyboard Layout\Substitutes
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\regedt32.ini]
+@=USR:Software\Microsoft\RegEdt32
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\system.ini]
+drivers32=SYS:Microsoft\Windows NT\CurrentVersion\Drivers32
+MCI=SYS:Microsoft\Windows NT\CurrentVersion\MCI
+MCI32=SYS:Microsoft\Windows NT\CurrentVersion\MCI32
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\system.ini\boot]
+@=SYS:Microsoft\Windows NT\CurrentVersion\WOW\boot
+ScreenSaverActive=USR:Control Panel\Desktop
+ScreenSaverIsSecure=USR:Control Panel\Desktop
+SCRNSAVE.EXE=USR:Control Panel\Desktop
+Shell=SYS:Microsoft\Windows NT\CurrentVersion\Winlogon
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\win.ini]
+AeDebug=SYS:Microsoft\Windows NT\CurrentVersion\AeDebug
+CLOCK=#USR:SOFTWARE\\MICROSOFT\\CLOCK
+COLORS=#USR:CONTROL PANEL\\COLORS
+CONSOLE=USR:CONSOLE
+CURSORS=#USR:CONTROL PANEL\\CURSORS
+DESKTOP=#USR:CONTROL PANEL\\DESKTOP
+Devices=USR:Software\Microsoft\Windows NT\CurrentVersion\Devices
+EMBEDDING=!#SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\EMBEDDING
+EXTENSIONS=#USR:SOFTWARE\\MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\EXTENSIONS
+Fonts=#SYS:Microsoft\Windows NT\CurrentVersion\Fonts
+FontSubstitutes=#SYS:Microsoft\Windows NT\CurrentVersion\FontSubstitutes
+GRE_INITIALIZE=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\GRE_INITIALIZE
+Intl=#USR:Control Panel\International
+IOPROCS=#USR:CONTROL PANEL\\IOPROCS
+MCI EXTENSIONS=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\MCI EXTENSIONS
+MODULECOMPATIBILITY=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\MODULECOMPATIBILITY
+MSCHARMAP=#USR:SOFTWARE\\MICROSOFT\\CHARMAP
+NET_FILES=USR:SOFTWARE\\MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\NETWORK\\PERSISTENT CONNECTIONS
+NWCS=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\NWCS
+Ports=SYS:Microsoft\Windows NT\CurrentVersion\Ports
+PrinterPorts=USR:Software\Microsoft\Windows NT\CurrentVersion\PrinterPorts
+SOUNDS=#USR:CONTROL PANEL\\SOUNDS
+TRUETYPE=#USR:SOFTWARE\\MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\TRUETYPE
+TWAIN=#USR:SOFTWARE\\MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\TWAIN
+WINDOWS HELP=USR:SOFTWARE\\MICROSOFT\\WINDOWS HELP
+Winlogon=SYS:Microsoft\Windows NT\CurrentVersion\Winlogon
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\win.ini\NETWORK]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\IniFileMapping\win.ini\Windows]
+@=USR:Software\Microsoft\Windows NT\CurrentVersion\Windows
+APPINIT_DLLS=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\WINDOWS
+Beep=#USR:Control Panel\Sound
+CoolSwitch=USR:Control Panel\Desktop
+DEFAULTSEPARATEVDM=\\REGISTRY\\MACHINE\\SYSTEM\\CURRENTCONTROLSET\\CONTROL\\WOW
+DEVICENOTSELECTEDTIMEOUT=#SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\WINDOWS
+DoubleClickHeight=#USR:Control Panel\Mouse
+DoubleClickSpeed=#USR:Control Panel\Mouse
+DoubleClickWidth=#USR:Control Panel\Mouse
+DragFullWindows=USR:Control Panel\Desktop
+InitialKeyboardIndicators=USR:Control Panel\Keyboard
+LowPowerActive=#USR:Control Panel\Desktop
+LowPowerTimeOut=#USR:Control Panel\Desktop
+MouseSpeed=#USR:Control Panel\Mouse
+MouseThreshold1=#USR:Control Panel\Mouse
+MouseThreshold2=#USR:Control Panel\Mouse
+PowerOffActive=#USR:Control Panel\Desktop
+PowerOffTimeOut=#USR:Control Panel\Desktop
+ScreenSaveActive=#USR:Control Panel\Desktop
+ScreenSaveTimeOut=#USR:Control Panel\Desktop
+SnapToDefaultButton=#USR:Control Panel\Mouse
+Spooler=#SYS:Microsoft\Windows NT\CurrentVersion\Windows
+SWAPDISK=SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\WINDOWS
+SwapMouseButtons=#USR:Control Panel\Mouse
+TRANSMISSIONRETRYTIMEOUT=#SYS:MICROSOFT\\WINDOWS NT\\CURRENTVERSION\\WINDOWS
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\MCI32]
+AVIVideo=mciavi32.dll
+CDAudio=mcicda.dll
+MPEGVideo=mciqtz32.dll
+Sequencer=mciseq.dll
+WaveAudio=mciwave.dll
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\MCI Extensions]
+3g2=MPEGVideo
+3gp=MPEGVideo
+3gp2=MPEGVideo
+3gpp=MPEGVideo
+aac=MPEGVideo
+adt=MPEGVideo
+adts=MPEGVideo
+aif=MPEGVideo
+aifc=MPEGVideo
+aiff=MPEGVideo
+asf=MPEGVideo
+asx=MPEGVideo
+au=MPEGVideo
+avi=avivideo
+cda=CDAudio
+dat=MPEGVideo
+ivf=MPEGVideo
+m1v=MPEGVideo
+m2t=MPEGVideo
+m2ts=MPEGVideo
+m2v=MPEGVideo
+m3u=MPEGVideo
+m4a=MPEGVideo
+m4v=MPEGVideo
+Mid=Sequencer
+mod=MPEGVideo
+mov=MPEGVideo
+mp2=MPEGVideo
+mp2v=MPEGVideo
+mp3=MPEGVideo
+mp4=MPEGVideo
+mp4v=MPEGVideo
+mpa=MPEGVideo
+mpe=MPEGVideo
+mpeg=MPEGVideo
+mpg=MPEGVideo
+mpv2=MPEGVideo
+mts=MPEGVideo
+rmi=Sequencer
+snd=MPEGVideo
+ts=MPEGVideo
+tts=MPEGVideo
+Wav=WaveAudio
+wax=MPEGVideo
+wm=MPEGVideo
+wma=MPEGVideo
+wmv=MPEGVideo
+wmx=MPEGVideo
+wpl=MPEGVideo
+wvx=MPEGVideo
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts]
+Arial (TrueType)=arial.ttf
+Arial Bold (TrueType)=arialbd.ttf
+Arial Bold Italic (TrueType)=arialbi.ttf
+Arial Italic (TrueType)=ariali.ttf
+Consolas (TrueType)=consola.ttf
+Consolas Bold (TrueType)=consolab.ttf
+Consolas Bold Italic (TrueType)=consolaz.ttf
+Consolas Italic (TrueType)=consolai.ttf
+Courier 10,12,15 (120)=COURF.FON
+Courier 10,12,15=COURE.FON
+Courier New (TrueType)=cour.ttf
+Courier New Bold (TrueType)=courbd.ttf
+Courier New Bold Italic (TrueType)=courbi.ttf
+Courier New Italic (TrueType)=couri.ttf
+Lucida Console (TrueType)=lucon.ttf
+Marlett (TrueType)=marlett.ttf
+Microsoft Sans Serif (TrueType)=micross.ttf
+MS Sans Serif 8,10,12,14,18,24 (120)=SSERIFF.FON
+MS Sans Serif 8,10,12,14,18,24=SSERIFE.FON
+MS Serif 8,10,12,14,18,24 (120)=SERIFF.FON
+MS Serif 8,10,12,14,18,24=SERIFE.FON
+Segoe UI (TrueType)=segoeui.ttf
+Segoe UI Bold (TrueType)=segoeuib.ttf
+Segoe UI Bold Italic (TrueType)=segoeuiz.ttf
+Segoe UI Italic (TrueType)=segoeuii.ttf
+Segoe UI Light (TrueType)=segoeuil.ttf
+Segoe UI Semibold (TrueType)=seguisb.ttf
+Segoe UI Semilight (TrueType)=segoeuisl.ttf
+Segoe UI Symbol (TrueType)=seguisym.ttf
+Small Fonts (120)=SMALLF.FON
+Small Fonts=SMALLE.FON
+Symbol (TrueType)=symbol.ttf
+Tahoma (TrueType)=tahoma.ttf
+Tahoma Bold (TrueType)=tahomabd.ttf
+Times New Roman (TrueType)=times.ttf
+Times New Roman Bold (TrueType)=timesbd.ttf
+Times New Roman Bold Italic (TrueType)=timesbi.ttf
+Times New Roman Italic (TrueType)=timesi.ttf
+Verdana (TrueType)=verdana.ttf
+Verdana Bold (TrueType)=verdanab.ttf
+Verdana Bold Italic (TrueType)=verdanaz.ttf
+Verdana Italic (TrueType)=verdanai.ttf
+Webdings (TrueType)=webdings.ttf
+Wingdings (TrueType)=wingding.ttf
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM\Calibration]
+CalibrationManagementEnabled=d:0
+DisplayCalibrator=e:%SystemRoot%\System32\DCCW.exe
+# performance counter providers
+[HKLM\SYSTEM\ControlSet001\Services\PerfOS\Performance]
+Close=CloseOSObject
+Collect=CollectOSObjectData
+Collect Supports Metadata=d:1
+Collect Timeout=d:8000
+Library=e:%SystemRoot%\System32\perfos.dll
+Object List=2 4 86 238 260 700 1814
+Open=OpenOSObject
+Open Timeout=d:5000
+[HKLM\SYSTEM\ControlSet001\Services\PerfProc\Performance]
+Close=CloseSysProcessObject
+Collect=CollectSysProcessObjectData
+Collect Supports Metadata=d:1
+Collect Timeout=d:8000
+Library=e:%SystemRoot%\System32\perfproc.dll
+Object List=230 232 786 740 816 1408 1500 1548 1760
+Open=OpenSysProcessObject
+Open Timeout=d:10000
+[HKLM\SYSTEM\ControlSet001\Services\PerfDisk\Performance]
+Close=CloseDiskObject
+Collect=CollectDiskObjectData
+Collect Supports Metadata=d:1
+Collect Timeout=d:2000
+Library=e:%SystemRoot%\System32\perfdisk.dll
+Object List=234 236
+Open=OpenDiskObject
+Open Timeout=d:5000
+[HKLM\SYSTEM\ControlSet001\Services\PerfNet\Performance]
+Close=CloseNetSvcsObject
+Collect=CollectNetSvcsObjectData
+Collect Supports Metadata=d:1
+Collect Timeout=d:5000
+Library=e:%SystemRoot%\System32\perfnet.dll
+Object List=52 262 330 1300
+Open=OpenNetSvcsObject
+Open Timeout=d:8000
+[HKLM\SYSTEM\ControlSet001\Services\Tcpip\Performance]
+Close=CloseTcpIpPerformanceData
+Collect=CollectTcpIpPerformanceData
+Library=e:%SystemRoot%\System32\perfnet.dll
+Object List=502 510 546 548 582 638 658 1530 1532 1534 1820
+Open=OpenTcpIpPerformanceData
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib]
+Base Index=d:1847
+Last Counter=d:1846
+Last Help=d:1847
+Supports Metadata=d:1
+Version=d:65537
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+MS Shell Dlg=Microsoft Sans Serif
+MS Shell Dlg 2=Tahoma
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\GRE_Initialize]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\LanguagePack]
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkCards\2]
+Description=Intel(R) Ethernet Controller I226-V
+ServiceName={card}
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList]
+Default=e:%SystemDrive%\Users\Default
+ProfilesDirectory=e:%SystemDrive%\Users
+ProgramData=e:%SystemDrive%\ProgramData
+Public=e:%SystemDrive%\Users\Public
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-18]
+ProfileImagePath=e:%systemroot%\system32\config\systemprofile
+Flags=d:12
+State=d:0
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\{sid}]
+ProfileImagePath=e:C:\Users\{user}
+Flags=d:0
+State=d:0
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost]
+netsvcs=m:BITS|LanmanServer|Schedule|Winmgmt
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Time Zones]
+TzVersion=d:132710400
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows]
+AppInit_DLLs=
+DdeSendTimeout=d:0
+DesktopHeapLogging=d:1
+DeviceNotSelectedTimeout=15
+DwmInputUsesIoCompletionPort=d:1
+EnableDwmInputProcessing=d:7
+GDIProcessHandleQuota=d:10000
+IconServiceLib=IconCodecService.dll
+LoadAppInit_DLLs=d:0
+NaturalInputHandler=Ninput.dll
+RapidHpdTimeoutMs=d:3000
+ShutdownWarningDialogTimeout=d:4294967295
+Spooler=yes
+TransmissionRetryTimeout=90
+USERNestedWindowLimit=d:50
+USERPostMessageLimit=d:10000
+USERProcessHandleQuota=d:10000
+[HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon]
+AutoAdminLogon=0
+Background=0 0 0
+CachedLogonsCount=10
+DefaultDomainName={flat}
+DefaultUserName=
+PowerdownAfterShutdown=0
+ReportBootOk=1
+Shell=explorer.exe
+Userinit=C:\Windows\system32\userinit.exe,
+VMApplet=SystemPropertiesPerformance.exe /pagefile
+WinStationsDisabled=0
+scremoveoption=0
+[HKLM\SOFTWARE\Microsoft\WindowsRuntime]
+[HKLM\SOFTWARE\Policies\Microsoft\Windows]
+[HKLM\SOFTWARE\Policies\Microsoft\Windows NT]
+[HKLM\SOFTWARE\RegisteredApplications]
+Firefox=Software\Clients\StartMenuInternet\FIREFOX.EXE\Capabilities
+
+# scripting
+[HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings]
+ActiveDebugging=1
+DisplayLogo=1
+SilentTerminate=0
+UseWINSAFER=1
+copy HKLM\SOFTWARE\Microsoft\Windows Script Host to HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows Script Host
+[HKCR\http]
+URL Protocol=
+[HKCR\http\shell\open\command]
+@="C:\Program Files\Mozilla Firefox\firefox.exe" -osint -url "%1"
+[HKCR\CLSID]
+[HKCR\Interface]
+[HKCR\WOW6432Node\CLSID]
+[HKCR\WOW6432Node\Interface]
+
+# devices
+[HKLM\HARDWARE\ACPI\DSDT\ALASKA\A_M_I___\01072009]
+[HKLM\HARDWARE\DESCRIPTION\System]
+Component Information=x:00000000000000000000000000000000
+Identifier=AT/AT COMPATIBLE
+SystemBiosVersion=m:ALASKA - 1072009|2212|American Megatrends - 50011
+SystemBiosDate=08/21/23
+VideoBiosVersion=m:Hardware Version 0.0
+[HKLM\HARDWARE\DESCRIPTION\System\BIOS]
+BaseBoardManufacturer=ASUSTeK COMPUTER INC.
+BaseBoardProduct=PRIME Z690-P D4
+BaseBoardVersion=Rev 1.xx
+BIOSReleaseDate=08/21/2023
+BIOSVendor=American Megatrends Inc.
+BIOSVersion=2212
+BiosMajorRelease=d:5
+BiosMinorRelease=d:27
+SystemFamily=To be filled by O.E.M.
+SystemManufacturer=ASUS
+SystemProductName=System Product Name
+SystemSKU=SKU
+SystemVersion=System Version
+[HKLM\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 0\Target Id 0\Logical Unit Id 0]
+Identifier=NVMe    Samsung SSD 980 5B2Q
+Type=DiskPeripheral
+[HKLM\HARDWARE\DEVICEMAP\VIDEO]
+\Device\Video0=\Registry\Machine\System\CurrentControlSet\Control\Video\{6D0E1B5A-27C4-11F0-A1C3-806E6F6E6963}\0000
+MaxObjectNumber=d:0
+
+[HKLM\SAM]
+[HKLM\SECURITY]
+
+# user
+[HKU\.DEFAULT\Control Panel\International]
+Locale=00000409
+[HKU\S-1-5-18]
+link HKU\.DEFAULT
+[HKU\S-1-5-19]
+[HKU\S-1-5-20]
+[HKU\{sid}_Classes]
+[HKCU\Software\Classes]
+link HKU\{sid}_Classes
+[HKCU\AppEvents]
+[HKCU\AppEvents\EventLabels]
+each @|DispFileName
++.Default|Default Beep|@mmres.dll,-5824
++AppGPFault|Program Error|@mmres.dll,-5825
++CCSelect|Select|@ieframe.dll,-10323
++ChangeTheme|Change Theme|@mmres.dll,-5860
++Close|Close Program|@mmres.dll,-5826
++CriticalBatteryAlarm|Critical Battery Alarm|@mmres.dll,-5827
++DeviceConnect|Device Connect|@mmres.dll,-5828
++DeviceDisconnect|Device Disconnect|@mmres.dll,-5829
++DeviceFail|Device Failed to Connect|@mmres.dll,-5830
++FaxBeep|New Fax Notification|@mmres.dll,-5858
++LowBatteryAlarm|Low Battery Alarm|@mmres.dll,-5832
++MailBeep|Desktop Mail Notification|@mmres.dll,-5837
++Maximize|Maximize|@mmres.dll,-5833
++MenuCommand|Menu Command|@mmres.dll,-5834
++MenuPopup|Menu Pop-up|@mmres.dll,-5835
++MessageNudge|Message Nudge|@mmres.dll,-5866
++Minimize|Minimize|@mmres.dll,-5836
++Notification.Default|Notification|@mmres.dll,-5865
++Notification.IM|Instant Message Notification|@mmres.dll,-5863
++Notification.Looping.Alarm|Alarm 1|@mmres.dll,-5888
++Notification.Looping.Alarm10|Alarm 10|@mmres.dll,-5897
++Notification.Looping.Alarm2|Alarm 2|@mmres.dll,-5889
++Notification.Looping.Alarm3|Alarm 3|@mmres.dll,-5890
++Notification.Looping.Alarm4|Alarm 4|@mmres.dll,-5891
++Notification.Looping.Alarm5|Alarm 5|@mmres.dll,-5892
++Notification.Looping.Alarm6|Alarm 6|@mmres.dll,-5893
++Notification.Looping.Alarm7|Alarm 7|@mmres.dll,-5894
++Notification.Looping.Alarm8|Alarm 8|@mmres.dll,-5895
++Notification.Looping.Alarm9|Alarm 9|@mmres.dll,-5896
++Notification.Looping.Call|Incoming Call Notification 1|@mmres.dll,-5872
++Notification.Looping.Call10|Incoming Call Notification 10|@mmres.dll,-5881
++Notification.Looping.Call2|Incoming Call Notification 2|@mmres.dll,-5873
++Notification.Looping.Call3|Incoming Call Notification 3|@mmres.dll,-5874
++Notification.Looping.Call4|Incoming Call Notification 4|@mmres.dll,-5875
++Notification.Looping.Call5|Incoming Call Notification 5|@mmres.dll,-5876
++Notification.Looping.Call6|Incoming Call Notification 6|@mmres.dll,-5877
++Notification.Looping.Call7|Incoming Call Notification 7|@mmres.dll,-5878
++Notification.Looping.Call8|Incoming Call Notification 8|@mmres.dll,-5879
++Notification.Looping.Call9|Incoming Call Notification 9|@mmres.dll,-5880
++Notification.Mail|New Mail Notification|@mmres.dll,-5861
++Notification.Proximity|NFP Completion|@mmres.dll,-5868
++Notification.Reminder|Calendar Reminder|@mmres.dll,-5864
++Notification.SMS|New Text Message Notification|@mmres.dll,-5862
++Open|Open Program|@mmres.dll,-5839
++PrintComplete|Print Complete|@mmres.dll,-5840
++ProximityConnection|NFP Connection|@mmres.dll,-5867
++RestoreDown|Restore Down|@mmres.dll,-5841
++RestoreUp|Restore Up|@mmres.dll,-5842
++ShowBand|Show Toolbar Band|@ieframe.dll,-10324
++SystemAsterisk|Asterisk|@mmres.dll,-5843
++SystemExclamation|Exclamation|@mmres.dll,-5845
++SystemExit|Exit Windows|@mmres.dll,-5846
++SystemHand|Critical Stop|@mmres.dll,-5847
++SystemNotification|System Notification|@mmres.dll,-5848
++SystemQuestion|Question|@mmres.dll,-5849
++WindowsLogoff|Windows Logoff|@mmres.dll,-5852
++WindowsLogon|Windows Logon|@mmres.dll,-5853
++WindowsUAC|Windows User Account Control|@mmres.dll,-5859
++WindowsUnlock|Windows Unlock|@mmres.dll,-5869
++ActivatingDocument|Complete Navigation|@ieframe.dll,-10321
++BlockedPopup|Blocked Pop-up Window|@ieframe.dll,-10325
++EmptyRecycleBin|Empty Recycle Bin|@mmres.dll,-5831
++FeedDiscovered|Feed Discovered|@ieframe.dll,-17315
++MoveMenuItem|Move Menu Item|@ieframe.dll,-10322
++Navigating|Start Navigation|@ieframe.dll,-10320
++SecurityBand|Information Bar|@ieframe.dll,-10326
++DisNumbersSound|Disambiguation Numbers|@C:\Windows\System32\speech\speechux\sapi.cpl,-5566
++HubOffSound|Off|@C:\Windows\System32\speech\speechux\sapi.cpl,-5563
++HubOnSound|On|@C:\Windows\System32\speech\speechux\sapi.cpl,-5562
++HubSleepSound|Sleep|@C:\Windows\System32\speech\speechux\sapi.cpl,-5564
++MisrecoSound|Misrecognition|@C:\Windows\System32\speech\speechux\sapi.cpl,-5561
++PanelSound|Disambiguation Panel|@C:\Windows\System32\speech\speechux\sapi.cpl,-5565
+[HKCU\AppEvents\Schemes]
+@=.Default
+[HKCU\AppEvents\Schemes\Names]
+each @
++.Default|@mmres.dll,-800
++.None|@mmres.dll,-801
+[HKCU\AppEvents\Schemes\Apps\.Default]
+@=Windows
+DispFileName=@mmres.dll,-5856
+each @
++.Default\.Current|e:%SystemRoot%\media\Windows Background.wav
++.Default\.Default|e:%SystemRoot%\media\Windows Background.wav
++AppGPFault\.Current|
++AppGPFault\.Default|
++CCSelect\.Current|
++CCSelect\.Default|
++ChangeTheme\.Current|
++ChangeTheme\.Default|
++Close\.Current|
++Close\.Default|
++CriticalBatteryAlarm\.Current|e:%SystemRoot%\media\Windows Foreground.wav
++CriticalBatteryAlarm\.Default|e:%SystemRoot%\media\Windows Foreground.wav
++DeviceConnect\.Current|e:%SystemRoot%\media\Windows Hardware Insert.wav
++DeviceConnect\.Default|e:%SystemRoot%\media\Windows Hardware Insert.wav
++DeviceDisconnect\.Current|e:%SystemRoot%\media\Windows Hardware Remove.wav
++DeviceDisconnect\.Default|e:%SystemRoot%\media\Windows Hardware Remove.wav
++DeviceFail\.Current|e:%SystemRoot%\media\Windows Hardware Fail.wav
++DeviceFail\.Default|e:%SystemRoot%\media\Windows Hardware Fail.wav
++FaxBeep\.Current|e:%SystemRoot%\media\Windows Notify Email.wav
++FaxBeep\.Default|e:%SystemRoot%\media\Windows Notify Email.wav
++LowBatteryAlarm\.Current|e:%SystemRoot%\media\Windows Background.wav
++LowBatteryAlarm\.Default|e:%SystemRoot%\media\Windows Background.wav
++MailBeep\.Current|e:%SystemRoot%\media\Windows Notify Email.wav
++MailBeep\.Default|e:%SystemRoot%\media\Windows Notify Email.wav
++Maximize\.Current|
++Maximize\.Default|
++MenuCommand\.Current|
++MenuCommand\.Default|
++MenuPopup\.Current|
++MenuPopup\.Default|
++MessageNudge\.Current|e:%SystemRoot%\media\Windows Message Nudge.wav
++MessageNudge\.Default|e:%SystemRoot%\media\Windows Message Nudge.wav
++Minimize\.Current|
++Minimize\.Default|
++Notification.Default\.Current|e:%SystemRoot%\media\Windows Notify System Generic.wav
++Notification.Default\.Default|e:%SystemRoot%\media\Windows Notify System Generic.wav
++Notification.IM\.Current|e:%SystemRoot%\media\Windows Notify Messaging.wav
++Notification.IM\.Default|e:%SystemRoot%\media\Windows Notify Messaging.wav
++Notification.Mail\.Current|e:%SystemRoot%\media\Windows Notify Email.wav
++Notification.Mail\.Default|e:%SystemRoot%\media\Windows Notify Email.wav
++Notification.Proximity\.Current|e:%SystemRoot%\media\Windows Proximity Notification.wav
++Notification.Proximity\.Default|e:%SystemRoot%\media\Windows Proximity Notification.wav
++Notification.Reminder\.Current|e:%SystemRoot%\media\Windows Notify Calendar.wav
++Notification.Reminder\.Default|e:%SystemRoot%\media\Windows Notify Calendar.wav
++Notification.SMS\.Current|e:%SystemRoot%\media\Windows Notify Messaging.wav
++Notification.SMS\.Default|e:%SystemRoot%\media\Windows Notify Messaging.wav
++Open\.Current|
++Open\.Default|
++PrintComplete\.Current|
++PrintComplete\.Default|
++ProximityConnection\.Current|e:%SystemRoot%\media\Windows Proximity Connection.wav
++ProximityConnection\.Default|e:%SystemRoot%\media\Windows Proximity Connection.wav
++RestoreDown\.Current|
++RestoreDown\.Default|
++RestoreUp\.Current|
++RestoreUp\.Default|
++ShowBand\.Current|
++ShowBand\.Default|
++SystemAsterisk\.Current|e:%SystemRoot%\media\Windows Background.wav
++SystemAsterisk\.Default|e:%SystemRoot%\media\Windows Background.wav
++SystemExclamation\.Current|e:%SystemRoot%\media\Windows Background.wav
++SystemExclamation\.Default|e:%SystemRoot%\media\Windows Background.wav
++SystemExit\.Current|
++SystemExit\.Default|
++SystemHand\.Current|e:%SystemRoot%\media\Windows Foreground.wav
++SystemHand\.Default|e:%SystemRoot%\media\Windows Foreground.wav
++SystemNotification\.Current|e:%SystemRoot%\media\Windows Background.wav
++SystemNotification\.Default|e:%SystemRoot%\media\Windows Background.wav
++SystemQuestion\.Current|
++SystemQuestion\.Default|
++WindowsLogoff\.Current|
++WindowsLogoff\.Default|
++WindowsLogon\.Current|e:%SystemRoot%\media\Windows Logon.wav
++WindowsLogon\.Default|e:%SystemRoot%\media\Windows Logon.wav
++WindowsUAC\.Current|e:%SystemRoot%\media\Windows User Account Control.wav
++WindowsUAC\.Default|e:%SystemRoot%\media\Windows User Account Control.wav
++WindowsUnlock\.Current|e:%SystemRoot%\media\Windows Unlock.wav
++WindowsUnlock\.Default|e:%SystemRoot%\media\Windows Unlock.wav
+[HKCU\AppEvents\Schemes\Apps\Explorer]
+@=File Explorer
+DispFileName=@mmres.dll,-5854
+each @
++ActivatingDocument\.Current|
++ActivatingDocument\.Default|
++BlockedPopup\.Current|
++BlockedPopup\.Default|
++EmptyRecycleBin\.Current|
++EmptyRecycleBin\.Default|
++FeedDiscovered\.Current|
++FeedDiscovered\.Default|
++MoveMenuItem\.Current|
++MoveMenuItem\.Default|
++Navigating\.Current|
++Navigating\.Default|
++SecurityBand\.Current|
++SecurityBand\.Default|
+[HKCU\AppEvents\Schemes\Apps\sapisvr]
+@=Speech Recognition
+DispFileName=@%SystemRoot%\System32\speech\speechux\sapi.cpl,-5555
+each @
++DisNumbersSound\.Current|e:%SystemRoot%\media\Speech Disambiguation.wav
++DisNumbersSound\.Default|e:%SystemRoot%\media\Speech Disambiguation.wav
++HubOffSound\.Current|e:%SystemRoot%\media\Speech Off.wav
++HubOffSound\.Default|e:%SystemRoot%\media\Speech Off.wav
++HubOnSound\.Current|e:%SystemRoot%\media\Speech On.wav
++HubOnSound\.Default|e:%SystemRoot%\media\Speech On.wav
++HubSleepSound\.Current|e:%SystemRoot%\media\Speech Sleep.wav
++HubSleepSound\.Default|e:%SystemRoot%\media\Speech Sleep.wav
++MisrecoSound\.Current|e:%SystemRoot%\media\Speech Misrecognition.wav
++MisrecoSound\.Default|e:%SystemRoot%\media\Speech Misrecognition.wav
++PanelSound\.Current|e:%SystemRoot%\media\Speech Disambiguation.wav
++PanelSound\.Default|e:%SystemRoot%\media\Speech Disambiguation.wav
+[HKCU\Console]
+ColorTable00=d:789516
+CursorSize=d:25
+FaceName=__DefaultTTFont__
+FontFamily=d:0
+FontSize=d:1048576
+HistoryBufferSize=d:50
+InsertMode=d:1
+NumberOfHistoryBuffers=d:4
+QuickEdit=d:1
+ScreenBufferSize=d:589889656
+VirtualTerminalLevel=d:0
+WindowSize=d:1966200
+[HKCU\Control Panel\Colors]
+Window=255 255 255
+WindowText=0 0 0
+Background=0 0 0
+Hilight=0 120 215
+HilightText=255 255 255
+ButtonFace=240 240 240
+[HKCU\Control Panel\Desktop]
+ActiveWndTrackTimeout=d:0
+AutoEndTasks=0
+BlockSendInputResets=0
+CaretWidth=d:1
+ClickLockTime=d:1200
+CoolSwitchColumns=7
+CoolSwitchRows=3
+CursorBlinkRate=530
+DockMoving=1
+DragFullWindows=1
+DragHeight=4
+DragWidth=4
+FontSmoothing=2
+FontSmoothingType=d:2
+ForegroundLockTimeout=d:200000
+HungAppTimeout=5000
+LogPixels=d:96
+MenuShowDelay=400
+MouseWheelRouting=d:2
+PaintDesktopVersion=d:0
+ScreenSaveActive=1
+SmoothScroll=x:00000000
+TileWallpaper=0
+UserPreferencesMask=x:9e1e078012000000
+WallPaper=C:\Windows\web\wallpaper\Windows\img0.jpg
+WaitToKillAppTimeout=5000
+WheelScrollChars=3
+WheelScrollLines=3
+Win8DpiScaling=d:0
+[HKCU\Control Panel\Desktop\MuiCached]
+MachinePreferredUILanguages=m:{lang}
+[HKCU\Control Panel\Desktop\WindowMetrics]
+AppliedDPI=d:96
+[HKCU\Control Panel\International]
+Locale=00000409
+LocaleName=en-US
+s1159=AM
+s2359=PM
+sCountry=United States
+sCurrency=$
+sDate=/
+sDecimal=.
+sGrouping=3;0
+sLanguage=ENU
+sList=,
+sLongDate=dddd, MMMM d, yyyy
+sMonDecimalSep=.
+sMonGrouping=3;0
+sMonThousandSep=,
+sNativeDigits=0123456789
+sNegativeSign=-
+sPositiveSign=
+sShortDate=M/d/yyyy
+sShortTime=h:mm tt
+sThousand=,
+sTime=:
+sTimeFormat=h:mm:ss tt
+sYearMonth=MMMM yyyy
+iCalendarType=1
+iCountry=1
+iCurrDigits=2
+iCurrency=0
+iDate=0
+iDigits=2
+iFirstDayOfWeek=6
+iFirstWeekOfYear=0
+iLZero=1
+iMeasure=1
+iNegCurr=0
+iNegNumber=1
+iPaperSize=1
+iTime=0
+iTLZero=0
+NumShape=1
+[HKCU\Control Panel\International\Geo]
+Name=US
+Nation=244
+[HKCU\Control Panel\International\User Profile]
+Languages=m:en-US
+[HKCU\Control Panel\Keyboard]
+InitialKeyboardIndicators=2
+KeyboardDelay=1
+KeyboardSpeed=31
+[HKCU\Control Panel\Mouse]
+DoubleClickHeight=4
+DoubleClickSpeed=500
+DoubleClickWidth=4
+MouseHoverHeight=4
+MouseHoverTime=400
+MouseHoverWidth=4
+MouseSensitivity=10
+MouseSpeed=1
+MouseThreshold1=6
+MouseThreshold2=10
+SnapToDefaultButton=0
+SwapMouseButtons=0
+[HKCU\Environment]
+OneDrive=e:{home}\OneDrive
+Path=e:%USERPROFILE%\AppData\Local\Microsoft\WindowsApps;
+TEMP=e:%USERPROFILE%\AppData\Local\Temp
+TMP=e:%USERPROFILE%\AppData\Local\Temp
+[HKCU\Keyboard Layout\Preload]
+1=00000409
+[HKCU\Keyboard Layout\Substitutes]
+[HKCU\Network]
+[HKCU\Printers]
+[HKCU\Software\Microsoft\Command Processor]
+CompletionChar=d:9
+DefaultColor=d:0
+EnableExtensions=d:1
+PathCompletionChar=d:9
+[HKCU\Software\Microsoft\CTF]
+[HKCU\Software\Microsoft\Internet Explorer\Main]
+Start Page=https://www.msn.com/
+[HKCU\Software\Microsoft\Office]
+[HKCU\Software\Microsoft\SystemCertificates\MY]
+[HKCU\Software\Microsoft\SystemCertificates\CA\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\CA\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\CA\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\Disallowed\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\Disallowed\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\Disallowed\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\Root\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\Root\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\Root\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\SmartCardRoot\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\SmartCardRoot\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\SmartCardRoot\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\trust\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\trust\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\trust\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPeople\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPeople\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPeople\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPublisher\Certificates]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPublisher\CRLs]
+[HKCU\Software\Microsoft\SystemCertificates\TrustedPublisher\CTLs]
+[HKCU\Software\Microsoft\SystemCertificates\Root\ProtectedRoots]
+Certificates=x:18000000010000008011f3d98155dc010000000018000000
+[HKCU\Software\Microsoft\Windows\DWM]
+Composition=d:1
+ColorPrevalence=d:0
+ColorizationColor=d:3288365268
+ColorizationColorBalance=d:89
+ColorizationAfterglow=d:3288365268
+ColorizationAfterglowBalance=d:10
+ColorizationBlurBalance=d:1
+ColorizationGlassAttribute=d:1
+EnableWindowColorization=d:0
+AccentColor=d:4292114432
+EnableAeroPeek=d:1
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer]
+ShellState=x:240000003c2800000000000000000000000000000100000013000000000000007200000000000000
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+Hidden=d:2
+HideFileExt=d:1
+ShowSuperHidden=d:0
+TaskbarAnimations=d:1
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs]
+MRUListEx=x:02000000010000000000000003000000ffffffff
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders]
+{374DE290-123F-4565-9164-39C4925E467B}={home}\Downloads
+{4C5C32FF-BB9D-43B0-B5B4-2D72E54EAAA4}={home}\Saved Games
+{56784854-C6CB-462B-8169-88E350ACB882}={home}\Contacts
+{7D1D3A04-DEBB-4115-95CF-2F29DA2920DA}={home}\Searches
+{A520A1A4-1780-4FF6-BD18-167343C5AF16}={home}\AppData\LocalLow
+{BFB9D5E0-C6A9-404C-B2B2-AE6DB6AF4968}={home}\Links
+AppData={home}\AppData\Roaming
+Cache={home}\AppData\Local\Microsoft\Windows\INetCache
+Desktop={home}\Desktop
+Favorites={home}\Favorites
+Fonts=C:\Windows\Fonts
+History={home}\AppData\Local\Microsoft\Windows\History
+Local AppData={home}\AppData\Local
+My Music={home}\Music
+My Pictures={home}\Pictures
+My Video={home}\Videos
+Personal={home}\Documents
+Programs={home}\AppData\Roaming\Microsoft\Windows\Start Menu\Programs
+Recent={home}\AppData\Roaming\Microsoft\Windows\Recent
+SendTo={home}\AppData\Roaming\Microsoft\Windows\SendTo
+Start Menu={home}\AppData\Roaming\Microsoft\Windows\Start Menu
+Startup={home}\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+Templates={home}\AppData\Roaming\Microsoft\Windows\Templates
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders]
+{374DE290-123F-4565-9164-39C4925E467B}=e:%USERPROFILE%\Downloads
+AppData=e:%USERPROFILE%\AppData\Roaming
+Cache=e:%USERPROFILE%\AppData\Local\Microsoft\Windows\INetCache
+Desktop=e:%USERPROFILE%\Desktop
+Favorites=e:%USERPROFILE%\Favorites
+History=e:%USERPROFILE%\AppData\Local\Microsoft\Windows\History
+Local AppData=e:%USERPROFILE%\AppData\Local
+My Music=e:%USERPROFILE%\Music
+My Pictures=e:%USERPROFILE%\Pictures
+My Video=e:%USERPROFILE%\Videos
+Personal=e:%USERPROFILE%\Documents
+Programs=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs
+Recent=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent
+SendTo=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\SendTo
+Start Menu=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu
+Startup=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+Templates=e:%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Templates
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings]
+CertificateRevocation=d:1
+DisableCachingOfSSLPages=d:0
+EnableHttp1_1=d:1
+EnableHTTP2=d:1
+EnableNegotiate=d:1
+EnablePunycode=d:1
+ProxyHttp1.1=d:1
+UrlEncoding=d:0
+IE5_UA_Backup_Flag=5.0
+MigrateProxy=d:1
+PrivacyAdvanced=d:1
+ProxyEnable=d:0
+SecureProtocols=d:10240
+SecureProtocolsUpdated=d:1
+User Agent=Mozilla/4.0 (compatible; MSIE 8.0; Win32)
+WarnonZoneCrossing=d:0
+ZonesSecurityUpgrade=x:9a4cbd7f61e2db01
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap]
+AutoDetect=d:1
+IntranetName=d:1
+ProxyBypass=d:1
+UNCAsIntranet=d:0
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Domains]
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Ranges]
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProtocolDefaults]
+@ivt=d:1
+file=d:3
+ftp=d:3
+http=d:3
+https=d:3
+knownfolder=d:0
+ldap=d:4
+news=d:4
+nntp=d:4
+oecmd=d:4
+shell=d:0
+snews=d:4
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Connections]
+DefaultConnectionSettings=x:4600000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+SavedLegacySettings=x:4600000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Content]
+CachePrefix=
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Cookies]
+CachePrefix=Cookie:
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\History]
+CachePrefix=Visited:
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Run]
+OneDrive="{home}\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background
+[HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce]
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Themes]
+CurrentTheme=C:\Windows\resources\Themes\aero.theme
+[HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+AppsUseLightTheme=d:1
+SystemUsesLightTheme=d:0
+[HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags]
+[HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows]
+[HKCU\Software\Microsoft\Windows NT\CurrentVersion\Winlogon]
+[HKCU\Software\Mozilla\Firefox]
+[HKCU\Software\7-Zip]
+Path64=C:\Program Files\7-Zip\
+Path=C:\Program Files\7-Zip\
+[HKCU\Software\Policies]
+[HKCU\Volatile Environment]
+APPDATA={home}\AppData\Roaming
+HOMEDRIVE=C:
+HOMEPATH=\Users\{user}
+LOCALAPPDATA={home}\AppData\Local
+LOGONSERVER=\\{controller}
+USERDOMAIN={realm}
+USERDOMAIN_ROAMINGPROFILE={realm}
+USERNAME={user}
+USERPROFILE={home}
+[HKCU\Volatile Environment\1]
+CLIENTNAME=
+SESSIONNAME=Console
+
+# WOW64 view
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion]
+CommonFilesDir=C:\Program Files (x86)\Common Files
+CommonFilesDir (x86)=C:\Program Files (x86)\Common Files
+CommonW6432Dir=C:\Program Files\Common Files
+ProgramFilesDir=C:\Program Files (x86)
+ProgramFilesDir (x86)=C:\Program Files (x86)
+ProgramFilesPath=e:%ProgramFiles%
+ProgramW6432Dir=C:\Program Files
+without HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{6365D5A7-0F0D-45E5-87F6-0DA56B6A4F7D}
+without HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{6D809377-6AF0-444B-8957-A3773F02200E}
+copy HKLM\SOFTWARE\Microsoft\Cryptography to HKLM\SOFTWARE\WOW6432Node\Microsoft\Cryptography
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Cryptography\Defaults\Provider\Microsoft Base Smart Card Crypto Provider]
+Image Path=C:\Windows\SysWOW64\basecsp.dll
+copy HKLM\SOFTWARE\Microsoft\Command Processor to HKLM\SOFTWARE\WOW6432Node\Microsoft\Command Processor
+copy HKLM\SOFTWARE\Microsoft\Internet Explorer to HKLM\SOFTWARE\WOW6432Node\Microsoft\Internet Explorer
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework]
+InstallRoot=C:\Windows\Microsoft.NET\Framework\
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\NGen\Policy\v4.0]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\Standard CLI 2002]
+v4.0.30319=d:4095
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\Standard CLI 2005]
+v4.0.30319=d:4095
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\standards\v1.0.0]
+v4.0.30319=d:30319
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\Upgrades]
+4.0.30319=4.0.0-4.0.30319
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\policy\v4.0]
+30319=30319-30319
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319]
+AspNetEnforceViewStateMac=d:1
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0,Profile=Client]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.1]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.1,Profile=Client]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.2]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.2,Profile=Client]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.3]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.0.3,Profile=Client]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.1]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.2]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5.3]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6.1]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.6.2]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7.1]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.7.2]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.8]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.8.1]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\Client]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\.NETFramework\v4.0.30319\SKUs\Default]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Fusion]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Fusion\GACChangeNotification\Default]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Fusion\NativeImagesIndex]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\Fusion\PublisherPolicy\Default]
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4\Full]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+InstallPath=C:\Windows\Microsoft.NET\Framework\v4.0.30319\
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4\Full\1033]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4\Client]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+InstallPath=C:\Windows\Microsoft.NET\Framework\v4.0.30319\
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4\Client\1033]
+Install=d:1
+Release=d:533320
+Servicing=d:0
+TargetVersion=4.0.0
+Version=4.8.09032
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4.0]
+@=deprecated
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\NET Framework Setup\NDP\v4.0\Client]
+Install=d:1
+Version=4.0.0.0
+copy HKLM\SOFTWARE\Classes\CLSID to HKLM\SOFTWARE\Classes\WOW6432Node\CLSID
+copy HKLM\SOFTWARE\Microsoft\Windows to HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows
+copy HKLM\SOFTWARE\Microsoft\Windows NT to HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT
+
+# PowerShell
+[HKLM\SOFTWARE\Microsoft\PowerShell\1]
+Install=d:1
+[HKLM\SOFTWARE\Microsoft\PowerShell\1\PowerShellEngine]
+ApplicationBase=C:\Windows\System32\WindowsPowerShell\v1.0
+ConsoleHostAssemblyName=Microsoft.PowerShell.ConsoleHost, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=msil
+ConsoleHostModuleName=C:\Windows\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell.ConsoleHost.dll
+PowerShellVersion=2.0
+PSCompatibleVersion=1.0, 2.0
+RuntimeVersion=v2.0.50727
+[HKLM\SOFTWARE\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell]
+Path=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+[HKLM\SOFTWARE\Microsoft\PowerShell\1\ShellIds\ScriptedDiagnostics]
+ExecutionPolicy=Unrestricted
+[HKLM\SOFTWARE\Microsoft\PowerShell\3]
+Install=d:1
+[HKLM\SOFTWARE\Microsoft\PowerShell\3\0409]
+Install=d:1
+[HKLM\SOFTWARE\Microsoft\PowerShell\3\PowerShellEngine]
+ApplicationBase=C:\Windows\System32\WindowsPowerShell\v1.0
+ConsoleHostAssemblyName=Microsoft.PowerShell.ConsoleHost, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=msil
+ConsoleHostModuleName=C:\Windows\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell.ConsoleHost.dll
+PowerShellVersion=5.1.{build}.{ubr}
+PSCompatibleVersion=1.0, 2.0, 3.0, 4.0, 5.0, 5.1
+PSPluginWkrModuleName=C:\Windows\System32\WindowsPowerShell\v1.0\system.management.automation.dll
+RuntimeVersion=v4.0.30319
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\1]
+Install=d:1
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\1\PowerShellEngine]
+ApplicationBase=C:\Windows\SysWOW64\WindowsPowerShell\v1.0
+ConsoleHostAssemblyName=Microsoft.PowerShell.ConsoleHost, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=msil
+ConsoleHostModuleName=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\Microsoft.PowerShell.ConsoleHost.dll
+PowerShellVersion=2.0
+PSCompatibleVersion=1.0, 2.0
+RuntimeVersion=v2.0.50727
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell]
+Path=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\1\ShellIds\ScriptedDiagnostics]
+ExecutionPolicy=Unrestricted
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\3]
+Install=d:1
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\3\0409]
+Install=d:1
+[HKLM\SOFTWARE\WOW6432Node\Microsoft\PowerShell\3\PowerShellEngine]
+ApplicationBase=C:\Windows\SysWOW64\WindowsPowerShell\v1.0
+ConsoleHostAssemblyName=Microsoft.PowerShell.ConsoleHost, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=msil
+ConsoleHostModuleName=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\Microsoft.PowerShell.ConsoleHost.dll
+PowerShellVersion=5.1.{build}.{ubr}
+PSCompatibleVersion=1.0, 2.0, 3.0, 4.0, 5.0, 5.1
+PSPluginWkrModuleName=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\system.management.automation.dll
+RuntimeVersion=v4.0.30319
+
+# cryptographic providers
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\CertCheck]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubCheckCert
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubCheckCert
++{31D1ADC1-D329-11D1-8ED8-0080C76516C6}|WINTRUST.DLL|SoftpubCheckCert
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubCheckCert
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubCheckCert
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|SoftpubCheckCert
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubCheckCert
++{7801EBD0-CF4B-11D0-851F-0060979387EA}|C:\Windows\System32\Cryptdlg.dll|CertTrustCertPolicy
++{A7F4C378-21BE-494e-BA0F-BB12C5D208C5}|WINTRUST.DLL|SoftpubCheckCert
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubCheckCert
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubCheckCert
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubCheckCert
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|SoftpubCheckCert
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|SoftpubCheckCert
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Certificate]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|WintrustCertificateTrust
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|WintrustCertificateTrust
++{31D1ADC1-D329-11D1-8ED8-0080C76516C6}|WINTRUST.DLL|WintrustCertificateTrust
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|HTTPSCertificateTrust
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|WintrustCertificateTrust
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|WintrustCertificateTrust
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|WintrustCertificateTrust
++{7801EBD0-CF4B-11D0-851F-0060979387EA}|C:\Windows\System32\WINTRUST.DLL|WintrustCertificateTrust
++{A7F4C378-21BE-494e-BA0F-BB12C5D208C5}|WINTRUST.DLL|WintrustCertificateTrust
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|WintrustCertificateTrust
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|WintrustCertificateTrust
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|WintrustCertificateTrust
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|WintrustCertificateTrust
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|GenericChainCertificateTrust
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Cleanup]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubCleanup
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubCleanup
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubCleanup
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubCleanup
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|DriverCleanupPolicy
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubCleanup
++{7801EBD0-CF4B-11D0-851F-0060979387EA}|C:\Windows\System32\Cryptdlg.dll|CertTrustCleanup
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubCleanup
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|DriverCleanupPolicy
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|SoftpubCleanup
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\DiagnosticPolicy]
+each $DLL|$Function
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubDumpStructure
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\FinalPolicy]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubAuthenticode
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubAuthenticode
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|HTTPSFinalProv
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubAuthenticode
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|ConfigCiFinalPolicy
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubAuthenticode
++{7801EBD0-CF4B-11D0-851F-0060979387EA}|C:\Windows\System32\Cryptdlg.dll|CertTrustFinalPolicy
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubAuthenticode
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\urlmon.dll|CORPolicyProvider
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\ieframe.dll|CORLockDownProvider
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|DriverFinalPolicy
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|GenericChainFinalProv
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Initialization]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubInitialize
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubDefCertInit
++{31D1ADC1-D329-11D1-8ED8-0080C76516C6}|WINTRUST.DLL|SoftpubInitialize
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubInitialize
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubInitialize
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|DriverInitializePolicy
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubInitialize
++{7801EBD0-CF4B-11D0-851F-0060979387EA}|C:\Windows\System32\Cryptdlg.dll|CertTrustInit
++{A7F4C378-21BE-494e-BA0F-BB12C5D208C5}|WINTRUST.DLL|SoftpubInitialize
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubInitialize
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubInitialize
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubInitialize
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|DriverInitializePolicy
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|SoftpubInitialize
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Message]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadMessage
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadMessage
++{31D1ADC1-D329-11D1-8ED8-0080C76516C6}|WINTRUST.DLL|SoftpubLoadMessage
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadMessage
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadMessage
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|SoftpubLoadMessage
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubLoadMessage
++{A7F4C378-21BE-494e-BA0F-BB12C5D208C5}|WINTRUST.DLL|SoftpubLoadMessage
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubLoadMessage
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubLoadMessage
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubLoadMessage
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadMessage
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|SoftpubLoadMessage
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Signature]
+each $DLL|$Function
++{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadSignature
++{189A3842-3041-11D1-85E1-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadSignature
++{31D1ADC1-D329-11D1-8ED8-0080C76516C6}|WINTRUST.DLL|SoftpubLoadSignature
++{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadSignature
++{573E31F8-DDBA-11D0-8CCB-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadSignature
++{6078065b-8f22-4b13-bd9b-5b762776f386}|WINTRUST.DLL|SoftpubLoadSignature
++{64B9D180-8DA2-11CF-8736-00AA00A485EB}|WINTRUST.DLL|SoftpubLoadSignature
++{A7F4C378-21BE-494e-BA0F-BB12C5D208C5}|WINTRUST.DLL|SoftpubLoadSignature
++{C6B2E8D0-E005-11CF-A134-00C04FD7BF43}|WINTRUST.DLL|SoftpubLoadSignature
++{D41E4F1D-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubLoadSignature
++{D41E4F1F-A407-11D1-8BC9-00C04FA30A41}|C:\Windows\System32\WINTRUST.DLL|SoftpubLoadSignature
++{F750E6C3-38EE-11D1-85E5-00C04FC295EE}|WINTRUST.DLL|SoftpubLoadSignature
++{FC451C16-AC75-11D1-B4B8-00C04FB66EA0}|WINTRUST.DLL|SoftpubLoadSignature
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Usages]
+each $DLL|$Function
++1.3.6.1.4.1.311.10.3.3|WINTRUST.DLL
++1.3.6.1.5.5.7.3.1|WINTRUST.DLL
++1.3.6.1.5.5.7.3.2|WINTRUST.DLL
++2.16.840.1.113730.4.1|WINTRUST.DLL
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CertDllOpenStoreProv]
+each Dll|FuncName
++#16|C:\Windows\System32\cryptnet.dll|LdapProvOpenStore
++Ldap|C:\Windows\System32\cryptnet.dll|LdapProvOpenStore
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CertDllVerifyCertificateChainPolicy]
+each Dll|FuncName
++#13|C:\Windows\System32\cryptoss.dll|CertDllVerifyCTCertificateChainPolicy
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllCreateIndirectData]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPCreateIndirectData
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|CreateIndirectData
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipCreateIndirectData
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipCreateIndirectData
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|CreateIndirectData
++{18B3C141-AE0D-40F9-9465-E542AFC1ABC7}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|CreateIndirectData
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipCreateIndirectData
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7SipCreateIndirectData
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsCreateHash
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipCreateHash
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipCreateIndirectData
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipCreateIndirectData
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPCreateIndirectData
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllGetCaps]
+each Dll|FuncName
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipGetCaps
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetCaps
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllGetSealedDigest]
+each Dll|FuncName
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSealedDigest
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllGetSignedDataMsg]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPGetSignedDataMsg
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|GetSignedDataMsg
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipGetSignedDataMsg
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipGetSignedDataMsg
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|GetSignedDataMsg
++{18B3C141-AE0D-40F9-9465-E542AFC1ABC7}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|GetSignedDataMsg
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipGetSignedDataMsg
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7xSipGetSignedDataMsg
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsGetSignature
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipGetSignature
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipGetSignedDataMsg
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipGetSignedDataMsg
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPGetSignedDataMsg
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllIsMyFileType2]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPIsMyTypeOfFile
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|IsFileSupportedName
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipIsFileSupportedName
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipIsFileSupportedName
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|IsFileSupportedName
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|IsFileSupportedName
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipIsFileSupportedName
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7xSipIsFileSupportedName
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsIsMyFileType
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipIsMyFileType
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipIsFileSupportedName
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipIsFileSupportedName
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllPutSignedDataMsg]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPPutSignedDataMsg
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|PutSignedDataMsg
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipPutSignedDataMsg
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipPutSignedDataMsg
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|PutSignedDataMsg
++{18B3C141-AE0D-40F9-9465-E542AFC1ABC7}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|PutSignedDataMsg
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipPutSignedDataMsg
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7xSipPutSignedDataMsg
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsPutSignature
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipPutSignature
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipPutSignedDataMsg
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipPutSignedDataMsg
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPPutSignedDataMsg
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllRemoveSignedDataMsg]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPRemoveSignedDataMsg
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|RemoveSignedDataMsg
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipRemoveSignedDataMsg
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipRemoveSignedDataMsg
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|RemoveSignedDataMsg
++{18B3C141-AE0D-40F9-9465-E542AFC1ABC7}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|RemoveSignedDataMsg
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipRemoveSignedDataMsg
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7xSipRemoveSignedDataMsg
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsDelSignature
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipDelSignature
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipRemoveSignedDataMsg
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipRemoveSignedDataMsg
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPRemoveSignedDataMsg
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllVerifyIndirectData]
+each Dll|FuncName
++{000C10F1-0000-0000-C000-000000000046}|C:\Windows\System32\MSISIP.DLL|MsiSIPVerifyIndirectData
++{06C9E010-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|VerifyIndirectData
++{0AC5DF4B-CE07-4DE2-B76E-23C839A09FD1}|C:\Windows\System32\AppxSip.dll|AppxSipVerifyIndirectData
++{0F5F58B3-AADE-4B9A-A434-95742D92ECEB}|C:\Windows\System32\AppxSip.dll|AppxBundleSipVerifyIndirectData
++{1629F04E-2799-4DB5-8FE5-ACE10F17EBAB}|C:\Windows\System32\wshext.dll|VerifyIndirectData
++{18B3C141-AE0D-40F9-9465-E542AFC1ABC7}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{1A610570-38CE-11D4-A2A3-00104BD35090}|C:\Windows\System32\wshext.dll|VerifyIndirectData
++{1AD2DCB4-1FC8-42EF-8D9B-1EDFB2F7C75D}|C:\Windows\System32\AppxSip.dll|ExtensionsSipVerifyIndirectData
++{5598CFF1-68DB-4340-B57F-1CACF88C9A51}|C:\Windows\System32\AppxSip.dll|P7xSipVerifyIndirectData
++{603BCC1F-4B59-4E08-B724-D2C6297EF351}|C:\Windows\System32\pwrshsip.dll|PsVerifyHash
++{9BA61D3F-E73A-11D0-8CD2-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{9F3053C5-439D-4BF7-8A77-04F0450A1D9F}|C:\Windows\System32\EsdSip.dll|EsdSipVerifyHash
++{C689AAB8-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{C689AAB9-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{C689AABA-8E78-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{CF78C6DE-64A2-4799-B506-89ADFF5D16D6}|C:\Windows\System32\AppxSip.dll|EappxSipVerifyIndirectData
++{D1D04F0C-9ABA-430D-B0E4-D7E96ACCE66C}|C:\Windows\System32\AppxSip.dll|EappxBundleSipVerifyIndirectData
++{DE351A42-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
++{DE351A43-8E59-11D0-8C47-00C04FC295EE}|WINTRUST.DLL|CryptSIPVerifyIndirectData
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllDecodeObject]
+each Dll|FuncName
++#2000|WINTRUST.DLL|WVTAsn1SpcSpAgencyInfoDecode
++#2001|WINTRUST.DLL|WVTAsn1SpcMinimalCriteriaInfoDecode
++#2002|WINTRUST.DLL|WVTAsn1SpcFinancialCriteriaInfoDecode
++#2003|WINTRUST.DLL|WVTAsn1SpcIndirectDataContentDecode
++#2004|WINTRUST.DLL|WVTAsn1SpcPeImageDataDecode
++#2005|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++#2006|WINTRUST.DLL|WVTAsn1SpcStatementTypeDecode
++#2007|WINTRUST.DLL|WVTAsn1SpcSpOpusInfoDecode
++#2008|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++#2009|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++#2010|WINTRUST.DLL|WVTAsn1IntentToSealAttributeDecode
++#2011|WINTRUST.DLL|WVTAsn1SealingSignatureAttributeDecode
++#2012|WINTRUST.DLL|WVTAsn1SealingTimestampAttributeDecode
++#2130|WINTRUST.DLL|WVTAsn1SpcSigInfoDecode
++#2221|WINTRUST.DLL|WVTAsn1CatNameValueDecode
++#2222|WINTRUST.DLL|WVTAsn1CatMemberInfoDecode
++#2223|WINTRUST.DLL|WVTAsn1CatMemberInfo2Decode
++1.3.6.1.4.1.311.12.2.1|WINTRUST.DLL|WVTAsn1CatNameValueDecode
++1.3.6.1.4.1.311.12.2.2|WINTRUST.DLL|WVTAsn1CatMemberInfoDecode
++1.3.6.1.4.1.311.12.2.3|WINTRUST.DLL|WVTAsn1CatMemberInfo2Decode
++1.3.6.1.4.1.311.16.1.1|C:\Windows\System32\cryptdlg.dll|DecodeAttrSequence
++1.3.6.1.4.1.311.16.4|C:\Windows\System32\cryptdlg.dll|DecodeRecipientID
++1.3.6.1.4.1.311.2.1.10|WINTRUST.DLL|WVTAsn1SpcSpAgencyInfoDecode
++1.3.6.1.4.1.311.2.1.11|WINTRUST.DLL|WVTAsn1SpcStatementTypeDecode
++1.3.6.1.4.1.311.2.1.12|WINTRUST.DLL|WVTAsn1SpcSpOpusInfoDecode
++1.3.6.1.4.1.311.2.1.15|WINTRUST.DLL|WVTAsn1SpcPeImageDataDecode
++1.3.6.1.4.1.311.2.1.20|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++1.3.6.1.4.1.311.2.1.25|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++1.3.6.1.4.1.311.2.1.26|WINTRUST.DLL|WVTAsn1SpcMinimalCriteriaInfoDecode
++1.3.6.1.4.1.311.2.1.27|WINTRUST.DLL|WVTAsn1SpcFinancialCriteriaInfoDecode
++1.3.6.1.4.1.311.2.1.28|WINTRUST.DLL|WVTAsn1SpcLinkDecode
++1.3.6.1.4.1.311.2.1.30|WINTRUST.DLL|WVTAsn1SpcSigInfoDecode
++1.3.6.1.4.1.311.2.1.4|WINTRUST.DLL|WVTAsn1SpcIndirectDataContentDecode
++1.3.6.1.4.1.311.2.4.2|WINTRUST.DLL|WVTAsn1IntentToSealAttributeDecode
++1.3.6.1.4.1.311.2.4.3|WINTRUST.DLL|WVTAsn1SealingSignatureAttributeDecode
++1.3.6.1.4.1.311.2.4.4|WINTRUST.DLL|WVTAsn1SealingTimestampAttributeDecode
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllDecodeObjectEx]
+each Dll|FuncName
++1.2.840.113549.1.9.16.1.1|C:\Windows\System32\inetcomm.dll|EssReceiptDecodeEx
++1.2.840.113549.1.9.16.2.1|C:\Windows\System32\inetcomm.dll|EssReceiptRequestDecodeEx
++1.2.840.113549.1.9.16.2.11|C:\Windows\System32\inetcomm.dll|EssKeyExchPreferenceDecodeEx
++1.2.840.113549.1.9.16.2.12|C:\Windows\System32\inetcomm.dll|EssSignCertificateDecodeEx
++1.2.840.113549.1.9.16.2.2|C:\Windows\System32\inetcomm.dll|EssSecurityLabelDecodeEx
++1.2.840.113549.1.9.16.2.3|C:\Windows\System32\inetcomm.dll|EssMLHistoryDecodeEx
++1.2.840.113549.1.9.16.2.4|C:\Windows\System32\inetcomm.dll|EssContentHintDecodeEx
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllEncodeObject]
+each Dll|FuncName
++#2000|WINTRUST.DLL|WVTAsn1SpcSpAgencyInfoEncode
++#2001|WINTRUST.DLL|WVTAsn1SpcMinimalCriteriaInfoEncode
++#2002|WINTRUST.DLL|WVTAsn1SpcFinancialCriteriaInfoEncode
++#2003|WINTRUST.DLL|WVTAsn1SpcIndirectDataContentEncode
++#2004|WINTRUST.DLL|WVTAsn1SpcPeImageDataEncode
++#2005|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++#2006|WINTRUST.DLL|WVTAsn1SpcStatementTypeEncode
++#2007|WINTRUST.DLL|WVTAsn1SpcSpOpusInfoEncode
++#2008|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++#2009|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++#2010|WINTRUST.DLL|WVTAsn1IntentToSealAttributeEncode
++#2011|WINTRUST.DLL|WVTAsn1SealingSignatureAttributeEncode
++#2012|WINTRUST.DLL|WVTAsn1SealingTimestampAttributeEncode
++#2130|WINTRUST.DLL|WVTAsn1SpcSigInfoEncode
++#2221|WINTRUST.DLL|WVTAsn1CatNameValueEncode
++#2222|WINTRUST.DLL|WVTAsn1CatMemberInfoEncode
++#2223|WINTRUST.DLL|WVTAsn1CatMemberInfo2Encode
++1.3.6.1.4.1.311.12.2.1|WINTRUST.DLL|WVTAsn1CatNameValueEncode
++1.3.6.1.4.1.311.12.2.2|WINTRUST.DLL|WVTAsn1CatMemberInfoEncode
++1.3.6.1.4.1.311.12.2.3|WINTRUST.DLL|WVTAsn1CatMemberInfo2Encode
++1.3.6.1.4.1.311.16.1.1|C:\Windows\System32\cryptdlg.dll|EncodeAttrSequence
++1.3.6.1.4.1.311.16.4|C:\Windows\System32\cryptdlg.dll|EncodeRecipientID
++1.3.6.1.4.1.311.2.1.10|WINTRUST.DLL|WVTAsn1SpcSpAgencyInfoEncode
++1.3.6.1.4.1.311.2.1.11|WINTRUST.DLL|WVTAsn1SpcStatementTypeEncode
++1.3.6.1.4.1.311.2.1.12|WINTRUST.DLL|WVTAsn1SpcSpOpusInfoEncode
++1.3.6.1.4.1.311.2.1.15|WINTRUST.DLL|WVTAsn1SpcPeImageDataEncode
++1.3.6.1.4.1.311.2.1.20|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++1.3.6.1.4.1.311.2.1.25|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++1.3.6.1.4.1.311.2.1.26|WINTRUST.DLL|WVTAsn1SpcMinimalCriteriaInfoEncode
++1.3.6.1.4.1.311.2.1.27|WINTRUST.DLL|WVTAsn1SpcFinancialCriteriaInfoEncode
++1.3.6.1.4.1.311.2.1.28|WINTRUST.DLL|WVTAsn1SpcLinkEncode
++1.3.6.1.4.1.311.2.1.30|WINTRUST.DLL|WVTAsn1SpcSigInfoEncode
++1.3.6.1.4.1.311.2.1.4|WINTRUST.DLL|WVTAsn1SpcIndirectDataContentEncode
++1.3.6.1.4.1.311.2.4.2|WINTRUST.DLL|WVTAsn1IntentToSealAttributeEncode
++1.3.6.1.4.1.311.2.4.3|WINTRUST.DLL|WVTAsn1SealingSignatureAttributeEncode
++1.3.6.1.4.1.311.2.4.4|WINTRUST.DLL|WVTAsn1SealingTimestampAttributeEncode
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllEncodeObjectEx]
+each Dll|FuncName
++1.2.840.113549.1.9.16.1.1|C:\Windows\System32\inetcomm.dll|EssReceiptEncodeEx
++1.2.840.113549.1.9.16.2.1|C:\Windows\System32\inetcomm.dll|EssReceiptRequestEncodeEx
++1.2.840.113549.1.9.16.2.11|C:\Windows\System32\inetcomm.dll|EssKeyExchPreferenceEncodeEx
++1.2.840.113549.1.9.16.2.12|C:\Windows\System32\inetcomm.dll|EssSignCertificateEncodeEx
++1.2.840.113549.1.9.16.2.2|C:\Windows\System32\inetcomm.dll|EssSecurityLabelEncodeEx
++1.2.840.113549.1.9.16.2.3|C:\Windows\System32\inetcomm.dll|EssMLHistoryEncodeEx
++1.2.840.113549.1.9.16.2.4|C:\Windows\System32\inetcomm.dll|EssContentHintEncodeEx
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllFormatObject]
+each Dll|FuncName
++1.3.6.1.5.5.7.3.4|C:\Windows\System32\cryptdlg.dll|FormatPKIXEmailProtection
++2.5.29.32|C:\Windows\System32\cryptdlg.dll|FormatVerisignExtension
+[HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust\Usages]
+each DefaultId|CallbackAllocFunction|CallbackFreeFunction
++1.3.6.1.4.1.311.10.3.3|{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|SoftpubLoadDefUsageCallData|SoftpubFreeDefUsageCallData
++1.3.6.1.5.5.7.3.1|{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|SoftpubLoadDefUsageCallData|SoftpubFreeDefUsageCallData
++1.3.6.1.5.5.7.3.2|{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|SoftpubLoadDefUsageCallData|SoftpubFreeDefUsageCallData
++2.16.840.1.113730.4.1|{573E31F8-AABA-11D0-8CCB-00C04FC295EE}|SoftpubLoadDefUsageCallData|SoftpubFreeDefUsageCallData
++1.3.6.1.5.5.7.3.3|{00AAC56B-CD44-11D0-8CC2-00C04FC295EE}
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CertDllVerifyCTLUsage\DEFAULT]
+Dll=m:C:\Windows\System32\cryptnet.dll
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CertDllVerifyRevocation\DEFAULT]
+Dll=m:C:\Windows\System32\cryptnet.dll
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CertDllLogMismatchPinRules\DEFAULT]
+Dll=m:C:\Windows\System32\cryptui.dll
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CertDllProtectedRootMessageBox\DEFAULT]
+Dll=m:C:\Windows\System32\cryptui.dll
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptDllProtectPrompt\DEFAULT]
+Dll=m:C:\Windows\System32\cryptui.dll
+[HKLM\SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CertDllCreateCertificateChainEngine\Config\Default]
+WeakMd5ThirdPartyFlags=d:2291138560
+WeakMd5ThirdPartyAfterTime=x:00c029b8439ac901
+WeakSha1ThirdPartyFlags=d:2147745792
+WeakEcdsaThirdPartyFlags=d:2147549200
+copy HKLM\SOFTWARE\Microsoft\Cryptography\Providers\Trust to HKLM\SOFTWARE\WOW6432Node\Microsoft\Cryptography\Providers\Trust
+copy HKLM\SOFTWARE\Microsoft\Cryptography\OID to HKLM\SOFTWARE\WOW6432Node\Microsoft\Cryptography\OID

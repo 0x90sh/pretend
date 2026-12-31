@@ -1,0 +1,35 @@
+not yet 102
+timeout 102
+waited between 50 and 80 ms 1
+worker 1 runs, system thread 1, pid 4
+worker 2 runs, system thread 1, pid 4
+both over 0, count 6, semaphore 2
+exit 103
+timer was set 0
+dpc irql 2 ctx 7 executing 1
+timer state 1
+ticks 5
+dpc irql 2 ctx 8 executing 1
+dpc done 1
+work item irql 0 device ok 1 ctx 9
+apc queued 1
+still at 1
+apc irql 1 ctx 3 args 1 2
+apc normal irql 0 ctx 3
+apc is over
+dpc waits, irql 2
+dpc irql 2 ctx 10 executing 1
+dpc is over, irql 0
+fast mutex irql 1, again 0
+resource mine 1 shared 1
+resource free 1
+queue had 0
+then 1
+first 1
+second 0
+empty 102
+from a thread 2, left 0
+timer of the device 0
+ticked 0
+2 times
+life.sys: waits: no driver has anything to do: life is unloaded

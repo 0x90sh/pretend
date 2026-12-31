@@ -1,0 +1,7 @@
+# Align loops to cache lines. Otherwise interpreter performance varies by about 10 % between builds.
+[build]
+rustflags = ["-C", "llvm-args=-align-loops=64"]
+
+# Capstone has to be built with MSVC on Windows, even if CC names another compiler.
+[env]
+CC_x86_64_pc_windows_msvc = { value = "", force = true }

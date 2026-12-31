@@ -1,0 +1,2674 @@
+# Event publishers and their channels. ~ is %SystemRoot%\System32\, ^ is %SystemRoot%.
+# name|id|resource file|message file|parameter file, followed by its channels: name|number|type and isolation|access|other
+sd|0|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)(A;;0x1;;;IU)(A;;0x3;;;SU)(A;;0x1;;;S-1-5-3)(A;;0x2;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+sd|1|O:BAG:SYD:(A;;0x2;;;S-1-15-2-1)(A;;0x2;;;S-1-15-3-1024-3153509613-960666767-3724611135-2725662640-12138253-543910227-1950414635-4190290187)(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+sd|2|O:SYG:SYD:(A;;0x7;;;BA)(A;;0x7;;;NO)(A;;0x7;;;AU)(A;;0x7;;;S-1-15-3-1024-2579400809-3867311217-3984994116-908665914-3508570097-1336497314-873935804-1444405236)(A;;0x7;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)
+sd|3|O:BAG:SYD:(A;;0x5;;;BA)
+sd|4|O:BAG:SYD:(A;;0x7;;;BA)(A;;0x2;;;AU)
+sd|5|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;7;;;BA)(A;;3;;;IU)(A;;3;;;SU)(A;;3;;;S-1-15-2-1)(A;;3;;;S-1-5-33)(A;;1;;;S-1-5-32-573)
+sd|6|O:BAG:SYD:(D;;0xf0007;;;AN)(D;;0xf0007;;;BG)(A;;0x7;;;SY)(A;;0x7;;;BA)(A;;0x2;;;WD)
+sd|7|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+sd|8|O:BAG:SYD:(A;;0x7;;;BA)(A;;0x2;;;WD)
+sd|9|O:BAG:SYD:(D;;0xf0007;;;AN)(D;;0xf0007;;;BG)(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x5;;;LS)(A;;0x5;;;NS)(A;;0x1;;;SU)
+sd|10|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)(A;;0x3;;;SU)(A;;0x1;;;S-1-5-3)(A;;0x2;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)S:(ML;;NRNW;;;ME)
+sd|11|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)(A;;0x3;;;SU)(A;;0x1;;;S-1-5-3)(A;;0x2;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)(A;;0x1;;;S-1-5-32-578)
+sd|12|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x2;;;AU)(A;;0x2;;;LS)
+sd|13|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x1;;;LS)(A;;0x1;;;NS)
+sd|14|O:BAG:SYD:(A;;0x7;;;SY)(A;;0x7;;;BA)
+sd|15|O:BAG:SYD:(A;;0x2;;;S-1-15-2-1)(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+sd|16|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)(A;;0x3;;;SU)
+sd|17|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)
+sd|18|O:BAG:SYD:(A;;0x1;;;SY)(A;;0x1;;;BA)(A;;0x1;;;LA)
+sd|19|O:BAG:BAD:(A;;0x5;;;BA)
+sd|20|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x2;;;AU)(A;;0x2;;;LS)(A;;0x2;;;NS)(A;;0x2;;;AC)
+sd|21|O:BAG:SYD:(A;;0x2;;;S-1-15-2-1)(A;;0x2;;;S-1-15-3-1024-3153509613-960666767-3724611135-2725662640-12138253-543910227-1950414635-4190290187)(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)S:(ML;;NR;;;ME)
+sd|22|O:BAG:SYD:(A;;0x7;;;SY)(A;;0x7;;;BA)(A;;0x7;;;LA)
+sd|23|O:BAG:SYD:(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x3;;;BO)(A;;0x5;;;SO)(A;;0x2;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+sd|24|O:BAG:SYD:(A;;0x7;;;SY)(A;;0x7;;;BA)(A;;0x7;;;S-1-5-80-3088073201-1464728630-1879813800-1107566885-823218052)
+sd|25|O:BAG:LSD:(D;;0xf0007;;;AN)(D;;0xf0007;;;BG)(A;;0x7;;;LS)(A;;0x7;;;BA)(A;;0x2;;;WD)
+Application Error|a0e9b465-b939-57d7-b27d-95d8e925ff57|~wer.dll
+ Application|9
+Application Hang|c631c3dc-c676-59e4-2db3-5c0af00f9675|~wersvc.dll
+ Application|9
+Application Popup|47bfa2b7-bd54-4fac-b70b-29021084ca8f|~winsrv.dll
+ System|8
+Application-Addon-Event-Provider|a83fa99f-c356-4ded-9fd6-5a5eb8546d68|~ieframe.dll
+ Application|9
+Error Instrument|cd7cf0d0-02cc-4872-9b65-0dba0a90efe8|~user32.dll
+ Application|9
+Intel-iaLPSS-GPIO|d386cc7a-620a-41c1-abf5-55018c6c699a|~drivers\iaLPSSi_GPIO.sys
+ /Analytic|16|201|0
+ System|8
+Intel-iaLPSS-I2C|d4aeac44-ad44-456e-9c90-33f8cdced6af|~drivers\iaLPSSi_I2C.sys
+ /Analytic|16|201|0
+ System|8
+LsaSrv|199fe037-2b82-40a9-82ac-e1d46c792b99|~lsasrv.dll
+ System|8
+ Microsoft-Windows-LSA/Performance|16|200|1
+ Microsoft-Windows-LSA/Operational|17|101|0
+ Microsoft-Windows-LSA/Diagnostic|18|201|0
+Microsoft-Antimalware-AMFilter|cfeb0608-330e-4410-b00d-56d8da9986e6|%ProgramFiles%\Windows Defender\Drivers\WdFilter.sys||%ProgramFiles%\Windows Defender\Drivers\WdFilter.sys
+Microsoft-Antimalware-Engine|0a002690-3839-4e3a-b3b6-96d8df868d99|%ProgramFiles%\Windows Defender\mpengine_etw.dll||%ProgramFiles%\Windows Defender\mpengine_etw.dll
+Microsoft-Antimalware-Engine-Instrumentation|68621c25-df8d-4a6b-aabc-19a22e296a7c|%ProgramFiles%\Windows Defender\mpengine_etw.dll||%ProgramFiles%\Windows Defender\mpengine_etw.dll
+Microsoft-Antimalware-NIS|102aab0a-9d9c-4887-a860-55de33b96595|%ProgramFiles%\Windows Defender\NisSrv.exe||%ProgramFiles%\Windows Defender\NisSrv.exe
+Microsoft-Antimalware-Protection|e4b70372-261f-4c54-8fa6-a5a7914d73da|%ProgramFiles%\Windows Defender\MpClient.dll||%ProgramFiles%\Windows Defender\MpClient.dll
+Microsoft-Antimalware-RTP|8e92deef-5e17-413b-b927-59b2f06a3cfc|%ProgramFiles%\Windows Defender\MpRtp.dll||%ProgramFiles%\Windows Defender\MpRtp.dll
+Microsoft-Antimalware-Scan-Interface|2a576b87-09a7-520e-c21a-4942f0271d67|~amsi.dll
+ AMSI/Debug|16|300|1
+Microsoft-Antimalware-Service|751ef305-6c6e-4fed-b847-02ef79d26aef|%ProgramFiles%\Windows Defender\MpSvc.dll||%ProgramFiles%\Windows Defender\MpSvc.dll
+Microsoft-Antimalware-ShieldProvider|928f7d29-0577-5be5-3bd3-b6bdab9ab307|~SecurityHealthService.exe
+ System|8
+Microsoft-Antimalware-UacScan|d37e7910-79c8-57c4-da77-52bb646364cd|~amsi.dll
+ Uac/Debug|16|300|1
+Microsoft-AppV-Client|e4f68870-5ae8-4e5b-9ce7-ca9ed75b0245|~appvetwclientres.dll
+ /Admin|16|011|0|m10485760 r0
+ /Operational|17|111|0|m10485760 r0
+ /Virtual Applications|18|010|1|m10485760 r0
+Microsoft-AppV-Client-StreamingUX|28cb46c7-4003-4e50-8bd9-442086762d12|~appvetwstreamingux.dll
+ /Debug|16|300|1
+Microsoft-AppV-ServiceLog|9cc69d1c-7917-4acd-8066-6bf8b63e551b|~AppvClientEventLog.dll
+ Microsoft-AppV-Client/Debug|16|300|1
+Microsoft-AppV-SharedPerformance|fb4a19ee-eb5a-47a4-bc52-e71aac6d0859|~appvetwsharedperformance.dll
+ /Analytic|16|200|1
+Microsoft-Client-License-ESU|b714b892-f158-5534-4459-c019aff66d48|~clipesu.exe
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+ /Admin|18|010|1
+Microsoft-Client-License-Flexible-Platform|6e0df32c-7f11-54f7-e8ee-5ad4032727ce|~fclip.exe
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+ /Admin|18|010|1
+Microsoft-Client-Licensing-Platform|b6cc0d55-9ecc-49a8-b929-2b9022426f2a|~ClipSvc.dll
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+ /Admin|18|010|1
+Microsoft-Gaming-Services|bc1bdb57-71a2-581a-147b-e0b49474a2d4|~InstallServiceTasks.dll
+ Microsoft-Windows-Store/Operational|16
+Microsoft-IE|9e3b3947-ca5d-4614-91a2-7b624e0e7244|~edgehtml.dll
+ /Diagnostic|16|200|1
+ Microsoft-Windows-WebPlatStorage-Server|17|200|1
+Microsoft-IE-JSDumpHeap|7f8e35ca-68e8-41b9-86fe-d6adc5b327e7|~edgehtml.dll
+ Microsoft-JSDumpHeap/Diagnostic|16|200|1
+Microsoft-IEFRAME|5c8bb950-959e-4309-8908-67961a1205d5|~ieframe.dll
+ /Diagnostic|16|200|1
+Microsoft-JScript|57277741-3638-4a4b-bdba-0ac6e45da56c|~Chakra.dll
+Microsoft-OneCore-OnlineSetup|41862974-da3b-4f0b-97d5-bb29fbb9b71e|~setupetw.dll
+ Microsoft-OneCore-Setup/Analytic|16|200|1
+ Setup|17
+Microsoft-PerfTrack-IEFRAME|b2a40f1f-a05a-4dfd-886a-4c4f18c4334c|~ieframe.dll
+ /Diagnostic|16|200|1
+Microsoft-PerfTrack-MSHTML|ffdb9886-80f3-4540-aa8b-b85192217ddf|~edgehtml.dll
+ /Diagnostic|16|200|1
+Microsoft-Quic|ff15e657-4f26-570e-88ab-0796b258d11c|~drivers\msquic.sys
+Microsoft-System-Diagnostics-DiagnosticInvoker|9068a924-f97e-5506-c3a3-5c020c00e8e0|~DiagnosticInvoker.dll
+ /Operational|16|110|1
+Microsoft-User Experience Virtualization-Admin|61bc445e-7a8d-420e-ab36-9c7143881b98|~Microsoft.Uev.EventLogMessages.dll
+ /Debug|16|300|1
+Microsoft-User Experience Virtualization-Agent Driver|de29cf61-5ee6-43ff-9aac-959c4e13cc6c|~Microsoft.Uev.AgentDriverEvents.dll
+ /Operational|16|111|0
+ /Debug|17|301|0
+Microsoft-User Experience Virtualization-App Agent|1ed6976a-4171-4764-b415-7ea08bc46c51|~Microsoft.Uev.EventLogMessages.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+ /Analytic|18|200|1
+Microsoft-User Experience Virtualization-IPC|21d79db0-8e03-41cd-9589-f3ef7001a92a|~Microsoft.Uev.EventLogMessages.dll
+ /Operational|16|110|1
+Microsoft-User Experience Virtualization-SQM Uploader|57003e21-269b-4bdc-8434-b3bf8d57d2d5|~Microsoft.Uev.EventLogMessages.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+ /Analytic|18|200|1
+Microsoft-Windows Networking VPN Plugin Platform|e5fc4a0f-7198-492f-9b0f-88fdcbfded48|~windows.networking.vpn.dll||~windows.networking.vpn.dll
+ Windows Networking Vpn Plugin Platform/Operational|16|102|2
+ Windows Networking Vpn Plugin Platform/OperationalVerbose|17|102|2
+Microsoft-Windows-AAD|4de9bc9c-b27a-43c9-8994-0915f1a5e24f|~aadcloudAP.dll
+ /Analytic|16|200|1|r0
+ /Operational|17|110|1
+Microsoft-Windows-AccelLib-AccelCx|9c4cf201-dd11-5e35-9de5-2c2146832011|~drivers\WinAccelCx.sys||~drivers\WinAccelCx.sys
+ /Operational|16|111|0
+Microsoft-Windows-ACL-UI|ea4cc8b8-a150-47a3-afb9-c8d194b19452|~aclui.dll
+Microsoft-Windows-ActionQueue|0dd4d48e-2bbf-452f-a7ec-ba3dba8407ae|~actionqueue.dll
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-ADSI|7288c9f8-d63c-4932-a345-89d6b060174d|~adsldpc.dll
+ /Debug|16|300|1
+Microsoft-Windows-AgentConnector-FilesAgent|f80e116e-cb3e-533a-f1a7-e7f678a15eb0|^SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\ApplicationLogMessages.dll
+ /Operational|16|110|1
+ /Admin|17|010|1
+Microsoft-Windows-AgentConnector-FileSearch|dac18154-aa03-5f3b-2166-0e54dc8f5a83|^SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\ApplicationLogMessages.dll
+ /Operational|16|110|1
+ /Admin|17|010|1
+Microsoft-Windows-AgentConnector-Settings|7ab2272b-a073-56c0-8c73-b997b9d77f2d|^SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\ApplicationLogMessages.dll
+ /Operational|16|110|1
+ /Admin|17|010|1
+Microsoft-Windows-AgenticPlatform-IsoEnvBroker|a79762cc-628a-5296-029f-5d8b8ca523c0|~IsoSessionServer.dll
+ Microsoft-Windows-AI-Platform/Operational|16
+Microsoft-Windows-AI-ModelContextProtocol|cc71be2b-56aa-4756-9116-38bdd0408e43|^SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\ApplicationLogMessages.dll
+ /Operational|16|110|1
+ /Admin|17|010|1
+Microsoft-Windows-AI-Platform|351d1697-ad06-45ff-a4cd-ad219ed337d4|^SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\ApplicationLogMessages.dll
+ /Operational|16|110|1
+ /Admin|17|010|1
+Microsoft-Windows-AIT|6addabf4-8c54-4eab-bf4f-fbef61b62eb0|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-All-User-Install-Agent|d2e990da-8504-4702-a5e5-367fc2f823bf|~RDSAppXHelper.dll
+ /Admin|16|010|1
+Microsoft-Windows-AllJoyn|2ed299d2-2f6b-411d-8d15-f4cc6fde0c70|~ajrouter.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+Microsoft-Windows-AppHost|98e0765d-8c42-44a3-a57b-760d7f93225a|~wwahost.exe
+ /Admin|16|010|1
+ /Internal|17|300|1
+ /Diagnostic|18|200|1
+ /ApplicationTracing|19|300|1
+Microsoft-Windows-AppID|3cb2a168-fe19-4a4e-bdad-dcf422f13473|~srpapi.dll
+ /Operational|16|111|0
+Microsoft-Windows-AppIDServiceTrigger|d02a9c27-79b8-40d6-9b97-cf3f8b7b5d60|~srpapi.dll
+Microsoft-Windows-ApplicabilityEngine|10a208dd-a372-421c-9d99-4fad6db68b62|~AppxApplicabilityEngine.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-Application Server-Applications|c651f5f6-1c0d-492e-8ae1-b4efd7c9d503|^Microsoft.NET\Framework64\v4.0.30319\Microsoft.Windows.ApplicationServer.Applications.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Analytic|18|200|1|b64
+ /Debug|19|300|1
+Microsoft-Windows-Application-Experience|eef54e71-0661-422d-9a98-82fd4940b820|~aeevts.dll||~aeevts.dll
+ /Compatibility-Infrastructure-Debug|16|300|1
+ /Program-Compatibility-Assistant/Analytic|17|200|1
+ /Program-Compatibility-Assistant/Trace|18|300|1
+ /Program-Compatibility-Assistant|19|110|1
+ /Program-Telemetry|20|110|1
+ /Program-Inventory|21|110|1
+ /Steps-Recorder|22|110|1
+ /Program-Compatibility-Troubleshooter|23|110|1
+Microsoft-Windows-ApplicationExperience-Cache|6d8a3a60-40af-445a-98ca-99359e500146|~Microsoft-Windows-System-Events.dll
+ Microsoft-Windows-Kernel-ApphelpCache/Operational|16|110|1
+ Microsoft-Windows-Kernel-ApphelpCache/Debug|17|300|1
+ Microsoft-Windows-Kernel-ApphelpCache/Analytic|18|200|1
+Microsoft-Windows-ApplicationExperience-LookupServiceTrigger|18f4a5fd-fd3b-40a5-8fc2-e5d261c5d02e|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-ApplicationExperience-SwitchBack|17d6e590-f5fe-11dc-95ff-0800200c9a66|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-ApplicationExperienceInfrastructure|5ec13d8e-4b3f-422e-a7e7-3121a1d90c7a|~apphelp.dll
+ Application|9
+Microsoft-Windows-AppLocker|cbda4dbf-8d5d-4f69-9578-be14aa540d22|~srpapi.dll
+ /EXE and DLL|16|111|0
+ /MSI and Script|17|110|1
+ /Packaged app-Execution|18|111|0
+ /Packaged app-Deployment|19|110|1
+ /Verbose|20|300|1
+Microsoft-Windows-AppModel-Exec|eb65a492-86c0-406a-bace-9912d595bd69|~Microsoft-Windows-AppModelExecEvents.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-AppModel-MessagingDataModel|1e2462be-b025-48da-8c1f-7b60b8ccae53|MessagingDataModel2.dll
+Microsoft-Windows-AppModel-Runtime|f1ef270a-0d32-4352-ba52-dbab41e1d859|~Microsoft-Windows-System-Events.dll
+ Application|9
+ /Analytic|16|200|1
+ /Admin|17|010|1
+ /Debug|18|300|1
+ /Diagnostics|19|200|1
+Microsoft-Windows-AppModel-State|bff15e13-81bf-45ee-8b16-7cfead00da86|~Microsoft-Windows-System-Events.dll
+ Application|9
+ /Debug|16|300|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-AppReadiness|f0be35f8-237b-4814-86b5-ade51192e503|~AppReadiness.dll
+ /Admin|16|010|1|m5242880
+ /Operational|17|110|1|m5242880
+ /Debug|18|300|1
+Microsoft-Windows-AppSruProv|0cc157b3-cf07-4fc2-91ee-31ac92e05fe1|~appsruprov.dll
+ Microsoft-Windows-AppSruProv|16|200|1
+Microsoft-Windows-AppXDeployment|8127f6d4-59f9-4abf-8952-3e3a02073d5f|~AppXDeploymentClient.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-AppXDeployment-Server|3f471139-acb7-4a01-b7a7-ff5da4ba2d43|~AppXDeploymentServer.dll
+ Microsoft-Windows-AppXDeploymentServer/Diagnostic|16|200|1
+ Microsoft-Windows-AppXDeploymentServer/Operational|17|110|1|m5242880
+ Microsoft-Windows-AppXDeploymentServer/Debug|18|300|1
+ Microsoft-Windows-AppXDeploymentServer/Restricted|19|111|3|r4294967295
+Microsoft-Windows-AppxPackagingOM|ba723d81-0d0c-4f1e-80c8-54740f508ddf|~AppxPackaging.dll
+ Microsoft-Windows-AppxPackaging/Operational|16|110|1
+ Microsoft-Windows-AppxPackaging/Performance|17|200|1
+ Microsoft-Windows-AppxPackaging/Debug|18|300|1
+Microsoft-Windows-ASN1|d92ef8ac-99dd-4ab8-b91d-c6eba85f3755|~ntasn1.dll
+ /Operational|16|100|4
+Microsoft-Windows-AssignedAccess|8530db6e-51c0-43d6-9d02-a8c2088526cd|~assignedaccessproviderevents.dll
+ /Operational|16|100|1
+ /Admin|17|010|1
+Microsoft-Windows-AssignedAccessBroker|f2311b48-32be-4902-a22a-7240371dbb2c|~IoTAssignedAccessLockFramework.dll
+ /Operational|16|100|1
+ /Admin|17|010|1
+Microsoft-Windows-AsynchronousCausality|19a4c69a-28eb-4d4b-8d94-5f19055a1b5c|~combase.dll
+ /Causality|16|200|1
+Microsoft-Windows-ATAPort|cb587ad1-cc35-4ef1-ad93-36cc82a2d319|~drivers\ataport.sys
+ /SATA-LPM|16|200|1
+ /General|17|200|1
+ Microsoft-Windows-Storage-ATAPort/Diagnose|18|301|0
+ Microsoft-Windows-Storage-ATAPort/Debug|19|301|0
+ Microsoft-Windows-Storage-ATAPort/Analytic|20|201|0
+ Microsoft-Windows-Storage-ATAPort/Operational|21|101|0
+ Microsoft-Windows-Storage-ATAPort/Admin|22|001|0
+Microsoft-Windows-Audio|ae4bd3be-f36f-45b6-8d21-bdd6fb832853|~audioses.dll
+ Application|9
+ /Operational|16|111|0
+ /CaptureMonitor|17|111|0
+ /Performance|18|201|0
+ /PlaybackManager|19|110|1
+ /GlitchDetection|20|101|0
+ /Informational|21|101|0
+Microsoft-Windows-Audit|75ebc33e-0936-4a55-9d26-5f298f3180bf|~oobe\audit.exe
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-Audit-CVE|85a62a0d-7e17-485f-9d4f-749a287193a6|~Microsoft-Windows-System-Events.dll
+ Application|9
+ System|8
+Microsoft-Windows-AuthenticationProvider|dddc1d91-51a1-4a8d-95b5-350c4ee3d809|~lsasrv.dll
+ Microsoft-Windows-Authentication/ProtectedUser-Client|16|101|0
+ Microsoft-Windows-Authentication/ProtectedUserFailures-DomainController|17|101|0
+ Microsoft-Windows-Authentication/ProtectedUserSuccesses-DomainController|18|101|0
+ Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController|19|101|0
+Microsoft-Windows-AxInstallService|dab3b18c-3c0f-43e8-80b1-e44bc0dad901|~AxInstSv.dll
+ Application|9
+ /Log|16|301|0
+Microsoft-Windows-AzureCheck|fa9b1e85-670b-55a0-1d42-74ccaa1c85e3|~AzureCheck-events.dll
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+ /Admin|18|010|1
+Microsoft-Windows-BackgroundTransfer-ContentPrefetcher|648a0644-7d62-4fd3-8841-440064762f95|~Windows.Networking.BackgroundTransfer.ContentPrefetchTask.dll
+ /Operational|16|102|5
+Microsoft-Windows-Backup|1db28f2e-8f80-4027-8c5a-a11f7f10f62d|~BlbEvents.dll||~blbres.dll
+ Application|9
+ Microsoft-Windows-Backup|16|111|0
+Microsoft-Windows-Base-Filtering-Engine-Connections|121d3da8-baf1-4dcb-929f-2d4c9a47f7ab|~bfe.dll||~bfe.dll
+ /Operational|16|100|1
+Microsoft-Windows-Base-Filtering-Engine-Resource-Flows|92765247-03a9-4ae3-a575-b42264616e78|~drivers\fwpkclnt.sys||~drivers\fwpkclnt.sys
+ /Operational|16|101|0
+Microsoft-Windows-Battery|59819d0a-adaf-46b2-8d7c-990bc39c7c15|~microsoft-windows-battery-events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-BfeTriggerProvider|54732ee5-61ca-4727-9da1-10be5a4f773d|~drivers\fwpkclnt.sys
+Microsoft-Windows-Biometrics|a0e3d8ea-c34f-4419-a1db-90435b8b21d0|~wbiosrvc.dll
+ /Operational|16|111|0
+ /Analytic|17|200|1
+Microsoft-Windows-BitLocker-API|5d674230-ca9f-11da-a94d-0800200c9a66|~fveapi.dll
+ System|8
+ Microsoft-Windows-BitLocker/BitLocker Management|16|110|1|r0
+ Microsoft-Windows-BitLocker/Tracing|17|200|1|c1
+ Microsoft-Windows-BitLocker/BitLocker Operational|18|100|1
+Microsoft-Windows-BitLocker-DrivePreparationTool|632f767e-0ec3-47b9-ba1c-a0e62a74728a|~BdeHdCfgLib.dll
+ /Admin|16|011|0
+ /Operational|17|111|0
+Microsoft-Windows-BitLocker-Driver|651df93b-5053-4d1e-94c5-f6e6d25908d0|~drivers\fvevol.sys
+ System|8
+Microsoft-Windows-BitLocker-Driver-Performance|1de130e1-c026-4cbf-ba0f-ab608e40aeea|~drivers\fvevol.sys
+ /Operational|16|200|1
+Microsoft-Windows-Bits-Client|ef1cc15b-46c1-414e-bb95-e76b077bd51e|~qmgr.dll||~qmgr.dll
+ System|8
+ /Operational|16|111|0|r0
+ /Analytic|17|102|1|r0
+Microsoft-Windows-Bluetooth-BthLEPrepairing|4af188ac-e9c4-4c11-b07b-1fabc07dfeb2|~bthserv.dll
+ /Operational|16|111|0
+ System|8
+Microsoft-Windows-Bluetooth-Bthmini|db25b328-a6f6-444f-9d97-a50e20217d16|~drivers\bthmini.sys
+ /Operational|16|101|0
+Microsoft-Windows-Bluetooth-MTPEnum|04268430-d489-424d-b914-0cff741d6684|~wpd_ci.dll
+ /Operational|16|111|0
+Microsoft-Windows-Bluetooth-Policy|0602ecef-6381-4bc0-aeda-eb9bb919b276|~drivers\bthport.sys
+ /Operational|16|101|0
+Microsoft-Windows-BootUX|67d781bd-cbd2-4bd2-ad1f-6152fb891246|~bootux.dll
+Microsoft-Windows-BranchCache|7eafcf79-06a7-460b-8a55-bd0a0c9248aa|~peerdistsvc.dll
+ /Operational|16|110|1
+Microsoft-Windows-BranchCacheClientEventProvider|e837619c-a2a8-4689-833f-47b48ebd2442|~peerdist.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-BranchCacheEventProvider|dd85457f-4e2d-44a5-a7a7-6253362e34dc|~peerdistsvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-BranchCacheMonitoring|a2f55524-8ebc-45fd-88e4-a1b39f169e08|~peerdistsvc.dll
+ /Analytic|16|200|1
+Microsoft-Windows-BranchCacheSMB|4a933674-fb3d-4e8d-b01d-17ee14e91a3e|~cscsvc.dll
+ /Operational|16|110|1
+ /Analytic|17|202|6
+Microsoft-Windows-BrokerInfrastructure|e6835967-e0d2-41fb-bcec-58387404e25a|~bisrv.dll
+ Microsoft-Windows-BackgroundTaskInfrastructure/Diagnostic|16|200|1
+ Microsoft-Windows-BackgroundTaskInfrastructure/Operational|17|110|1
+Microsoft-Windows-BTH-BTHPORT|8a1f9517-3a8c-4a9e-a018-4f17a200f277|~drivers\bthport.sys
+ /HCI|16|200|7
+ /L2CAP|17|200|7
+Microsoft-Windows-BTH-BTHUSB|33693e1d-246a-471b-83be-3e75f47a832d|~drivers\bthusb.sys
+ /Diagnostic|16|200|7
+ /Performance|17|300|7
+Microsoft-Windows-Build-RegDll|d39b6336-cfcb-483b-8c76-7c3e7d02bcb8|~regsvr32.exe
+ Microsoft-Windows-Regsvr32/Operational|16|110|1
+Microsoft-Windows-CAPI2|5bbca4a8-b209-48dc-a8c7-b23d3e5216fb|~crypt32.dll
+ Application|9
+ /Operational|16|100|4
+ /Catalog Database Debug|17|301|0
+Microsoft-Windows-CDROM|9b6123dc-9af6-4430-80d7-7d36f054fb9f|~drivers\cdrom.sys
+ /Operational|16|200|1
+Microsoft-Windows-CertificateServicesClient|73370bd6-85e5-430b-b60a-fea1285808a7|~dimsjob.dll||~dimsjob.dll
+ Application|9
+Microsoft-Windows-CertificateServicesClient-AutoEnrollment|f0db7ef8-b6f3-4005-9937-feb77b9e1b43|~pautoenr.dll
+ Application|9
+Microsoft-Windows-CertificateServicesClient-CertEnroll|54164045-7c50-4905-963f-e5bc1eef0cca|~certenroll.dll
+ Application|9
+Microsoft-Windows-CertificateServicesClient-CredentialRoaming|89a2278b-c662-4aff-a06c-46ad3f220bca|~dimsroam.dll||~dimsroam.dll
+ Application|9
+ /Operational|16|100|1
+Microsoft-Windows-CertificateServicesClient-Lifecycle-System|bc0669e1-a10d-4a78-834e-1ca3c806c93b|~certenroll.dll
+ /Operational|16|111|0
+Microsoft-Windows-CertificateServicesClient-Lifecycle-User|bea18b89-126f-4155-9ee4-d36038b02680|~certenroll.dll
+ /Operational|16|110|1
+Microsoft-Windows-CertificationAuthorityClient-CertCli|98bf1cd3-583e-4926-95ee-a61bf3f46470|~certcli.dll
+ Application|9
+Microsoft-Windows-CertPolEng|af9cc194-e9a8-42bd-b0d1-834e9cfab799|~CertPolEng.dll
+ Microsoft-Windows-CertPoleEng/Operational|16|100|1
+Microsoft-Windows-Cleanmgr|9ae87b12-a014-5288-92df-e3030981ebab|~cleanmgr.exe
+ /Diagnostic|16|110|1|m8388608
+Microsoft-Windows-ClearTypeTextTuner|0a88862d-20a3-4c1f-b76f-162c55adbf93|~cttune.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-CloudFiles-Filter|4580bb06-baed-5b62-a4d5-92fa7156e7db|~drivers\cldflt.sys||~drivers\cldflt.sys
+ /Operational|16|111|0
+ /Debug|17|301|0
+Microsoft-Windows-CloudRestoreLauncher|dc327e90-7748-58ed-f39c-8a8987cfac58|~CloudRestoreLauncher.dll
+ /Operational|16|110|1
+Microsoft-Windows-CloudStore|741bb90c-a7a3-49d6-bd82-1e6b858403f7|~Windows.CloudStore.dll
+ /Operational|16|110|1
+ /Debug|17|100|1|m10485760
+ /Initialization|18|110|1
+Microsoft-Windows-CmiSetup|75ebc33e-0cc6-49da-8cd9-8903a5222aa0|~oobe\CmiSetup.dll
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-CodeIntegrity|4ee76bd8-3cf4-44a0-a0ac-3937643e37a3|~ci.dll
+ /Operational|16|111|0
+ /Verbose|17|301|0
+Microsoft-Windows-COM|d4263c98-310c-4d97-ba39-b55354f08584|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|200|1
+Microsoft-Windows-COM-Perf|b8d6861b-d20f-4eec-bbae-87e0dd80602b|~combase.dll
+ Microsoft-Windows-Runtime/CreateInstance|16|200|1
+ Microsoft-Windows-COM/CreateInstance|17|200|1
+ Microsoft-Windows-COM/ExtensionCatalog|18|200|1
+ Microsoft-Windows-COM/Call|19|200|1
+ Microsoft-Windows-COM/FreeUnusedLibrary|20|200|1
+ Microsoft-Windows-COM/ApartmentUninitialize|21|200|1
+ Microsoft-Windows-COM/ApartmentInitialize|22|200|1
+Microsoft-Windows-COM-RundownInstrumentation|2957313d-fcaa-5d4a-2f69-32ce5f0ac44e|~combase.dll
+ Microsoft-Windows-COM/RundownInstrumentation|16|200|1
+Microsoft-Windows-ComDlg32|7f912b92-21ad-496e-b97a-88622a72bc42|~ComDlg32.dll|~comdlg32.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+Microsoft-Windows-CommonLog|6f392405-46f7-5428-40bb-7729ce2edced|~drivers\clfs.sys
+ System|8
+Microsoft-Windows-Compat-Appraiser|442c11c5-304b-45a4-ae73-dc2194c4e876|appraiser.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Complus|0f177893-4a9c-4709-b921-f432d67f43d5|~comres.dll
+Microsoft-Windows-COMRuntime|bf406804-6afa-46e7-8a48-6c357e1d6d61|~combase.dll
+ Application|9
+ /Tracing|16|200|1
+ /Activations|17|200|1
+ /MessageProcessing|18|200|1
+Microsoft-Windows-Configuration-Change-Monitor|a148cf02-be6d-5f08-94e3-b68de60d8422|~nettracehelper.dll||~nettracehelper.dll
+ System|8
+Microsoft-Windows-Containers-BindFlt|fc4e8f51-7a04-4bab-8b91-6321416f72ab|~drivers\bindflt.sys||~drivers\bindflt.sys
+ /Operational|16|111|0
+ /Debug|17|301|0
+Microsoft-Windows-Containers-CCG|45e7dbc5-e130-5cef-9353-cc5ebf05e6c8|~ccg.exe
+ /Admin|16|010|1
+Microsoft-Windows-Containers-Wcifs|aec5c129-7c10-407d-be97-91a042c61aaa|~drivers\wcifs.sys||~drivers\wcifs.sys
+ /Operational|16|111|0
+ /Debug|17|301|0
+Microsoft-Windows-Containers-Wcnfs|b99317e5-89b7-4c0d-abd1-6e705f7912dc|~drivers\wcnfs.sys||~drivers\wcnfs.sys
+ /Operational|16|111|0
+ /Debug|17|301|0
+Microsoft-Windows-CoreSystem-InitMachineConfig|0b886108-1899-4d3a-9c0d-42d8fc4b9108|~drivers\cmimcext.sys
+ System|8
+Microsoft-Windows-CoreSystem-NetProvision-JoinProviderOnline|3629dd4d-d6f1-4302-a623-0768b51501c7|~joinproviderol.dll
+ System|8
+Microsoft-Windows-CoreSystem-SmsRouter|a9c11050-9e93-4fa4-8fe0-7c4750a345b2|~SmsRouterSvc.dll
+ Microsoft-Windows-CoreSystem-SmsRouter-Events/Operational|16|110|1
+ Microsoft-Windows-CoreSystem-SmsRouter-Events/Debug|17|300|1
+Microsoft-Windows-CoreWindow|a3d95055-34cc-4e4a-b99f-ec88f5370495|~windows.ui.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+Microsoft-Windows-CorruptedFileRecovery-Client|ba093605-3909-4345-990b-26b746adee0a|~cofiredm.dll
+ System|8
+ /Operational|16|110|1
+Microsoft-Windows-CorruptedFileRecovery-Server|d6f68875-cdf5-43a5-a3e3-53ffd683311c|~cofiredm.dll
+ System|8
+ /Operational|16|111|0
+Microsoft-Windows-Crashdump|ecdaacfa-6fe9-477c-b5f0-85b76f8f50aa|~drivers\crashdmp.sys
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-CredUI|5a24fcdb-1cf3-477b-b422-ef4909d51223|~wincredui.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Crypto-BCrypt|c7e089ac-ba2a-11e0-9af7-68384824019b|~bcrypt.dll
+ /Analytic|16|202|4
+Microsoft-Windows-Crypto-CNG|e3e0e2f0-c9c5-11e0-8ab9-9ebc4824019b|~drivers\cng.sys
+ /Analytic|16|202|4
+Microsoft-Windows-Crypto-DPAPI|89fe8f40-cdce-464e-8217-15ef97d4c7c3|~dpapisrv.dll
+ /Operational|16|111|0
+ /BackUpKeySvc|17|111|0
+ /Debug|18|101|0
+Microsoft-Windows-Crypto-DSSEnh|43dad447-735f-4829-a6ff-9829a87419ff|~dssenh.dll
+ /Analytic|16|202|4
+Microsoft-Windows-Crypto-NCrypt|e8ed09dc-100c-45e2-9fc8-b53399ec1f70|~ncrypt.dll
+ /Operational|16|110|4
+ /CertInUse|17|110|4
+ /KeyMgmt|18|110|4
+Microsoft-Windows-Crypto-RNG|54d5ac20-e14f-4fda-92da-ebf7556ff176|~drivers\cng.sys
+ /Analytic|16|202|8|b64
+Microsoft-Windows-Crypto-RSAEnh|152fdb2b-6e9d-4b60-b317-815d5f174c4a|~rsaenh.dll
+ /Analytic|16|202|4
+Microsoft-Windows-D3D10Level9|7e7d3382-023c-43cb-95d2-6f0ca6d70381|~d3d10level9.dll
+ /Analytic|16|200|1
+ /PerfTiming|17|200|1
+Microsoft-Windows-D3D9|783aca0a-790e-4d7f-8451-aa850511c6b9|~d3d9.dll
+ Microsoft-Windows-Direct3D9/Analytic|16|200|1
+Microsoft-Windows-DAL-Provider|7e87506f-bace-4bf1-bc09-3a1f37045c71|~pcsvDevice.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-Data-Pdf|b97561fe-b27a-4c48-aa3e-7d3addc105b1|~Windows.Data.Pdf.dll
+ /Debug|16|300|1
+Microsoft-Windows-DataIntegrityScan|13bc4371-4e21-4e46-a84f-8c0ffb548ced|~discan.dll
+ /Admin|16|010|1
+ /CrashRecovery|17|010|1
+Microsoft-Windows-DateTimeControlPanel|741fc222-44ed-4ba7-98e3-f405b2d2c4b4|~timedate.cpl
+ /Operational|16|110|1
+ /Analytic|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-DCLocator|cfaa5446-c6c4-4f5c-866f-31c9b55b962d|~logoncli.dll
+ /Debug|16|300|1
+Microsoft-Windows-DDisplay|75051c9d-2833-4a29-8923-046db7a432ca|~ddisplay.dll
+ /Analytic|16|200|1
+ /Logging|17|200|1
+Microsoft-Windows-Deduplication|f9fe3908-44b8-48d9-9a32-5a763ff5ed79|~ddputils.dll
+ /Operational|16|111|0|m10485760
+ /Scrubbing|17|111|0|m10485760
+ /Diagnostic|18|111|0|m104857600
+ /Performance|19|202|6|m10485760 b64
+ Application|9
+Microsoft-Windows-Deduplication-Change|1d5e499d-739c-45a6-a3e1-8cbe0a352beb|~ddputils.dll
+Microsoft-Windows-Defrag-Core|e3257c8c-c7cb-444f-9da0-5d92a2625289|~defragres.dll
+ /Debug|16|300|1
+Microsoft-Windows-DeliveryOptimization|f8ad09ba-419c-5134-1750-270f4d0fb889|~dosvc.dll
+ Application|9
+Microsoft-Windows-Deplorch|b9da9fe6-ae5f-4f3e-b2fa-8e623c11dc75|~setupetw.dll
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-DesktopActivityModerator|32dd13df-9c0b-4c3b-b854-ee76c050f5f4|~drivers\dam.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-DesktopWindowManager-Diag|31f60101-3703-48ea-8143-451f8de779d2|~dwmcore.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DeviceAssociationService|56c71c31-cfbd-4cdd-8559-505e042bbbe1|~das.dll
+ /Performance|16|200|1
+ System|8
+Microsoft-Windows-DeviceConfidence|1d5990c1-ec62-49f0-9e37-1f4db12db41e|~ConsentUX.dll
+ /Analytic|16|200|1
+Microsoft-Windows-DeviceGuard|f717d024-f5b4-4f03-9ab9-331b2dc38ffb|~ManageCI.dll
+ /Operational|16|111|0
+ /Verbose|17|301|0
+Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider|3da494e4-0fe2-415c-b895-fb5265c5c83b|~dmenterprisediagnostics.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1
+ /Autopilot|19|010|1
+ /Enrollment|20|010|1
+ /Sync|21|010|1
+Microsoft-Windows-DeviceManagement-Pushrouter|f1201b5a-e170-42b6-8d20-b57ac57e6416|~dmpushroutercore.dll
+ Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Operational|16
+Microsoft-Windows-Devices-AccessBroker|64fb8d23-f0b6-5d2d-b1f6-488303c1761f|~deviceaccess.dll
+ System|8
+Microsoft-Windows-Devices-Background|64ef2b1c-4ae1-4e64-8599-1636e441ec88|~deviceaccess.dll
+ System|8
+ /Operational|16|110|1
+Microsoft-Windows-Devices-Query|df63d0dc-97c2-5e48-c1cc-7b46bfd4df88|~cfgmgr32.dll
+ /Performance|16|200|1|m1048576 r0
+Microsoft-Windows-DeviceSetupManager|fcbb06bb-6a2a-46e3-abaa-246cb4e508b2|~DeviceSetupManager.dll
+ /Operational|16|111|0
+ /Admin|17|011|0
+ /Debug|18|300|1
+ /Analytic|19|201|0
+Microsoft-Windows-DeviceSync|09ec9687-d7ad-40ca-9c5e-78a04a5ae993|~syncinfrastructure.dll
+ /Operational|16|110|1
+ /Analytic|17|201|0
+Microsoft-Windows-DeviceUpdateAgent|e8f9af91-afbe-5a03-dfec-5d591686326c|~DeviceUpdateAgent.dll
+ /Operational|16|111|0
+Microsoft-Windows-DeviceUx|ded165cf-485d-4770-a3e7-9c5f0320e80c|~DeviceUxRes.dll
+ /Informational|16|300|1
+ /Performance|17|200|1
+Microsoft-Windows-DevMgmt-UefiCsp|739d66d8-76c4-4004-873f-169ae5c6eaca|~UefiCsp.dll
+Microsoft-Windows-DfsSvc|7da4fe0e-fd42-4708-9aa5-89b77a224885|~netevent.dll
+ System|8
+Microsoft-Windows-Dhcp-Client|15a7a4f8-0072-4eab-abad-f98a4d666aed|~dhcpcore.dll||~kernelbase.dll
+ /Operational|16|100|1
+ /Admin|17|010|1
+ System|8
+Microsoft-Windows-DHCPv6-Client|6a1f2b00-6a90-4c38-95a5-5cab3b056778|~dhcpcore6.dll||~kernelbase.dll
+ /Admin|16|010|1
+ /Operational|17|100|1
+ System|8
+Microsoft-Windows-DiagCpl|1a396961-5f3c-4c71-8310-44c653c0bf8a|~DiagCpl.dll
+ /Debug|16|300|1
+Microsoft-Windows-Diagnosis-AdvancedTaskManager|178dadaf-7ac4-4593-ab3e-a45fda6d0d55|~Taskmgr.exe
+ /Analytic|16|200|1
+Microsoft-Windows-Diagnosis-DPS|6bba3851-2c7e-4dea-8f54-31e5afd029e3|~dps.dll
+ /Debug|16|301|0
+ /Operational|17|111|0
+ /Analytic|18|201|0
+Microsoft-Windows-Diagnosis-MSDE|a50b09f8-93eb-4396-84c9-dc921259f952|~msdt.exe
+ /Debug|16|300|1
+Microsoft-Windows-Diagnosis-PCW|aabf8b86-7936-4fa2-acb0-63127f879dbf|~pcwum.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-Diagnosis-PerfHost|f27b948b-0a7c-4eb6-92ec-8a2c1b353ecd|^Syswow64\perfhost.exe
+ /Analytic|16|201|0
+Microsoft-Windows-Diagnosis-PLA|e4d53f84-7de3-11d8-9435-505054503030|~pla.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+Microsoft-Windows-Diagnosis-Scheduled|40ab57c2-1c53-4df9-9324-ff7cf898a02c|~sdiagschd.dll
+ /Operational|16|110|1
+Microsoft-Windows-Diagnosis-Scripted|e1dd7e52-621d-44e3-a1ad-0370c2b25946|~sdiageng.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1
+ /Analytic|19|200|1
+Microsoft-Windows-Diagnosis-ScriptedDiagnosticsProvider|9363ccd9-d429-4452-9adb-2501e704b810|~sdiagprv.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+Microsoft-Windows-Diagnosis-WDC|05921578-2261-42c7-a0d3-26ddbce6c50d|~wdc.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Diagnosis-WDI|e01b1a7c-c5c9-4e67-99a9-5e85acfb2e10|~dps.dll
+ /Debug|16|300|1
+Microsoft-Windows-Diagnostics-LoggingChannel|4bd2826e-54a1-4ba9-bf63-92b73ea1ac4a|~WinRtTracing.dll
+Microsoft-Windows-Diagnostics-Networking|36c23e18-0e66-11d9-bbeb-505054503030|~netdiagfx.dll
+ /Operational|16|110|1
+ System|8
+ /Debug|17|300|1
+Microsoft-Windows-Diagnostics-Performance|cfc18ec0-96b1-4eba-961b-622caee05b0a|~diagperf.dll
+ /Operational|16|111|9
+ /Diagnostic|17|200|1
+ /Diagnostic/Loopback|18|200|1
+Microsoft-Windows-Diagnostics-PerfTrack|030f2f57-abd0-4427-bcf1-3a3587d7dc7d|~diagtrack.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Diagnostics-PerfTrack-Counters|c06ed57a-a7bd-42d7-b5ff-77a9dec5732d|~perftrack.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Direct3D10|9b7e4c0f-342c-4106-a19f-4f2704f689f0|~d3d10core.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Direct3D10_1|9b7e4c8f-342c-4106-a19f-4f2704f689f0|~d3d10_1core.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Direct3D11|db6f6ddb-ac77-4e88-8253-819df9bbf140|~d3d11.dll
+ /Analytic|16|200|1
+ /Logging|17|200|1
+ /PerfTiming|18|200|1
+Microsoft-Windows-Direct3D12|5d8087dd-3a9b-4f56-90df-49196cdc4f11|~d3d12Core.dll
+ /Analytic|16|200|1
+ /Logging|17|200|1
+ /PerfTiming|18|200|1
+Microsoft-Windows-Direct3DShaderCache|2d4ebca6-ea64-453f-a292-ae2ea0ee513b|~D3DScache.dll
+ /Default|16|200|1
+Microsoft-Windows-DirectAccess-MediaManager|dd2fe441-6c12-41fd-8232-3709c6045f63|~damm.dll
+ Microsoft-Windows-DAMM/Diagnostic|16|200|1
+Microsoft-Windows-DirectComposition|c44219d0-f344-11df-a5e2-b307dfd72085|~dcomp.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DirectManipulation|5786e035-ef2d-4178-84f2-5a6bbedbb947|~directmanipulation.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Directory-Services-SAM|0d4fdc09-8c27-494a-bda0-505e4fd8adae|~samsrv.dll
+ System|8
+Microsoft-Windows-Directory-Services-SAM-Utility|bd8fea17-5549-4b49-aa03-1981d16396a9|~samsrv.dll
+Microsoft-Windows-DirectShow-Core|968f313b-097f-4e09-9cdd-bc62692d138b|~quartz.dll
+ Application|9
+ DirectShowPluginControl|16|200|1
+ DirectShowFilterGraph|17|300|1
+Microsoft-Windows-DirectShow-KernelSupport|3cc2d4af-da5e-4ed4-bcbe-3cf995940483|~ksproxy.ax
+ Application|9
+ /Performance|16|200|1
+Microsoft-Windows-DirectSound|8a93b54b-c75a-49b5-a5be-9060715b1a33|~dsound.dll
+ /Debug|16|300|1
+Microsoft-Windows-Disk|6b4db0bc-9a3d-467d-81b9-a84c6f2f3d40|~drivers\disk.sys
+ /Operational|16|200|10
+ Microsoft-Windows-Storage-Disk/Diagnose|17|301|10
+ Microsoft-Windows-Storage-Disk/Debug|18|301|10
+ Microsoft-Windows-Storage-Disk/Analytic|19|201|10
+ Microsoft-Windows-Storage-Disk/Operational|20|101|10
+ Microsoft-Windows-Storage-Disk/Admin|21|001|10
+Microsoft-Windows-DiskDiagnostic|e670a5a2-ce74-4ab4-9347-61b815319f4c|~dfdts.dll
+ System|8
+ /Operational|16|111|0
+Microsoft-Windows-DiskDiagnosticDataCollector|e104fb41-6b04-4f3a-b47d-f0df2f02b954|~dfdts.dll
+ /Operational|16|111|0
+Microsoft-Windows-DiskDiagnosticResolver|6b1ffe48-5b1e-4793-9f7f-ae926454499d|~dfdwiz.exe
+ /Operational|16|110|1
+Microsoft-Windows-Dism-Api|75b0da21-8b50-42eb-9448-ec48b1729b57|~DismApi.dll
+ /Analytic|16|200|1
+ /InternalAnalytic|17|200|1
+ /ExternalAnalytic|18|200|1
+Microsoft-Windows-Dism-Cli|2f959466-24d4-4972-8729-0d5e3539ebc3|~Dism.exe
+ /Analytic|16|200|1
+Microsoft-Windows-Display|6ece3302-fee1-4ea9-8b88-086d459ed976|~display.dll
+Microsoft-Windows-DisplayColorCalibration|3239eb6f-c7fc-4953-aa15-646829a4ca4c|~dccw.exe
+ /Operational|16|100|1
+ /Debug|17|300|1
+Microsoft-Windows-DisplaySwitch|192ede41-9175-4c86-ac02-9d003c9d43ab|~DisplaySwitch.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-DistributedCOM|1b562e86-b7aa-4131-badc-b6f3a001407e|~combase.dll
+ System|8
+Microsoft-Windows-DLNA-Namespace|d38fb874-33e4-4dcf-911e-1b53bb106d53|~dlnashext.dll
+ /Analytic|16|200|1
+Microsoft-Windows-DNS-Client|1c95126e-7eea-49a9-a3fe-a378b03ddb4d|~dnsapi.dll
+ /Operational|16|100|1
+ System|8
+Microsoft-Windows-Documents|c89b991e-3b48-49b2-80d3-ac000dfc9749|~DocumentPerformanceEvents.dll
+ /Performance|16|200|1
+Microsoft-Windows-DomainJoinManagerTriggerProvider|5b004607-1087-4f16-b10e-979685a8d131|~lsasrv.dll
+Microsoft-Windows-Dot3MM|f3419a17-e994-4c40-b593-79b8edec54e9|~dot3mm.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DotNETRuntime|e13c0d23-ccbc-4e12-931b-d9cc2eee27e4|^Microsoft.NET\Framework\v4.0.30319\clretwrc.dll
+Microsoft-Windows-DotNETRuntimeRundown|a669021c-c450-4609-a035-5af59af4df18|^Microsoft.NET\Framework\v4.0.30319\clretwrc.dll
+Microsoft-Windows-DriverFrameworks-KernelMode-Performance|486a5c7c-11cc-46c5-9de7-43dfe0bb57c1|~drivers\wdf01000.sys
+Microsoft-Windows-DriverFrameworks-UserMode|2e35aaeb-857f-4beb-a418-2e6c0e54d988|~WUDFPlatform.dll
+ /Operational|16|101|0
+ Microsoft-Windows-Kernel-Power/Diagnostic|17
+ System|8
+Microsoft-Windows-DriverFrameworks-UserMode-Performance|9fa5dd5d-999e-466a-8ca9-7b3a66f8882f|~WUDFPlatform.dll
+Microsoft-Windows-DriverProxy|45c0e4cb-5120-5f84-0418-8a18ed702e9a|~Microsoft-Windows-System-Events.dll
+ /Performance|16|201|0
+ /Operational|17|111|0
+Microsoft-Windows-DSC|50df9e12-a8c4-4939-b281-47e1325ba63e|~dsc\DscCoreR.dll||~dsc\DscCoreR.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Analytic|18|200|1
+ /Debug|19|300|1
+Microsoft-Windows-DucUpdateAgent|ed8cc261-2123-567e-063e-75fc5f8e8a48|~DucUpdateAgent.dll
+ /Operational|16|111|0
+Microsoft-Windows-DUI|8360bd0f-a7dc-4391-91a7-a457c5c381e4|~dui70.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DUSER|8429e243-345b-47c1-8a91-2c94caf0daab|~duser.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DVD|e18d0fca-9515-4232-98e4-89e456d8551b|~qdvd.dll
+ Navigator|16|200|1
+Microsoft-Windows-Dwm-Api|292a52c4-fa27-4461-b526-54a46430bd54|~dwmapi.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Dwm-Compositor|044a9015-d96c-5dd1-0199-72d258325298|~dwmcore.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Dwm-Core|9e9bba3c-2e38-40cb-99f4-9e8281425164|~dwmcore.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Dwm-Dwm|d29d56ea-4867-4221-b02e-cfd998834075|~dwm.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-Dwm-Redir|7d99f6a4-1bec-4c09-9703-3aaa8148347f|~dwmredir.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Dwm-Udwm|a2d1c713-093b-43a7-b445-d09370ec9f47|~udwm.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-DXGI|ca11c036-0102-4a2d-a6ad-f03cfed5d3c9|~dxgi.dll
+ /Analytic|16|200|1
+ /Logging|17|200|1
+Microsoft-Windows-DXGIDebug|f1ff64ef-faf3-5699-8e51-f6ec2fbd97d1|DXGIDebug.dll
+ /Logging|16|300|1
+Microsoft-Windows-DxgKrnl|802ec45a-1e99-4b83-9920-87c98277ba9d|~drivers\dxgkrnl.sys
+ /Diagnostic|16|200|1
+ /Performance|17|200|1
+ /Power|18|200|1
+ /Contention|19|200|1
+ Microsoft-Windows-DxgKrnl-Admin|20|011|11
+ Microsoft-Windows-DxgKrnl-Operational|21|111|11
+Microsoft-Windows-DxgKrnl-SysMm|9de90b19-62c4-511d-a1c5-9e990812d18b|~drivers\dxgkrnl.sys
+ /Performance|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-DXP|728b8c72-0f0f-4071-9bcc-27cb3b6dacbe|~dxpserver.exe
+ /Analytic|16|201|0
+Microsoft-Windows-DxpTaskSyncProvider|271c5228-c3fe-4e47-831f-48c3652ce5ac|~DxpTaskSync.dll
+ /Analytic|16|201|0
+Microsoft-Windows-EapHost|6eb8db94-fe96-443f-a366-5fe0cee7fb1c|~eapsvc.dll||~eapsvc.dll
+ Application|9
+ /Operational|16|110|1
+ /Analytic|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-EapMethods-RasChap|58980f4b-bd39-4a3e-b344-492ed2254a4e|~RasChap.dll||~RasChap.dll
+ /Operational|16|110|1
+Microsoft-Windows-EapMethods-RasTls|9cc0413e-5717-4af5-82eb-6103d8707b45|~RasTls.dll||~RasTls.dll
+ /Operational|16|110|1
+Microsoft-Windows-EapMethods-Sim|3d42a67d-9ce8-4284-b755-2550672b0ce0|~SimAuth.dll||~SimAuth.dll
+ /Operational|16|110|1
+Microsoft-Windows-EapMethods-Ttls|d710d46c-235d-4798-ac20-9f83e1dcd557|~TtlsAuth.dll||~TtlsAuth.dll
+ /Operational|16|110|1
+Microsoft-Windows-EaseOfAccess|74b4a4b1-2302-4768-ac5b-9773dd456b08|~magnify.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-EDP-AppLearning|9803daa0-81ba-483a-986c-f0e395b9f8d1|~edpauditapi.dll
+ Microsoft-Windows-EDP-Application-Learning/Admin|16|010|1
+Microsoft-Windows-EDP-Audit-Regular|50f99b2d-96d2-421f-be4c-222c4140da9f|~edpauditapi.dll
+ /Admin|16|010|1
+Microsoft-Windows-EDP-Audit-TCB|287d59b6-79ba-4741-a08b-2fedeede6435|~edpauditapi.dll
+ /Admin|16|010|1
+Microsoft-Windows-EFS|3663a992-84be-40ea-bba9-90c7ed544222|~efscore.dll
+ /Debug|16|300|1
+ /Operational|17|110|1|m5242880
+ Application|9
+Microsoft-Windows-ELS-Hyphenation|51aedb05-890b-4ade-8ba1-0ba14b8e8973|~elshyph.dll
+ Els_Hyphenation/Analytic|16|200|1
+Microsoft-Windows-EndpointTriggerProvider|92aab24d-d9a9-4a60-9f94-201fed3e3e88|~RpcEpMap.dll
+Microsoft-Windows-Energy-Estimation-Engine|ddcc3826-a68a-4e0d-bcfd-9c06c27c6948|~eeprov.dll
+ /Trace|16|200|1
+ /EventLog|17|100|1
+Microsoft-Windows-EnergyEfficiencyWizard|1a772f65-be1e-4fc6-96bb-248e03fa60f5|~energy.dll
+ Microsoft-Windows-PowerEfficiencyDiagnostics/Diagnostic|16|200|1
+Microsoft-Windows-EnhancedPhishingProtection-Events|e8abc5fb-bf87-5462-278d-1b5e18775a8f|~ThreatAssessment.dll
+ System|8
+Microsoft-Windows-EnhancedStorage-ClassDriver|f6cf91be-e7d7-57d6-2a3d-278ca406d190|~drivers\EhStorClass.sys
+ Microsoft-Windows-EnhancedStorage-EhStorClass/Operational|16|111|0
+Microsoft-Windows-EnhancedStorage-EhStorTcgDrv|aa3aa23b-bb6d-425a-b58c-1d7e37f5d02a|~Drivers\EhStorTcgDrv.sys
+ System|8
+ /Analytic|16|201|0
+Microsoft-Windows-EQoS|54cb22ff-26b4-4393-a8c2-6b0715912c5f|~eqossnap.dll
+ Microsoft-Windows-Policy/Operational|16|111|0
+ Microsoft-Windows-Policy/Analytic|17|201|0|l4
+Microsoft-Windows-ErrorReportingConsole|017247f2-7e96-11dc-8314-0800200c9a66|~werconcpl.dll
+Microsoft-Windows-ESE|478ea8a8-00be-4ba6-8e75-8b9dc7db9f78|~ETWESEProviderResources.dll
+ /Operational|16|100|1|m655360
+ /IODiagnose|17|300|1|m20971520
+Microsoft-Windows-EventCollector|b977cf02-76f6-df84-cc1a-6a4b232322b6|~wecsvc.dll
+ Application|9
+ System|8
+ ForwardedEvents|16|102|1|m20971520
+ HardwareEvents|17
+ /Operational|18|111|0
+ /Debug|19|301|0|l4 k4294967295 gcddc4496-d9e2-4530-8fb5-9e4448aaf60d
+Microsoft-Windows-Eventlog|fc65ddd8-d6ef-4962-83d5-6e5cfe9ce148|~wevtsvc.dll
+ System|8
+ Security|10
+ Setup|16|110|1
+ /Debug|17|301|0|l5 k4294967295 gb0ca1d82-539d-4fb0-944b-1620c6e86231
+ /Analytic|18|201|0
+Microsoft-Windows-EventLog-WMIProvider|35ac6ce8-6104-411d-976c-877f183d2d32|~wbem\ntevt.dll
+ /Debug|16|301|0|l15 k4294967295 g224db5a0-be14-4bc2-8a6a-cbec1e24e0be
+Microsoft-Windows-EventSystem|899daace-4868-4295-afcd-9eb8fb497561|~comres.dll
+Microsoft-Windows-exFAT-SQM|494e7a3d-8db9-4ec4-b43e-2844af6e38d6|~drivers\exfat.sys||~drivers\exfat.sys
+ System|8
+Microsoft-Windows-FailoverClustering-Client|a82fda5d-745f-409c-b0fe-18ae0678a0e0|~clusapi.dll
+ System|8
+ /Diagnostic|16|201|0|m104857600 r0 c1
+ /Operational|17|111|0|m314572800
+Microsoft-Windows-Fat-SQM|3e59a529-b0b3-4a11-8129-9ffe6bb46eb9|~drivers\fastfat.sys||~drivers\fastfat.sys
+ System|8
+Microsoft-Windows-Fault-Tolerant-Heap|6b93bf66-a922-4c11-a617-cf60d95c133d|~fthsvc.dll
+ System|8
+ /Operational|16|111|0
+Microsoft-Windows-FeatureConfiguration|c2f36562-a1e4-4bc3-a6f6-01a7adb643e8|~fcon.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Feedback-Service-TriggerProvider|e46eead8-0c54-4489-9898-8fa79d059e0e|~wersvc.dll
+ Microsoft-Windows-Feedback-Service-TriggerProvider|16|300|1
+Microsoft-Windows-FileHistory-Catalog|b447b4dc-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+Microsoft-Windows-FileHistory-ConfigManager|b447b4dd-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+Microsoft-Windows-FileHistory-Core|b447b4db-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+ /WHC|18|110|1
+ Microsoft-Windows-FileHistory-Engine/BackupLog|19
+Microsoft-Windows-FileHistory-Engine|b447b4de-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+ /BackupLog|18|110|12|m1048576 r0
+Microsoft-Windows-FileHistory-EventListener|b447b4df-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+ Microsoft-Windows-FileHistory-Engine/BackupLog|18
+Microsoft-Windows-FileHistory-Service|b447b4e0-7780-11e0-ada3-18a90531a85a|~fhsvc.dll
+ /Debug|16|300|1
+ /Analytic|17|200|1
+Microsoft-Windows-FileHistory-UI|b447b4e1-7780-11e0-ada3-18a90531a85a|~fhuxcommon.dll
+ Microsoft-Windows-FileHistory-UI-Events/Debug|16|300|1
+ Microsoft-Windows-FileHistory-UI-Events/Analytic|17|200|1
+ Microsoft-Windows-FileHistory-Engine/BackupLog|18
+Microsoft-Windows-FileInfoMinifilter|a319d300-015c-48be-acdb-47746e154751|~drivers\fileinfo.sys
+ /Operational|16|200|1
+Microsoft-Windows-FilterManager|f3c5e28e-63f6-49c7-a204-e48a1bc4b09d|~drivers\fltmgr.sys||~drivers\fltmgr.sys
+ System|8
+Microsoft-Windows-Firewall|e595f735-b42a-494b-afcd-b68666945cd3|~mpssvc.dll
+ System|8
+Microsoft-Windows-Firewall-CPL|546549be-9d63-46aa-9154-4f6eb9526378|~FirewallControlPanel.dll||~FirewallControlPanel.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-FirstUX-PerfInstrumentation|fbef8096-2ca3-4082-acde-dcfb47e96b72|~oobe\winlgdep.dll
+ FirstUXPerf-Analytic|16|200|1
+Microsoft-Windows-FltMgrTrace_9b140b912ebd37c5d6959f469316382f|9b140b91-2ebd-37c5-d695-9f469316382f|~fltmgrres.dll
+Microsoft-Windows-FMS|dea07764-0790-44de-b9c4-49677b17174f|~fms.dll
+ System|8
+ /Operational|16|111|0
+ /Analytic|17|201|0
+ /Debug|18|301|0
+Microsoft-Windows-Folder Redirection|7d7b0c39-93f6-4100-bd96-4dda859652c5|~fdeploy.dll
+ Application|9
+ /Operational|16|110|1|m4194304
+Microsoft-Windows-Forwarding|699e309c-e782-4400-98c8-e21d162d7b7b|~wevtfwd.dll
+ /Operational|16|110|1
+ /Debug|17|300|1|l15 k4294967295 g6fcdf39a-ef67-483d-a661-76d715c6b008
+Microsoft-Windows-FunctionDiscovery|9db0fdb5-3b21-440e-a94b-63738a4be5de|~fundisc.dll
+ Analytic|16|200|1
+Microsoft-Windows-FunctionDiscoveryHost|538cbbad-4877-4eb2-b26e-7caee8f0f8cb|~fdphost.dll||~fdphost.dll
+ System|8
+Microsoft-Windows-GenericRoaming|4eacb4d0-263b-4b93-8cd6-778a278e5642|~vaultRoaming.dll
+ /Admin|16|010|1
+Microsoft-Windows-GPIO-ClassExtension|55ab77f6-fa04-43ef-af45-688fbf500482|~drivers\msgpioclx.sys
+ /Analytic|16|201|0
+ System|8
+Microsoft-Windows-GPIOButtons|e13ff11e-e989-4838-a9fa-38a4d13914cf|~Drivers\msgpiowin32.sys
+Microsoft-Windows-Graphics-Capture-Server|7d0cbd25-390e-524d-8c1e-2a8e846055c0|~CaptureService.dll
+Microsoft-Windows-Graphics-Printing|e7aa32fb-77d0-477f-987d-7e83df1b7ed0|~Windows.Graphics.Printing.dll
+Microsoft-Windows-Graphics-Printing3D|be967569-e3c8-425b-ad0e-4f2c790b1848|~Windows.Graphics.Printing.3D.dll
+Microsoft-Windows-GraphicsCapture-API|347d2cdf-f126-56d7-12b1-69e27c655d7e|~graphicsCapture.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-GroupPolicy|aea1b4fa-97d1-45f2-a64c-4d69fffd92c9|~gpsvc.dll||~gpsvc.dll
+ System|8
+ /Operational|16|111|13|m4194304
+Microsoft-Windows-GroupPolicyTriggerProvider|bd2f4252-5e1e-49fc-9a30-f3978ad89ee2|~gpsvc.dll
+Microsoft-Windows-Guest-Network-Service|0bacf1d2-fb51-549a-6119-04daa7180dc8|~gns.dll||~ntdll.dll
+ Microsoft-Windows-Guest-Network-Service-Admin|16|010|1
+ Microsoft-Windows-Guest-Network-Service-Operational|17|110|1
+Microsoft-Windows-HAL|63d1e632-95cc-4443-9312-af927761d52a|~microsoft-windows-hal-events.dll
+ System|8
+ /Debug|16|301|0
+Microsoft-Windows-HealthCenter|588c5c5a-ffc5-44a2-9a7f-d5e8dbe6efd7|~actioncenter.dll
+ /Debug|16|302|1
+ /Performance|17|200|1
+Microsoft-Windows-HealthCenterCPL|959f1fac-7ca8-4ed1-89dc-cdfa7e093cb0|~actioncentercpl.dll
+ /Performance|16|200|1
+Microsoft-Windows-Heap-Snapshot|901d2afa-4ff6-46d7-8d0e-53645e1a47f5|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-HelloForBusiness|906b8a99-63ce-58d7-86ab-10989bbd5567|~cryptngc.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+ /WHfBPlus|18|110|1|m5242880
+Microsoft-Windows-Help|de513a55-c345-438b-9a74-e18cac5c5cc5|~apds.dll
+ /Operational|16|110|14|m1048576
+Microsoft-Windows-HomeGroup-ControlPanel|134ea407-755d-4a93-b8a6-f290cd155023|~hgcpl.dll
+ Microsoft-Windows-HomeGroup Control Panel/Operational|16|110|1
+ Microsoft-Windows-HomeGroup Control Panel Performance/Diagnostic|17|200|1
+Microsoft-Windows-HomeGroup-ListenerService|af0a5a6d-e009-46d4-8867-42f2240f8a72|~listsvc.dll
+ Microsoft-Windows-HomeGroup-ListenerService|16|200|1
+ Microsoft-Windows-HomeGroup Listener Service/Operational|17|110|1
+Microsoft-Windows-HomeGroup-ProviderService|c9bdb4eb-9287-4c8e-8378-6896f0d1c5ef|~provsvc.dll
+ Microsoft-Windows-HomeGroup Provider Service/Operational|16|110|1
+ Microsoft-Windows-HomeGroup Provider Service Performance/Diagnostic|17|200|1
+Microsoft-Windows-Host-Network-Management|93f693dc-9163-4dee-af64-d855218af242|~NetMgmtIF.dll||~ntdll.dll
+ Microsoft-Windows-Host-Network-Service-Admin|16
+ Microsoft-Windows-Host-Network-Service-Operational|17
+ Microsoft-Windows-Host-Network-Service-Analytic|18
+Microsoft-Windows-Host-Network-Service|0c885e0d-6eb6-476c-a048-2457eed3a5c1|~HostNetSvc.dll||~ntdll.dll
+ Microsoft-Windows-Host-Network-Service-Admin|16|011|11
+ Microsoft-Windows-Host-Network-Service-Operational|17|111|11
+ Microsoft-Windows-Host-Network-Service-Analytic|18|201|11
+Microsoft-Windows-HostGuardianClient-Service|5d487fad-104b-5ca6-ca4e-14c206850501|~hgclientservice.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1|m314572800
+Microsoft-Windows-HostGuardianService-CA|9fb3388c-a54c-4e98-bdd1-445a82ed4bf7|~vmplatformca.exe
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1|m314572800
+Microsoft-Windows-HostGuardianService-Client|7dee1fdc-ffa8-4087-912a-95189d6a2d7f|~HostGuardianServiceClientResources.dll
+ /Admin|16|010|1
+ /Operational|17|110|1|m105267200
+ /Debug|18|300|1|m314572800
+ /Analytic|19|200|1|m314572800
+Microsoft-Windows-Hotpatch-Monitor|57eaf242-3772-533c-9fd2-29ed95606d14|~hpatchmon.dll
+ System|8
+Microsoft-Windows-HotspotAuth|de095dbe-8667-4168-94c2-48ca61665aca|~wifinetworkmanager.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Http-SQM-Provider|f5344219-87a4-4399-b14a-e59cd118abb8|~drivers\http.sys
+Microsoft-Windows-HttpEvent|7b6bc78c-898b-4170-bbf8-1a469ea43fc5|~drivers\http.sys||~drivers\http.sys
+ System|8
+Microsoft-Windows-HttpLog|c42a2738-2333-40a5-a32f-6acc36449dcc|~drivers\HTTP.SYS||~drivers\HTTP.SYS
+ Microsoft-Windows-HttpService/Log|16|100|1
+Microsoft-Windows-HttpService|dd5ef90a-6398-47a4-ad34-4dcecdef795f|~drivers\HTTP.SYS||~drivers\HTTP.SYS
+ /Trace|16|100|1
+ System|8
+Microsoft-Windows-Hyper-V-Chipset|de9ba731-7f33-4f44-98c9-6cac856b9f83|~vmchipset.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+ Microsoft-Windows-Hyper-V-Worker-Operational|18
+Microsoft-Windows-Hyper-V-Compute|17103e3f-3c6e-4677-bb17-3b267eb5be57|~vmcomputeeventlog.dll||~ntdll.dll
+ Microsoft-Windows-Hyper-V-Compute-Admin|16|011|11
+ Microsoft-Windows-Hyper-V-Compute-Operational|17|111|11|m134217728
+ Microsoft-Windows-Hyper-V-Compute-Analytic|18|201|11|m134217728
+Microsoft-Windows-Hyper-V-ComputeCExec|45f54d37-2377-4b64-b396-370e31acb204|~CExecSvc.exe||~ntdll.dll
+ Microsoft-Windows-Hyper-V-Compute-Admin|16
+ Microsoft-Windows-Hyper-V-Compute-Operational|17
+ Microsoft-Windows-Hyper-V-Compute-Analytic|18
+Microsoft-Windows-Hyper-V-ComputeLib|af7fd3a7-b248-460c-a9f5-fec39ef8468c|~computelibeventlog.dll||~ntdll.dll
+ Microsoft-Windows-Hyper-V-Compute-Admin|16
+ Microsoft-Windows-Hyper-V-Compute-Operational|17
+ Microsoft-Windows-Hyper-V-Compute-Analytic|18
+Microsoft-Windows-Hyper-V-Config|02f3a5e3-e742-4720-85a5-f64c4184e511|~VmDataStore.dll||~ntdll.dll
+ Microsoft-Windows-Hyper-V-Config-Admin|16|011|11
+ Microsoft-Windows-Hyper-V-Config-Operational|17|111|11
+ Microsoft-Windows-Hyper-V-Config-Analytic|18|201|11
+Microsoft-Windows-Hyper-V-CrashDump|c7c9e4f7-c41d-5c68-f104-d72a920016c7|~VmCrashDump.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-Debug|eded5085-79d0-4e31-9b4e-4299b78cbeeb|~vmdebug.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-DynMem|b1d080a6-f3a5-42f6-b6f1-b9fd86c088da|~vmdynmem.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-EmulatedDevices|da5a028b-b248-4a75-b60a-024fe6457484|~vmemulateddevices.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-EmulatedNic|09242393-1349-4f4d-9fd7-59cc79f553ce|~VmEmulatedNic.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-EmulatedStor|86e15e01-edf1-4ac7-89cf-b19563fd6894|~VmEmulatedStorage.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-Guest-Drivers-Dynamic-Memory|ba2ffb5c-e20a-4fb9-91b4-45f61b4b66a0|~drivers\dmvsc.sys||~drivers\dmvsc.sys
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Diagnose|16|301|0
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Debug|17|301|0
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Analytic|18|201|0
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Operational|19|101|0
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Admin|20|011|0
+Microsoft-Windows-Hyper-V-Guest-Drivers-IcSvc|c18672d1-dc18-4dfd-91e4-170cf37160cf|~icsvcext.dll||~icsvcext.dll
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Diagnose|16
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Admin|17
+Microsoft-Windows-Hyper-V-Guest-Drivers-Storage-Filter|0b9fdccc-451c-449c-9bd8-6756fcc6091a|~drivers\vmstorfl.sys||~drivers\vmstorfl.sys
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Debug|16
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Admin|17
+Microsoft-Windows-Hyper-V-Guest-Drivers-Vmbus|f2e2ce31-0e8a-4e46-a03b-2e0fe97e93c2|~drivers\vmbus.sys||~drivers\vmbus.sys
+ Microsoft-Windows-Hyper-V-Guest-Drivers/Admin|16
+Microsoft-Windows-Hyper-V-Hierarchical-NIC-Switch|31732ca5-d67c-59fd-dd5c-60a136ee4953|~drivers\l1vhlwf.sys
+ System|8
+ /Operational|16|111|0|m33554432
+Microsoft-Windows-Hyper-V-Hypervisor|52fc89f8-995e-434c-a91e-199986449890|~hvloader.dll
+ System|8
+ Microsoft-Windows-Hyper-V-Hypervisor-Admin|16|011|11
+ Microsoft-Windows-Hyper-V-Hypervisor-Operational|17|111|11
+ Microsoft-Windows-Hyper-V-Hypervisor-Analytic|18|201|11
+Microsoft-Windows-Hyper-V-Integration|2b74a015-3873-4c56-9928-ea80c58b2787|~vmicvdev.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-Integration-RDV|fdff33ec-70aa-46d3-ba65-7210009fa2a7|~vmicrdv.dll
+ Microsoft-Windows-Hyper-V-Integration-Admin|16
+ Microsoft-Windows-Hyper-V-Integration-Debug|17
+Microsoft-Windows-Hyper-V-KernelInt|6537ffdf-5765-517e-c03c-55a8e5a97c10|~vmickrnl.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-KMCL|fa3f78ff-ba6d-4ede-96b2-9c5bb803e3ba|~drivers\vmbkmclr.sys||~drivers\vmbkmclr.sys
+ /Analytic|16|200|1
+Microsoft-Windows-Hyper-V-KMCL-Child|16d90d71-caca-5cd9-a618-8210d93015f3|~drivers\vmbkmcl.sys||~drivers\vmbkmcl.sys
+ /Analytic|16|200|1
+Microsoft-Windows-Hyper-V-Netvsc|152fbe4b-c7ad-4f68-bada-a4fcc1464f6c|~drivers\netvsc.sys
+ System|8
+ /Diagnostic|16|200|15
+Microsoft-Windows-Hyper-V-Serial|8f9df503-1d12-49ec-bb28-f6ec42d361d4|~vmserial.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-StorageVSP|10b3d268-9782-49a4-aacc-a93c5482cb6f|~drivers\storvsp.sys
+ Microsoft-Windows-Hyper-V-StorageVSP-Admin|16|011|11
+ Microsoft-Windows-Hyper-V-StorageVSP-Analytic|17|201|11
+Microsoft-Windows-Hyper-V-SynthFcVdev|5b621a17-3b58-4d03-94f0-314f4e9c79ae|~VmSynthFcVdev.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-SynthNic|c29c4fb7-b60e-4fff-9af9-cf21f9b09a34|~VmSynthNic.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-SynthStor|edacd782-2564-4497-ade6-7199377850f2|~vmsynthstor.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-Tpm|13eae551-76ca-4ddc-b974-d3a0f8d44a03|~vmtpm.dll||~wbem\wmiutils.dll;%systemroot%\system32\ntdll.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-UiDevices|339aad0a-4124-4968-8147-4cbbb1f8b3d5|~VmUiDevices.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-VfpExt|9f2660ea-cfe7-428f-9850-aeca612619b0|~drivers\vfpext.sys
+ Microsoft-Windows-Hyper-V-VfpExt-Analytic|16|200|1
+Microsoft-Windows-Hyper-V-VfpExt-Ifr|dba692d9-d755-51b8-84ee-fe38fd18f4f0|~drivers\vfpext.sys
+ Microsoft-Windows-Hyper-V-VfpExt-Ifr|16|200|1
+Microsoft-Windows-Hyper-V-VID|5931d877-4860-4ee7-a95c-610a5f0d1407|~drivers\vid.sys
+ Microsoft-Windows-Hyper-V-VID-Analytic|16|201|11
+ Microsoft-Windows-Hyper-V-VID-Admin|17|011|11
+Microsoft-Windows-Hyper-V-Virtual-PMEM|ae3f5bf8-ab9f-56d6-29c8-8c312e2faec2|~vmpmem.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-VmbusVdev|177d1599-9764-4e3a-bf9a-c86887aaddce|~VmbusVdev.dll||~wbem\wmiutils.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-Hyper-V-VMMS|6066f867-7ca1-4418-85fd-36e3f9c0600c|~vmms.exe||~wbem\wmiutils.dll;%systemroot%\system32\winhttp.dll;%systemroot%\system32\msxml6r.dll;%systemroot%\system32\vsstrace.dll;%systemroot%\system32\ntdll.dll
+ Microsoft-Windows-Hyper-V-VMMS-Admin|16|011|11
+ Microsoft-Windows-Hyper-V-VMMS-Networking|17|011|11
+ Microsoft-Windows-Hyper-V-VMMS-Storage|18|011|11
+ Microsoft-Windows-Hyper-V-VMMS-Operational|19|111|11
+ Microsoft-Windows-Hyper-V-VMMS-Analytic|20|201|11
+ Microsoft-Windows-Hyper-V-High-Availability-Admin|21
+ Microsoft-Windows-Hyper-V-High-Availability-Analytic|22
+ System|8
+Microsoft-Windows-Hyper-V-VMSP|1ceb22b1-97ff-4703-beb2-333eb89b522a|~vmsp.exe||~vmsp.exe
+ Microsoft-Windows-Hyper-V-VMSP-Admin|16|001|0
+ Microsoft-Windows-Hyper-V-VMSP-Debug|17|301|0
+Microsoft-Windows-Hyper-V-VmSwitch|67dc0d66-3695-47c0-9642-33f76f7bd7ad|~drivers\vmswitch.sys
+ System|8
+ Microsoft-Windows-Hyper-V-VmSwitch-Operational|16|111|0|m33554432
+ Microsoft-Windows-Hyper-V-VmSwitch-Diagnostic|17|200|1
+ Microsoft-Windows-Hyper-V-VmSwitch-Diagnostic-Traffic|18|300|1
+Microsoft-Windows-Hyper-V-VSmb|7b0ea079-e3bc-424a-b2f0-e3d8478d204b|~vmsmb.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+ Microsoft-Windows-Hyper-V-Worker-Operational|18
+Microsoft-Windows-Hyper-V-Worker|51ddfa29-d5c8-4803-be4b-2ecb715570fe|~vmwpevents.dll||~wbem\wmiutils.dll;%systemroot%\system32\ntdll.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16|010|11
+ Microsoft-Windows-Hyper-V-Worker-Operational|17|110|11
+ Microsoft-Windows-Hyper-V-Worker-Analytic|18|200|11
+ Microsoft-Windows-Hyper-V-Worker-VDev-Analytic|19|200|11
+Microsoft-Windows-IdCtrls|6d7662a9-034e-4b1f-a167-67819c401632|~IdCtrls.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-IdleTriggerProvider|9e03f75a-bcbe-428a-8f3c-d46f2a444935|~schedsvc.dll
+Microsoft-Windows-IE-F12-Provider|d17fff2f-392d-478c-a41d-737a216eb2a4|~F12\f12platform.dll
+Microsoft-Windows-IE-SmartScreen|52f82079-1974-4c67-81da-807b892778bb|~ieapfltr.dll
+ Microsoft-Windows-IE-SmartScreen|16|200|1
+Microsoft-Windows-IME-Broker|e2c15fd7-8924-4c8c-8cfe-da0be539ce27|~IME\SHARED\imebroker.exe
+ /Analytic|16|200|1
+Microsoft-Windows-IME-CandidateUI|7c4117b1-ed82-4f47-b2ca-29e4e25719c7|~IME\shared\mscand20.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-CustomerFeedbackManager|e2242b38-9453-42fd-b446-00746e76eb82|~IME\shared\imecfm.dll
+ /Debug|16|300|1
+Microsoft-Windows-IME-CustomerFeedbackManagerUI|1b734b40-a458-4b81-954f-ad7c9461bed8|~IME\Shared\ImeCfmui.exe
+ /Analytic|16|200|1
+Microsoft-Windows-IME-JPAPI|31bcac7f-4ab8-47a1-b73a-a161ee68d585|~IME\IMEJP\imjpapi.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-JPLMP|dbc388bc-89c2-4fe0-b71f-6e4881fb575c|~IME\IMEJP\imjplmp.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-JPPRED|3ad571f3-bdae-4942-8733-4d1b85870a1e|~IME\IMEJP\imjppred.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-JPSetting|14371053-1813-471a-9510-1cf1d0a055a8|~IME\IMEJP\IMJPSET.exe
+ /Analytic|16|200|1
+Microsoft-Windows-IME-JPTIP|8c8a69ad-cc89-481f-bbad-fd95b5006256|~IME\IMEJP\imJpTip.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-KRAPI|7562948e-2671-4dda-8f8f-bf945ef984a1|~IME\IMEKR\imkrapi.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-KRTIP|e013e74b-97f4-4e1c-a120-596e5629ecfe|~IME\IMEKR\imkrtip.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-OEDCompiler|fd44a6e7-580f-4a9c-83d9-d820b7d3a033|~IME\shared\imewdbld.exe
+ /Analytic|16|200|1
+Microsoft-Windows-IME-TCCORE|f67b2345-47fa-4721-a6fb-fe08110eecf7|~IME\IMETC\imTcCore.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-TCTIP|d5268c02-6f51-436f-983b-74f2efbfaf3a|~IME\IMETC\imTcTip.dll
+ /Analytic|16|200|1
+Microsoft-Windows-IME-TIP|bdd4b92e-19ef-4497-9c4a-e10e7fd2e227|~IME\shared\imetip.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Immersive-Shell|315a8872-923e-4ea2-9889-33cd4754bf64|~twinui.appcore.dll
+ Microsoft-Windows-TWinUI/Diagnostic|16|200|1
+ Microsoft-Windows-TWinUI/Operational|17|110|1
+ Application|9
+Microsoft-Windows-Immersive-Shell-API|5f0e257f-c224-43e5-9555-2adcb8540a58|~twinapi.appcore.dll
+ Microsoft-Windows-TWinAPI/Diagnostic|16|200|1
+ Microsoft-Windows-CoreApplication/Diagnostic|17|200|1
+ Microsoft-Windows-CoreApplication/Tracing|18|200|1
+ Microsoft-Windows-CoreApplication/Operational|19|110|1
+Microsoft-Windows-IndirectDisplays-ClassExtension-Events|966cd1c0-3f69-42ad-9877-517dce8462b4|~drivers\umdf\iddcx.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Input-HIDCLASS|6465da78-e7a0-4f39-b084-8f53c7c30dc6|~drivers\hidclass.sys
+ Microsoft-Windows-Input-HIDCLASS-Analytic|16|200|1
+Microsoft-Windows-InputSwitch|bb8e7234-bbf4-48a7-8741-339206ed1dfb|~InputSwitch.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Install-Agent|e0c6f6de-258a-50e0-ac1a-103482d118bc|~InstallService.dll
+ Microsoft-Windows-Store/Operational|16
+Microsoft-Windows-International-RegionalOptionsControlPanel|c6bf6832-f7bd-4151-ac21-753ce4707453|~intl.cpl
+ /Operational|16|110|1
+Microsoft-Windows-Iphlpsvc|66a5c15c-4f8e-4044-bf6e-71d896038977|~iphlpsvc.dll||~iphlpsvc.dll
+ System|8
+ /Operational|16|110|1
+Microsoft-Windows-Iphlpsvc-Trace|6600e712-c3b6-44a2-8a48-935c511f28c8|~iphlpsvc.dll||~iphlpsvc.dll
+ Microsoft-Windows-Iphlpsvc/Trace|16|200|1|l255
+ Microsoft-Windows-Iphlpsvc/Debug|17|300|1|l255
+ System|8
+Microsoft-Windows-IPMIProvider|2a45d52e-bbf3-4843-8e18-b356ed5f6a65|~wbem\ipmiprr.dll
+ HardwareEvents|16
+Microsoft-Windows-IPNAT|a67075c2-3e39-4109-b6cd-6d750058a732|~drivers\ipnat.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-IPSEC-SRV|c91ef675-842f-4fcf-a5c9-6ea93f2e4f8b|~ipsecsvc.dll||~ipsecsvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-IPxlatCfg|3e5ac668-af52-4c15-b99b-a3e7a6616ebd|~IPxlatCfg.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+Microsoft-Windows-IsolatedUserMode|73a33ab2-1966-4999-8add-868c41415269|~iumbase.dll
+ System|8
+Microsoft-Windows-KdsSvc|89203471-d554-47d4-bde4-7552ec219999|~KdsCli.dll
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-Acpi|c514638f-7723-485b-bcfc-96565d735d4a|~Microsoft-Windows-System-Events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-AppCompat|16a1adc1-9b7f-4cd9-94b3-d8296ab1b130|~Microsoft-Windows-System-Events.dll
+ /General|16|200|1
+ /Performance|17|200|1
+Microsoft-Windows-Kernel-Audit-API-Calls|e02a841c-75a3-4fa7-afc8-ae09cf9b7f23|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-Kernel-Boot|15ca44ff-4d7a-4baa-bba5-0998955e531e|~Microsoft-Windows-System-Events.dll
+ System|8
+ /Analytic|16|200|1
+ /Operational|17|111|0
+Microsoft-Windows-Kernel-BootDiagnostics|96ac7637-5950-4a30-b8f7-e07e8e5734c1|~Microsoft-Windows-System-Events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-Cache|a2d34bf1-70ab-5b21-c819-5a0dd42748fd|~microsoft-windows-kernel-cc-events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-Clipboard|fa8b6373-5a3d-5411-8d69-fa704c43d68c|~win32kbase.sys
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-CPU-Partition|3a493674-937f-5a23-f598-d56b9bd10d28|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Kernel-CPU-Starvation|7f54ca8a-6c72-5cbc-b96f-d0ef905b8bce|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-Disk|c7bde69a-e1e0-4177-b6ef-283ad1525271|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Kernel-Dump|17d2a329-4539-5f4d-3435-f510634ce3b9|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-EventTracing|b675ec37-bdb6-4648-bc92-f3fdc74d3ca2|~Microsoft-Windows-System-Events.dll
+ /Admin|16|011|0
+ /Analytic|17|201|0
+Microsoft-Windows-Kernel-File|edd08927-9cc4-4e65-b970-c2560fb5c289|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Kernel-General|a68ca8b7-004f-d7b6-a698-07e2de0f1f5d|~Microsoft-Windows-System-Events.dll
+ System|8
+Microsoft-Windows-Kernel-Interrupt-Steering|951b41ea-c830-44dc-a671-e2c9958809b8|~microsoft-windows-kernel-processor-power-events.dll
+ System|8
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-IO|abf1f586-2e50-4ba8-928d-49044e6f0db7|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+ System|8
+Microsoft-Windows-Kernel-IoTrace|a103cabd-8242-4a93-8df5-1cdf3b3f26a6|~Microsoft-Windows-System-Events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-Licensing-StartServiceTrigger|f5528ada-be5f-4f14-8aef-a95de7281161|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-Kernel-LicensingSqm|a0af438f-4431-41cb-a675-a265050ee947|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-Kernel-LiveDump|bef2aa8e-81cd-11e2-a7bb-5eac6188709b|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|10
+ /Operational|17|111|10
+Microsoft-Windows-Kernel-Memory|d1d93ef7-e1f2-4f45-9943-03d245fe6c00|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Kernel-Network|7dd42a49-5329-4832-8dfd-43d979153a88|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Kernel-Pep|5412704e-b2e1-4624-8ffd-55777b8f7373|~microsoft-windows-kernel-power-events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-PnP|9c205a39-1250-487d-abd7-e831c6290539|~microsoft-windows-kernel-pnp-events.dll
+ System|8
+ /Configuration|16|111|0
+ /Boot Diagnostic|17|200|1|m1048576 r0
+ /Device Enumeration Diagnostic|18|200|1|m10485760 r0
+ /Configuration Diagnostic|19|200|1|m10485760 r0
+ /Driver Diagnostic|20|200|1|m10485760 r0
+ /Driver Watchdog|21|111|0|m1048576 r0
+ /Device Management|22|111|0|m5242880 r0
+Microsoft-Windows-Kernel-PnP-Rundown|b3a0c2c8-83bb-4ddf-9f8d-4b22d3c38ad7|~microsoft-windows-kernel-pnp-events.dll
+Microsoft-Windows-Kernel-Power|331c3b3a-2005-44c2-ac5e-77220c37d6b4|~microsoft-windows-kernel-power-events.dll
+ System|8
+ /Diagnostic|16|200|1
+ /Thermal-Diagnostic|17|200|1
+ /Thermal-Operational|18|111|0
+Microsoft-Windows-Kernel-PowerTrigger|aa1f73e8-15fd-45d2-abfd-e7f64f78eb11|~microsoft-windows-kernel-power-events.dll
+Microsoft-Windows-Kernel-Prefetch|5322d61a-9efa-4bc3-a3f9-14be95c144f8|~Microsoft-Windows-System-Events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-Prm|b931ed29-66f4-576e-0579-0b8818a5dc6b|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Kernel-Process|22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Kernel-Processor-Power|0f67e49f-fe51-4e9f-b490-6f2948cc6027|~microsoft-windows-kernel-processor-power-events.dll
+ System|8
+ /Diagnostic|16|200|1
+Microsoft-Windows-Kernel-Registry|70eb4f03-c1de-4f73-a051-33d13d5413bd|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+ /Performance|17|201|0
+Microsoft-Windows-Kernel-ShimEngine|0bf2fb94-7b60-4b4d-9766-e82f658df540|~Microsoft-Windows-System-Events.dll
+ /Debug|16|300|10
+ /Operational|17|111|10
+ /Diagnostic|18|200|10
+Microsoft-Windows-Kernel-StoreMgr|a6ad76e3-867a-4635-91b3-4904ba6374d7|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|200|1
+ /Operational|17|111|0
+Microsoft-Windows-Kernel-Tm|4cec9c95-a65f-4591-b5c4-30100e51d870|~ktmw32.dll
+ System|8
+Microsoft-Windows-Kernel-Tm-Trigger|ce20d1c3-a247-4c41-bcb8-3c7f52c8b805|~ktmw32.dll
+Microsoft-Windows-Kernel-WDI|2ff3e6b7-cb90-4700-9621-443f389734ed|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|201|0
+ /Debug|17|301|0
+ /Operational|18|111|0
+Microsoft-Windows-Kernel-WHEA|7b563579-53c8-44e7-8236-0f87b9fe6594|~PSHED.DLL
+ System|8
+ /Errors|16|111|0|m33554432
+ /Operational|17|111|0|m33554432
+Microsoft-Windows-Kernel-Work-Queue|5071a971-a047-58c9-ffda-4df1788ef21a|~Microsoft-Windows-System-Events.dll
+ /OPERATIONAL|16|101|0
+Microsoft-Windows-Kernel-WSService-StartServiceTrigger|3635d4b6-77e3-4375-8124-d545b7149337|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-Kernel-XDV|f029ac39-38f0-4a40-b7de-404d244004cb|%SystemDrive%\Windows\System32\Drivers\VerifierExt.sys
+ /Analytic|16|200|1
+ System|8
+Microsoft-Windows-KernelStreaming|548c4417-ce45-41ff-99dd-528f01ce0fe1|~drivers\ks.sys
+ /Operational|16|111|16
+ /Analytic|17|201|17
+ WINDOWS_KS_CHANNEL||201|0
+Microsoft-Windows-KeyboardFilter|84de80eb-86e8-4ff6-85a6-9319abd578a4|~KeyboardFilterSvc.dll
+ /Operational|16|100|1
+ /Admin|17|011|0
+ /Performance|18|100|1
+Microsoft-Windows-KnownFolders|8939299f-2315-4c5c-9b91-abb86aa0627d|~windows.storage.dll
+ Microsoft-Windows-Known Folders API Service|16|110|1
+Microsoft-Windows-L2NACP|85fe7609-ff4a-48e9-9d50-12918e43e1da|~l2nacp.dll
+ Microsoft-Windows-WLAN-AutoConfig/Operational|16
+ Microsoft-Windows-Wired-AutoConfig/Operational|17
+ Microsoft-Windows-L2NA/Diagnostic|18|200|1
+Microsoft-Windows-LanGPA|cb070027-1534-4cf3-98ea-b9751f508376|~dot3gpclnt.dll
+ Microsoft-Windows-Wired-AutoConfig/Operational|16
+Microsoft-Windows-LanguagePackSetup|7237fff9-a08a-4804-9c79-4a8704b70b87|~lpksetup.exe
+ System|8
+ /Operational|16|111|0
+ /Analytic|17|201|0
+ /Debug|18|301|0
+Microsoft-Windows-LAPS|4fcc72a9-d7ca-5dd2-8d34-6f41a0cdb7e0|~laps.dll||~laps.dll
+ /Operational|16|111|0|m52428800
+Microsoft-Windows-LDAP-Client|099614a5-5dd7-4788-8bc9-e29f43db28fc|~wldap32.dll
+ /Debug|16|300|1
+Microsoft-Windows-LearningMode-NetworkDecision|301ec03d-2951-5efb-6d99-59c64628bbfc|~appinfo.dll
+Microsoft-Windows-LimitsManagement|73aa0094-facb-4aeb-bd1d-a7b98dd5c799|~powrprof.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-LinkLayerDiscoveryProtocol|dcbfb8f0-cd19-4f1c-a27d-23ac706ded72|~drivers\mslldp.sys
+ /Operational|16|100|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-LiveId|05f02597-fe85-4e67-8542-69567ab8fd4f|~wlidres.dll
+ /Analytic|16|200|18
+ /Operational|17|111|18
+Microsoft-Windows-LocationServiceProvider|8e889f0c-7d54-52b3-e4ae-2c8b27a482c2|~LocationFramework.dll
+ /Debug|16|300|1
+ /Operational|17|110|1
+Microsoft-Windows-LUA|93c05d69-51a3-485e-877f-1806a8731346|~appinfo.dll
+ Microsoft-Windows-LUA-ConsentUI/Diagnostic|16|200|1
+ Microsoft-Windows-LUA-CredUI/Elevation|17|200|1
+Microsoft-Windows-Magnification|c882ff1d-7585-4b33-b135-95c577179137|~magnification.dll
+Microsoft-Windows-Management-SecureAssessment|a329cf81-57ec-46ed-ab7c-261a52b0754a|~Windows.Management.SecureAssessment.Diagnostics.dll
+ Microsoft-Windows-SecureAssessment/Operational|16|100|1
+Microsoft-Windows-MapControls|acd88d21-e1d4-4483-b974-0c1da66cc529|~Microsoft-Windows-MapControls.dll
+Microsoft-Windows-MCCS-AccountAccessor|4025d192-273d-42ec-bdf8-940ec34eedca|AccountAccessor.dll
+Microsoft-Windows-MCCS-AccountsHost|04eccf8e-8490-4ad1-8ed5-0ae7750e69e6|APHostRes.dll
+Microsoft-Windows-MCCS-AccountsRT|dd2743c6-1722-4674-9f6f-c80044c4232e|AccountsRT.dll
+Microsoft-Windows-MCCS-ActiveSyncCsp|602a0873-9bde-48b3-b6b7-277035293458|ActiveSyncCsp.dll
+Microsoft-Windows-MCCS-ActiveSyncProvider|4a155f10-25ad-47e6-aba8-2c4f5eee7846|ActiveSyncProvider.dll
+Microsoft-Windows-MCCS-DavSyncProvider|5d86c4e2-8fcd-48d7-a713-9a04609c0189|DavSyncProvider.dll
+Microsoft-Windows-MCCS-EngineShared|bf460fc6-45c5-4119-add3-e361a6e7d5ac|MCCSEngineShared.dll
+Microsoft-Windows-MCCS-InternetMail|618473bc-8eef-4868-adff-a1b640b06411|InternetMail.dll
+Microsoft-Windows-MCCS-InternetMailCsp|bec5e7a4-0527-42e8-8174-fabde799ad7f|InternetMailCsp.dll
+Microsoft-Windows-MCCS-NetworkHelper|25b99a4c-2f80-4fcd-982d-69cd1f77badf|NetworkHelper.dll
+Microsoft-Windows-MCCS-SyncController|7fcb9791-f481-46d1-846e-2eb6f003c4d3|SyncController.dll
+Microsoft-Windows-MCCS-SyncUtil|dca074ce-547c-4595-ae90-56229b8e3bd9|SYNCUTIL.dll
+Microsoft-Windows-McmSvc-V2|915ad175-8d72-5f6a-a795-5db6e4a30d7c|~mcmsvc.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+Microsoft-Windows-Media-Protection-PlayReady-Performance|d2402fde-7526-5a7b-501a-25dc7c9c282e|~Windows.Media.Protection.PlayReady.dll
+ PlayReadyPerformanceChannel|16|200|1
+Microsoft-Windows-Media-Streaming|982824e5-e446-46ae-bc74-836401ffb7b6|~Windows.Media.Streaming.dll
+ /DMC|16|200|1
+ /DMR|17|200|1
+ /MDE|18|200|1
+Microsoft-Windows-MediaEngine|8f2048e0-f260-4f57-a8d1-932376291682|~mfmediaengine.dll
+ MediaFoundationMediaEngine|16|200|1
+Microsoft-Windows-MediaFoundation-MFCaptureEngine|b8197c10-845f-40ca-82ab-9341e98cfc2b|~MFCaptureEngine.dll
+ /MFCaptureEngine|100|200|1
+Microsoft-Windows-MediaFoundation-MFReadWrite|4b7eac67-fc53-448c-a49d-7cc6db524da7|~MFReadWrite.dll
+ /SourceReader|16|200|1
+ /SinkWriter|17|200|1
+ /Transform|18|200|1
+Microsoft-Windows-MediaFoundation-MSVProc|a4112d1a-6dfa-476e-bb75-e350d24934e1|~msvproc.dll
+ MedaFoundationVideoProc|16|200|1
+ MedaFoundationVideoProcD3D|17|200|1
+Microsoft-Windows-MediaFoundation-Performance|f404b94e-27e0-4384-bfe8-1d8d390b0aa3|~mfplat.dll
+ MediaFoundationPerformance|16|200|1
+ /SARStreamResource|17|100|1
+Microsoft-Windows-MediaFoundation-Performance-Core|b20e65ac-c905-4014-8f78-1b6a508142eb|~mfcore.dll
+ MediaFoundationPerformanceCore|16|200|1
+Microsoft-Windows-MediaFoundation-Platform|bc97b970-d001-482f-8745-b8d7d5759f99|~mfplat.dll
+ MediaFoundationDeviceProxy|16|200|1
+ MediaFoundationPlatform|17|200|1
+Microsoft-Windows-MediaFoundation-PlayAPI|b65471e1-019d-436f-bc38-e15fa8e87f53|~MFPlay.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Memory-Diagnostic-Task-Handler|babda89a-4d5e-48eb-af3d-e0e8410207c0|~MemoryDiagnostic.dll
+ System|8
+Microsoft-Windows-MemoryDiagnostics-Results|5f92bc59-248f-4111-86a9-e393e12c6139|~relpost.exe
+ System|8
+ /Debug|16|111|0
+Microsoft-Windows-MemoryDiagnostics-Schedule|73e9c9de-a148-41f7-b1db-4da051fdc327|~mdsched.exe
+ System|8
+Microsoft-Windows-MF|a7364e1a-894f-4b3d-a930-2ed9c8c4c811|~mf.dll
+ Microsoft-Windows-MF-MediaFoundation/MF_DeviceProxy_Analytic|16|200|1
+ MF_MediaFoundationDeviceMFT|17|200|1
+ MediaFoundationPipeline|18|200|1
+ MediaFoundationContentProtection|19|200|1
+ MediaFoundationAsyncWrapper|20|200|1
+ MediaFoundationDS|21|200|1
+ MediaFoundationSrcPrefetch|22|200|1
+ MediaFoundationMP4|23|200|1
+ MF_MediaFoundationDeviceProxy||200|1
+Microsoft-Windows-MF-FrameServer|9e22a3ed-7b32-4b99-b6c2-21dd6ace01e1|~FrameServer.dll
+ /Camera_FrameServer|16|110|1
+ /Camera_DeviceMFT|17|110|1
+ Camera_FSAnalytic|18|200|1
+ MF_MediaFoundationFrameServer||200|1
+Microsoft-Windows-MFH264Enc|2a49de31-8a5b-4d3a-a904-7fc7409ae90d|~MFH264Enc.dll
+ WINDOWS_MFH264Enc_CHANNEL|16|200|1
+Microsoft-Windows-Minstore|55b24b1d-dd9c-44c0-ba77-4f749f1b6976|~minstoreevents.dll
+ /Analytic|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-MMCSS|36008301-e154-466c-acec-5f4cbd6b4694|~avrt.dll
+Microsoft-Windows-Mobile-Broadband-Experience-Api|2e2bbb16-0c36-4b9b-a567-40924a199fd5|~MbaeApiPublic.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Mobile-Broadband-Experience-Api-Internal|2aabd03b-f48b-419a-b4ce-7a14403f4a46|~MbaeApi.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Mobile-Broadband-Experience-Parser-Task|28e25b07-c47f-473d-8b24-2e171cca808a|~MbaeParserTask.exe
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Mobile-Broadband-Experience-SmsApi|0ff1c24b-7f05-45c0-abdc-3c8521be4f62|~MbSmsApi.dll
+ SMSApi|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-MobilityCenter|91f42016-0b4e-4a4b-9bbb-825d06cbed35|~Mblctr.exe
+ /Performance|16|200|1
+Microsoft-Windows-mobsync|b44aec44-38f4-4b59-8df3-10306abf19b2|~SyncCenter.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-ModernDeployment-Diagnostics-Provider|bab3ad92-fb96-5902-450b-b8421bdec7bd|~autopilotdiag.dll
+ /Admin|16|010|1
+ /Autopilot|17|010|1
+ /Debug|18|300|1
+ /ManagementService|19|010|1
+ /Diagnostics|20|010|1
+Microsoft-Windows-MosHost|d116f0f2-a6d6-4f1f-bdda-0c88c8d1f2e9|~Microsoft-Windows-MosHost.dll
+ /Operational|16|100|1
+ /Performance|17|200|1
+Microsoft-Windows-MountMgr|e3bac9f8-27be-4823-8d7f-1cc320c05fa7|~drivers\mountmgr.sys
+ System|8
+Microsoft-Windows-MP4SDECD|7f2bd991-ae93-454a-b219-0bc23f02262a|~mp4sdecd.dll
+ WINDOWS_MP4SDECD_CHANNEL|16|200|1
+Microsoft-Windows-MPEG2_DLNA-Encoder|86efff39-2bdd-4efd-bd0b-853d71b2a9dc|~msmpeg2enc.dll
+ muxencode|16|200|1
+Microsoft-Windows-Mprddm|3a5bef13-d0f7-4e7f-9ec8-5e707df711d0|~mprddm.dll
+ /Operational|16|110|1
+Microsoft-Windows-MPRMSG|f2c628ae-d26c-4352-9c45-74754e1e2f9f|~mprmsg.dll
+Microsoft-Windows-MPS-CLNT|37945dc2-899b-44d1-b79c-dd4a9e57ff98|~mpssvc.dll||~mpssvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-MPS-DRV|50bd1bfd-936b-4db3-86be-e25b96c25898|~drivers\mpsdrv.sys||~drivers\mpsdrv.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-MPS-SRV|5444519f-2484-45a2-991e-953e4b54c8e0|~mpssvc.dll||~mpssvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-MPTF|ea6c5bea-f5cc-56a4-e146-671bf483d53b|~microsoft-windows-mptf-events.dll
+ /Diagnostic|16|200|1
+ /MPTF-Operational|17|111|0
+Microsoft-Windows-MSDTC|719be4ed-e9bc-4dd8-a7cf-c85ce8e4975d|~comres.dll
+Microsoft-Windows-MSDTC 2|5d9e0020-3761-4f36-90c8-38ce6511bd12|~msdtcVSp1res.dll
+Microsoft-Windows-MSDTC Client|7a67066e-193f-4d3a-82d3-322fee5259de|~comres.dll
+Microsoft-Windows-MSDTC Client 2|155cb334-3d7f-4ff1-b107-df8afc3c0363|~msdtcVSp1res.dll
+Microsoft-Windows-MSFTEDIT|9640427c-7d03-4331-b8ee-fb77625bf381|~msftedit.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-MsiServer|17e92e2a-3d08-413e-baeb-a79a262bf486|~msimsg.dll
+Microsoft-Windows-MSMPEG2ADEC|51311de3-d55e-454a-9c58-43dc7b4c01d2|~msmpeg2adec.dll
+ WINDOWS_MSMPEG2ADEC_CHANNEL|16|200|1
+Microsoft-Windows-MSMPEG2VDEC|ae5cf422-786a-476a-ac96-753b05877c99|~msmpeg2vdec.dll
+ WINDOWS_MSMPEG2VDEC_CHANNEL|16|200|1
+Microsoft-Windows-msmpeg2venc|d17b213a-c505-49c9-98cc-734253ef65d4|~msmpeg2enc.dll
+ Microsoft-Windows-MPEG2-Video-Encoder-MFT_Analytic|16|200|1
+Microsoft-Windows-MSPaint|1d75856d-36a7-4ecb-a3f5-b13152222d29|~mspaint.exe
+ /Admin|16|100|1
+ /Diagnostic|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-MUI|a8a1f2f6-a13a-45e9-b1fe-3419569e5ef2|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+ /Admin|17|011|0
+ /Analytic|18|201|0
+ /Debug|19|301|0
+Microsoft-Windows-Narrator|835b79e2-e76a-44c4-9885-26ad122d3b4d|~srh.dll
+ /Diagnostic|32|200|1
+Microsoft-Windows-Ncasvc|126ded58-a28d-4113-8e7a-59d7444b2af1|~ncasvc.dll||~ncasvc.dll
+ /Operational|16|100|1
+Microsoft-Windows-NcdAutoSetup|ec23f986-ae2d-4269-b52f-4e20765c1a94|~NcdAutoSetup.dll
+ /Operational|16|110|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-NCSI|314de49f-ce63-4779-ba2b-d616f6963a88|~ncsi.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-NDF-HelperClassDiscovery|fc3bc8a7-2f61-449c-a8b4-22ac22058f92|~netdiagfx.dll
+ /Debug|16|300|1
+Microsoft-Windows-NDIS|cdead503-17f5-4a3e-b7ae-df8cc2902eb9|~drivers\ndis.sys
+ /Operational|16|100|1
+ /Diagnostic|17|200|1
+ System|8
+Microsoft-Windows-NDIS-PacketCapture|2ed6006e-4729-4609-b423-3ee7bcd678ef|~drivers\ndiscap.sys
+ /Diagnostic|16|201|0|l255
+Microsoft-Windows-NdisImPlatformEventProvider|11c5d8ad-756a-42c2-8087-eb1b4a72a846|~drivers\NdisImPlatform.sys
+ Microsoft-Windows-NdisImPlatform/Operational|16|111|0
+Microsoft-Windows-NdisImPlatformSysEvtProvider|62de9e48-90c6-4755-8813-6a7d655b0802|~drivers\NdisImPlatform.sys||~drivers\NdisImPlatform.sys
+ System|8
+Microsoft-Windows-Ndu|df271536-4298-45e1-b0f2-e88f78619c5d|~drivers\ndu.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-Netshell|af2e340c-0743-4f5a-b2d3-2f7225d215de|~netshell.dll
+ /Performance|16|300|1
+Microsoft-Windows-Network-and-Sharing-Center|6a502821-ab44-40c8-b32f-37315d9d52e0|~netcenter.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Network-Connection-Broker|3eb875eb-8f4a-4800-a00b-e484c97d7551|~ncbservice.dll
+ Microsoft-Windows-Network-Connection-Broker|16|200|1|l255
+Microsoft-Windows-Network-DataUsage|5c1c9ab3-8689-4e41-90fa-85858306d7b7|~datusage.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Network-ExecutionContext|0075e1ab-e1d1-5d1f-35f5-da36fb4f41b1|~drivers\ExecutionContext.sys
+ /Operational|16|100|1
+ System|8
+Microsoft-Windows-Network-Setup|a111f1c2-5923-47c0-9a68-d0bafb577901|~NetSetupSvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-NetworkBridge|a67075c2-3e39-4109-b6cd-6d750058a731|~drivers\bridge.sys
+ System|8
+ /Diagnostic|16|200|1
+Microsoft-Windows-NetworkGCW|be932b00-0f8e-4386-ab89-873f7d0274aa|~connect.dll
+Microsoft-Windows-Networking-Correlation|83ed54f0-4d48-4e45-b16e-726ffd1fa4af|~nettrace.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Networking-RealTimeCommunication|1e39b4ce-d1e6-46ce-b65b-5ab05d6cc266|~Windows.Networking.Sockets.PushEnabledApplication.dll
+ /Tracing|16|200|1|c1 l255
+Microsoft-Windows-NetworkManagerTriggerProvider|9b307223-4e4d-4bf5-9be8-995cd8e7420b|~drivers\afd.sys
+Microsoft-Windows-NetworkProfile|fbcfac3f-8459-419f-8e48-1f0b49cdb85e|~netprofmsvc.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-NetworkProfileTriggerProvider|fbcfac3f-8460-419f-8e48-1f0b49cdb85e|~netprofmsvc.dll
+Microsoft-Windows-NetworkProvider|1e9a4978-78c2-441e-8858-75b5d1326bc5|~drivers\mup.sys
+ System|8
+ /Operational|16|111|3|m1048576
+Microsoft-Windows-NetworkProvisioning|93a19ab3-fb2c-46eb-91ef-56b0a318b983|~provcore.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-NetworkSecurity|7b702970-90bc-4584-8b20-c0799086ee5a|~fwpuclnt.dll
+ /Debug|16|300|1
+Microsoft-Windows-NetworkStatus|7868b0d4-1423-4681-afdf-27913575441e|~networkstatus.dll
+ /Analytic|16|200|1
+Microsoft-Windows-NlaSvc|63b530f8-29c9-4880-a5b4-b8179096e7b8|~netprofmsvc.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Ntfs|3ff37a1c-a68d-4d6e-8c9b-f79e8b16c482|~drivers\ntfs.sys||~drivers\ntfs.sys
+ System|8
+ /Operational|16|111|0|m33554432
+ /WHC|17|111|0
+ /Performance|18|201|0
+Microsoft-Windows-Ntfs-UBPM|8e6a5303-a4ce-498f-afdb-e03a8a82b077|~drivers\ntfs.sys||~drivers\ntfs.sys
+ System|8
+Microsoft-Windows-NtfsLog_55c50fdf5927367bb2cdb9215eb219da|55c50fdf-5927-367b-b2cd-b9215eb219da|~ntfsres.dll
+Microsoft-Windows-NtfsLog_59a0d6907e6b318c4810191e0faba54b|59a0d690-7e6b-318c-4810-191e0faba54b|~ntfsres.dll
+Microsoft-Windows-NTLM|ac43300d-5fcc-4800-8e99-1bd3f85f0320|~msv1_0.dll
+ /Operational|16|111|0
+ Microsoft-Windows-Authentication/ProtectedUserFailures-DomainController|17
+ Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController|18
+Microsoft-Windows-ntshrui|676f167f-f72c-446e-a498-eda43319a5e3|~ntshrui.dll
+ Microsoft-Windows-ntshrui|16|200|1
+ Microsoft-Windows-ntshrui-perf|17|200|1
+Microsoft-Windows-NvmeDisk|9799276c-fb04-47e8-845e-36946045c218|~drivers\nvmedisk.sys
+ Microsoft-Windows-Storage-NvmeDisk/Diagnose|16|301|0
+ Microsoft-Windows-Storage-NvmeDisk/Analytic|17|201|0
+ Microsoft-Windows-Storage-NvmeDisk/Operational|18|111|0|m33554432
+Microsoft-Windows-NWiFi|0bd3506a-9030-4f76-9b88-3e8fe1f7cfb6|~drivers\nwifi.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-OcpUpdateAgent|2bef5442-d402-5a72-58e1-cb7e491bf179|~OcpUpdateAgent.dll
+ /Operational|16|111|0
+Microsoft-Windows-OfflineFiles|95353826-4fbe-41d4-9c42-f521c6e86360|~cscsvc.dll
+ System|8
+ /Operational|16|110|1
+ /Analytic|17|202|6
+ /Debug|18|302|6
+ /SyncLog|19|202|6
+Microsoft-Windows-OLE-Perf|84958368-7da7-49a0-b33d-07fabb879626|~ole32.dll
+ Microsoft-Windows-OLE/Clipboard-Performance|16|200|1
+Microsoft-Windows-OLEACC|19d2c934-ee9b-49e5-aaeb-9cce721d2c65|~OLEACCRC.dll
+ /Diagnostic|16|200|1
+ /Debug|18|300|1
+Microsoft-Windows-OneBackup|72561cf0-c85c-4f78-9e8d-cba9093df62d|~OneBackupHandler.dll
+ /Debug|16|110|1
+Microsoft-Windows-OneX|ab0d8ef9-866d-4d39-b83f-453f3b8f6325|~onex.dll
+ /Diagnostic|16|200|1
+ /Operational|17|100|1
+Microsoft-Windows-OOBE-FirstLogonAnim|2d4c0c5e-6704-493a-a44b-f5add4fc9283|~oobe\msoobeFirstLogonAnim.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-OOBE-Machine-Core|ec276cde-2a17-473c-a010-2ff78d5426d2|~oobe\msoobe.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-OOBE-Machine-DUI|f5dbaa02-15d6-4644-a784-7032d508bf64|~oobe\msoobedui.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-OOBE-Machine-Plugins-Wireless|0f352580-e9e2-46c2-8336-6ac66e986416|~oobe\msoobewirelessplugin.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-OobeLdr|75ebc33e-8670-4eb6-b535-3b9d6bb222fd|~oobe\OobeLdr.exe
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-osk|4f768be8-9c69-4bbc-87fc-95291d3f9d0c|~osk.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-OtpCredentialProviderEvt|5cad485a-210f-4c16-80c5-f892de74e28d|~DaOtpCredentialProvider.dll
+ Microsoft-Windows-OtpCredentialProvider/Operational|16|100|1
+Microsoft-Windows-OverlayFilter|46c78e5c-a213-46a8-8a6b-622f6916201d|~drivers\wof.sys
+ System|8
+Microsoft-Windows-P2PIMSvc|2992e9cf-4f99-48f5-a0b6-b99b11cd387d|~pnrpsvc.dll
+Microsoft-Windows-PackageStateRoaming|5b5ab841-7d2e-4a95-bb4f-095cdf66d8f0|~PackageStateRoaming.dll
+ /Operational|16|110|1
+ /Debug|17|300|1
+ /Analytic|18|200|1
+Microsoft-Windows-ParentalControls|01090065-b467-4503-9b28-533766761087|~wpc.dll
+ /Operational|16|110|12
+Microsoft-Windows-Partition|412bdff2-a8c4-470d-8f33-63fe0d8c20e2|~drivers\partmgr.sys
+ /Diagnostic|16|111|0|m16777216
+ /Analytic|17|201|0
+ /Debug|18|301|0|m33554432
+Microsoft-Windows-PCI|1a9443d4-b099-44d6-8eb1-829b9c2fe290|~Microsoft-Windows-System-Events.dll
+ /Diagnostic|16|201|0
+ /Operational|17|111|0
+Microsoft-Windows-PCRPF|5909c524-5e57-5275-803f-ddb7b74c52f2|~pcrpf.dll
+ System|8
+ /PCRPF|16|110|1|r0
+Microsoft-Windows-PDC|a6bf0deb-3659-40ad-9f81-e25af62ce3c7|~Microsoft-Windows-Pdc.dll
+ Microsoft-Windows-Kernel-Pdc/Diagnostic|16|200|1
+Microsoft-Windows-PDFReader|dfa86faa-2c55-4140-bff9-5cc586217a7b|~Windows.Data.Pdf.dll
+ Microsoft-Windows-glcnd/Diagnostic|16|200|1
+ Microsoft-Windows-glcnd/Debug|17|300|1
+ Microsoft-Windows-glcnd/Admin|18|100|1
+Microsoft-Windows-PDH|04d66358-c4a1-419b-8023-23b73902de2c|~pdh.dll
+ Application|9
+Microsoft-Windows-PeerToPeerDrtEventProvider|40ae003c-6f3d-4590-ae1c-0e8be526b50f|~drt.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-PerceptionRuntime|add0de40-32b0-4b58-9d5e-938b2f5c1d1f|%SystemDrive%\windows\system32\Windows.Devices.Perception.dll
+ /Operational|16|110|1
+Microsoft-Windows-PerceptionSensorDataService|85be49ea-38f1-4547-a604-80060202fb27|%SystemDrive%\windows\system32\SensorDataService.exe
+ /Operational|16|110|1
+Microsoft-Windows-PerfCtrs|973143dd-f3c7-4ef5-b156-544ac38c39b6|~perfctrs.dll
+ Application|9
+Microsoft-Windows-PerfDisk|7f9d83de-8abb-457f-98e8-4ad161449ecc|~perfdisk.dll||~perfdisk.dll
+ Application|9
+Microsoft-Windows-Perflib|13b197bd-7cee-4b4e-8dd0-59314ce374ce|~prflbmsg.dll||~prflbmsg.dll
+ Application|9
+ /Operational|16|110|1
+Microsoft-Windows-PerfNet|cab2b8a5-49b9-4eec-b1b0-fac21da05a3b|~perfnet.dll||~perfnet.dll
+ Application|9
+Microsoft-Windows-Performance-Recorder-Control|36b6f488-aad7-48c2-afe3-d4ec2c8b46fa|~windowsperformancerecordercontrol.dll
+Microsoft-Windows-PerfOS|f82fb576-e941-4956-a2c7-a0cf83f6450a|~perfos.dll||~perfos.dll
+ Application|9
+Microsoft-Windows-PerfProc|72d211e1-4c54-4a93-9520-4901681b2271|~perfproc.dll||~perfproc.dll
+ Application|9
+Microsoft-Windows-PersistentMemory-Nvdimm|a7f2235f-be51-51ed-decf-f4498812a9a2|~drivers\nvdimm.sys||~drivers\nvdimm.sys
+ System|8
+ /Analytic|16|201|0
+ /Diagnostic|17|301|0
+ /Operational|18|111|0|m6291456
+Microsoft-Windows-PersistentMemory-PmemDisk|0fa2ee03-1feb-5057-3bb3-eb25521b8482|~drivers\pmem.sys||~drivers\pmem.sys
+ System|8
+ /Analytic|16|201|0
+ /Diagnostic|17|301|0
+ /Operational|18|111|0|m6291456
+Microsoft-Windows-PersistentMemory-ScmBus|c03715ce-ea6f-5b67-4449-da1d1e1afeb8|~drivers\scmbus.sys
+ /Diagnose|16|301|0
+ /Analytic|17|201|0
+ /Operational|18|111|0|m6291456
+ /Certification|19|111|0
+Microsoft-Windows-Photo-Image-Codec|be3a31ea-aa6c-4196-9dcc-9ca13a49e09f|~wmphoto.dll
+ WINDOWS_WMPHOTO_CHANNEL|16|200|1
+Microsoft-Windows-PhotoAcq|76cfa528-b26e-b773-62d0-9588270442a6|%ProgramFiles%\Windows Photo Viewer\PhotoAcq.dll
+ /Analytic|16|201|0
+Microsoft-Windows-PktMon|4d4f80d9-c8bd-4d73-bb5b-19c90402c5ac|~drivers\PktMon.sys
+Microsoft-Windows-PlayToManager|bb311100-2d9f-4cd3-b2d6-f4ea3839c548|~PlayToManager.dll
+ /Analytic|16|201|0
+Microsoft-Windows-PNRPSvc|bbe94f36-f8dc-4c33-8227-81602b7a3d53|~pnrpsvc.dll
+Microsoft-Windows-PortableDeviceStatusProvider|8c63b5a5-b484-4381-892d-edd424582df7|~PortableDeviceStatus.dll
+ /Analytic|16|201|0
+Microsoft-Windows-PortableDeviceSyncProvider|a3e1697b-a12c-46b9-84d1-7ffe73c4b678|~PortableDeviceSyncProvider.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Power-CAD|daba4d32-cc40-4266-bb95-c30344dbc680|~microsoft-windows-power-cad-events.dll
+Microsoft-Windows-Power-Meter-Polling|306c4e0b-e148-543d-315b-c618eb93157c|~umpoext.dll
+ System|8
+ System|8
+ /Diagnostic||200|1
+Microsoft-Windows-Power-Troubleshooter|cdc05e28-c449-49c6-b9d2-88cf761644df|~pots.dll
+ System|8
+Microsoft-Windows-PowerCfg|9f0c4ea8-ec01-4200-a00d-b9701cbea5d8|~powercfg.cpl
+ /Diagnostic|16|200|1
+Microsoft-Windows-PowerCpl|b1f90b27-4551-49d6-b2bd-dfc6453762a6|~powercpl.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-PowerShell|a0c1853b-5c40-4b15-8766-3cf1c58f985a|~WindowsPowerShell\v1.0\PSEvents.dll
+ /Operational|16|100|1|m15728640 r0
+ /Analytic|17|200|1|m1048985600 r4294967295 b64
+ /Debug|18|300|1|m1048985600 r4294967295 b64
+ /Admin|19|010|1|m1048985600 r4294967295
+Microsoft-Windows-PowerShell-DesiredStateConfiguration-FileDownloadManager|aaf67066-0bf8-469f-ab76-275590c434ee|~dsc\PSDSCFileDownloadManagerEvents.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-PrimaryNetworkIcon|8ce93926-bdae-4409-9155-2fe4799ef4d3|~pnidui.dll
+ /Performance|16|300|1
+ Microsoft-Windows-NetworkLocationWizard/Operational|17|110|1
+Microsoft-Windows-PrintBRM|cf3f502e-b40d-4071-996f-00981edf938e|~spool\tools\printbrmengine.exe
+ /Admin|16|010|1
+Microsoft-Windows-PrintService|747ef6fd-e535-4d16-b510-42c90f6873a1|~ntprint.dll
+ /Admin|16|010|1
+ /Operational|17|100|1
+ /Debug|18|300|1
+Microsoft-Windows-PrintService-USBMon|7f812073-b28d-4afc-9ced-b8010f914ef6|~USBMon.dll
+ /Debug|16|300|1
+Microsoft-Windows-Privacy-Auditing|d67fbb76-d18a-5ae3-24a3-8c1db52d6c62|~CapabilityAccessManager.dll||~CapabilityAccessManager.dll
+ /Operational|16|110|19|m104857600 r4294967295
+Microsoft-Windows-Privacy-Auditing-Activity-History-Privacy-Settings|63dd5dfb-2488-5e1f-7895-d49ff5bc7125|~Windows.Data.Activities.dll||~Windows.Data.Activities.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-CPSS|15f4cd44-ca53-5422-db17-4e76821b5a69|~CorePrivacySettingsStore.dll||~CorePrivacySettingsStore.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-DiagnosticData|d3610dca-4501-5a5d-21a7-30ca91130711|~diagtrack.dll||~diagtrack.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-ImproveInkingAndTyping|34b02aa4-be24-55e0-4eb1-d29469a2d79c|~MTFFuzzyDS.dll||~MTFFuzzyDS.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-OneSettingsClient|23f0f2c7-c77c-51ee-0ac1-5ac7796a85df|~OneSettingsClient.dll||~OneSettingsClient.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-PermissiveLearningMode|811a1ddb-2e69-5f25-adc0-4b186170e760|~CapabilityAccessManager.dll||~CapabilityAccessManager.dll
+ /Operational|16|100|1
+Microsoft-Windows-Privacy-Auditing-PersonalInkingAndTyping|aa018a01-3747-532b-94ec-5d87dc3a5085|~MTFFuzzyDS.dll||~MTFFuzzyDS.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-Privacy-Auditing-TailoredExperiences|1bd672b8-445e-53fc-35ef-09f53672c385|~diagtrack.dll||~diagtrack.dll
+ Microsoft-Windows-Privacy-Auditing/Operational|16
+Microsoft-Windows-ProcessExitMonitor|fd771d53-8492-4057-8e35-8c02813af49b|~werfault.exe
+ Application|9
+Microsoft-Windows-Processor-Aggregator|cba16cf2-2fab-49f8-89ae-894e718649e7|~microsoft-windows-processor-aggregator-events.dll
+Microsoft-Windows-ProcessStateManager|d49918cf-9489-4bf1-9d7b-014d864cf71f|~psmsrv.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Program-Compatibility-Assistant|4cb314df-c11f-47d7-9c04-65fb0051561b|~pcaevts.dll||~pcaevts.dll
+ /Analytic|16|101|0
+ Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant|17
+ Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant/Analytic|18
+ /CompatAfterUpgrade|19|111|0
+Microsoft-Windows-Provisioning-Diagnostics-Provider|ed8b9bd3-f66e-4ff2-b86b-75c7925f72a9|~provdiagnostics.dll
+ /Admin|16|010|1
+ /AutoPilot|17|010|1
+ /Debug|18|300|1
+ /ManagementService|19|010|1
+Microsoft-Windows-Proximity-Common|28058203-d394-4afc-b2a6-2f9155a3bb95|~ProximityCommon.dll
+ /Informational|16|300|1
+ /Performance|17|200|1
+ /Diagnostic|18|100|1
+Microsoft-Windows-Push-To-Install-Service|3a718a68-6974-4075-abd3-e8243caef398|~PushToInstall.dll
+ Microsoft-Windows-Store/Operational|16
+Microsoft-Windows-PushNotifications-Developer|5cad3597-5fec-4c62-9ce1-9d7abc723d3a|~wpnapps.dll
+ Microsoft-Windows-PushNotification-Developer/Debug|16|300|1
+Microsoft-Windows-PushNotifications-InProc|815a1f4a-3f8d-4b37-9b31-5142f9d724a5|~wpninprc.dll
+ Microsoft-Windows-PushNotification-InProc/Debug|16|300|1
+Microsoft-Windows-PushNotifications-Platform|88cd9180-4491-4640-b571-e3bee2527943|~wpncore.dll
+ Microsoft-Windows-PushNotification-Platform/Operational|16|110|1
+ Microsoft-Windows-PushNotification-Platform/Debug|17|300|1
+ Microsoft-Windows-PushNotification-Platform/Admin|18|010|1
+Microsoft-Windows-QoS-Pacer|914ed502-b70d-4add-b758-95692854f8a3|~drivers\pacer.sys
+ /Diagnostic|16|201|0|l255
+Microsoft-Windows-QoS-qWAVE|6ba132c4-da49-415b-a7f4-31870dc9fe25|~qwave.dll
+ /Debug|16|302|1
+Microsoft-Windows-RadioManager|92061e3d-21cd-45bc-a3df-0e8ae5e8580a|~rmapi.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Ras-AgileVpn|b5325cd6-438e-4ec1-aa46-14f46f2570e4|~drivers\agilevpn.sys
+ Microsoft-Windows-RasAgileVpn/Debug|16|300|1|l255
+ Microsoft-Windows-RasAgileVpn/Operational|17|100|1
+Microsoft-Windows-Ras-NdisWanPacketCapture|d84521f7-2235-4237-a7c0-14e3a9676286|~drivers\ndiswan.sys
+ /Diagnostic|16|201|0|l255
+Microsoft-Windows-RasServer|29d13147-1c2e-48ec-9994-e29dfe496eb3|~rtm.dll
+Microsoft-Windows-RasSstp|6c260f2c-049a-43d8-bf4d-d350a4e6611a|~sstpsvc.dll
+Microsoft-Windows-Rdp-Graphics-RdpAvenc|ec7b8a8b-1432-58b3-6025-be73d4ea28ed|~RdpAvenc.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1
+Microsoft-Windows-Rdp-Graphics-RdpLite|54de4fb6-64d0-5710-3c14-13e4456119ce|~RdpLite.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1
+Microsoft-Windows-ReadyBoost|e6307a09-292c-497e-aad6-498f68e2b619|~sysmain.dll
+ /Operational|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-ReadyBoostDriver|2a274310-42d5-4019-b816-e4b8c7abe95c|~drivers\rdyboost.sys
+ /Analytic|16|200|1
+ /Operational|17|111|0
+Microsoft-Windows-ReFS|cd9c6198-bf73-4106-803b-c17d26559018|~drivers\refs.sys||~drivers\refs.sys
+ System|8
+ /Operational|16|111|0|m33554432
+Microsoft-Windows-ReFS-v1|059f0f37-910e-4ff0-a7ee-ae8d49dd319b|~drivers\refsv1.sys||~drivers\refsv1.sys
+ System|8
+Microsoft-Windows-ReFsDedupSvc|596cb176-fb71-587a-8ffb-f5cf15ee1e36|~ReFsDedupSvc.Exe|~ReFsDedupSvc.exe|~ReFsDedupSvc.Exe
+ /Operational|16|110|1|m33554432
+Microsoft-Windows-Registry-SQM-Provider|017ba13c-9a55-4f1f-8200-323055aac810|~drivers\tcpipreg.sys
+Microsoft-Windows-RemoteApp and Desktop Connections|1b8b402d-78dc-46fb-bf71-46e64aedf165|~TSWorkspace.dll||~TSWorkspace.dll
+ Application|9
+ /Admin|16|010|1
+ /Operational|17|110|1
+Microsoft-Windows-RemoteAssistance|5b0a651a-8807-45cc-9656-7579815b6af0|~msra.exe
+ /Operational|16|110|1
+ /Admin|17|010|1
+ /Tracing|18|200|1
+ Application|9
+Microsoft-Windows-RemoteDesktopServices-RdpCoreTS|1139c61b-b549-4251-8ed3-27250a1edec8|~RdpCoreTS.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Debug|18|300|1
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-Manager|10d520e2-205c-4c22-b25c-ac7a779c55b2|~rdvgm.exe
+ /Admin|16|010|1
+ /Operational|17|110|1
+ /Counters|18|200|1
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-SessionLicensing|10ab3154-c36a-4f24-9d91-ffb5bcd331ef|~LSClientService.dll
+ RemoteDesktopServices-RemoteFX-SessionLicensing-Admin|16|010|1
+ RemoteDesktopServices-RemoteFX-SessionLicensing-Operational|17|110|1
+ RemoteDesktopServices-RemoteFX-SessionLicensing-Debug|18|310|1
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-Synth3dvsc|3903d5b9-988d-4c31-9ccd-4022f96703f0|~Drivers\Synth3dVsc.sys
+ /Admin|16|011|0
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-Synth3dvsp|289db023-6864-4cbf-bd25-4809e8213cd5|~Drivers\Synth3dVsp.sys
+ /Admin|16|011|0
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-VM-Kernel-Mode-Transport|7eb5f4cf-a4f6-4e92-aa8f-a8e7ef937745|~drivers\RfxVmt.sys
+ /Debug|16|300|1
+Microsoft-Windows-RemoteDesktopServices-RemoteFX-VM-User-Mode-Transport|741c6be3-f74b-4e4d-88e7-5ce3a35faeb3|~RfxVmt.dll
+ /Debug|16|300|1
+Microsoft-Windows-RemoteDesktopServices-SessionServices|f1394de0-32c7-4a76-a6de-b245e48f4615|~Rdpclip.exe
+ /Operational|16|110|1
+Microsoft-Windows-Remotefs-Rdbss|1a870028-f191-4699-8473-6fcd299eab77|~drivers\rdbss.sys
+ /Diagnostic|16|200|1|b65536
+ /Operational|17|100|1
+Microsoft-Windows-ResetEng|a4445c76-ed85-c8a3-02c1-532a38614a9e|~ResetEngine.dll
+ System|8
+Microsoft-Windows-ResetEng-Trace|7fa514b5-a023-4b62-a6ab-2946a483e065|~ResetEngine.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Resource-Exhaustion-Detector|9988748e-c2e8-4054-85f6-0c3e1cad2470|~radardt.dll
+ System|8
+ /Operational|16|111|0
+Microsoft-Windows-Resource-Exhaustion-Resolver|91f5fb12-fdea-4095-85d5-614b495cd9de|~radarrs.dll
+ /Operational|16|110|1
+Microsoft-Windows-ResourcePublication|74c2135f-cc76-45c3-879a-ef3bb1eeaf86|~fdrespub.dll||~fdrespub.dll
+ System|8
+ /Tracing|16|200|1
+Microsoft-Windows-RestartManager|0888e5ef-9b98-4695-979d-e92ce4247224|~RstrtMgr.dll
+ Application|9
+ /Operational|16|110|1|m1000000 r0
+Microsoft-Windows-RetailDemo|d3f29eda-805d-428a-9902-b259b937f84b|~RDXService.dll
+ /Admin|16|010|1|m524288
+ /Operational|17|110|1
+Microsoft-Windows-RPC|6ad52b32-d609-4be9-ae07-ce8dae937e39|~rpcrt4.dll
+ /EEInfo|16|201|0
+ /Debug|17|301|0
+Microsoft-Windows-RPC-Audit|3c578d57-f85a-5fc9-dea0-8c663ccff942|~rpcrt4.dll
+Microsoft-Windows-RPC-Events|f4aed7c7-a898-4627-b053-44a7caa12fcd|~rpcrt4.dll
+ Application|9
+Microsoft-Windows-RPC-FirewallManager|f997cd11-0fc9-4ab4-acba-bc742a4c0dd3|~RpcEpMap.dll
+Microsoft-Windows-RPC-Proxy-LBS|272a979b-34b5-48ec-94f5-7225a59c85a0|~rpchttp.dll
+ Microsoft-Windows-RPC-Proxy/Debug|16|301|0
+Microsoft-Windows-RPCSS|d8975f88-7ddb-4ed0-91bf-3adf48c48e0c|~RpcEpMap.dll
+ EndpointMapper|16|301|0
+Microsoft-Windows-RRAS|24989972-0967-4e21-a926-93854033638e|~rtutils.dll
+ /Debug|16|300|1|l255
+ /Operational|17|100|1
+Microsoft-Windows-RTWorkQueue-Extended|83faaa86-63c8-4dd8-a2da-fbadddfc0655|~rtworkq.dll
+ RTWorkQueueExtended|16|200|1
+Microsoft-Windows-RTWorkQueue-Threading|e18d0fc9-9515-4232-98e4-89e456d8551b|~rtworkq.dll
+ RTWorkQueueTheading|16|200|1
+Microsoft-Windows-Runtime-Graphics|fa5cf675-72eb-49e2-b447-de5552faff1c|~Windows.Graphics.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Runtime-Media|8f0db3a8-299b-4d64-a4ed-907b409d4584|~Windows.Media.dll
+ Microsoft-Windows-Runtime-Windows-Media/WinRTCaptureEngine|16|200|1
+ Microsoft-Windows-Runtime-Windows-Media/WinRTTranscode|17|200|1
+ Microsoft-Windows-Runtime-Windows-Media/WinRTMediaStreamSource|18|200|1
+ Microsoft-Windows-Runtime-Windows-Media/WinRTAdaptiveMediaSource|19|200|1
+Microsoft-Windows-Runtime-Networking|6eb875eb-8f4a-4800-a00b-e484c97d7561|~Windows.Networking.dll
+ /Tracing|16|200|1|c1
+Microsoft-Windows-Runtime-Networking-BackgroundTransfer|b9d5b35d-bbb8-4625-9450-f71a5d414f4f|~Windows.Networking.BackgroundTransfer.dll
+ /Tracing|16|200|1|c1
+Microsoft-Windows-Runtime-Web-Http|41877cb4-11fc-4188-b590-712c143c881d|~Windows.Web.Http.dll
+ /Tracing|16|200|1|b64
+Microsoft-Windows-Runtime-WebAPI|6bd96334-dc49-441a-b9c4-41425ba628d8|~windows.web.dll
+ /Tracing|16|200|1|b64
+Microsoft-Windows-SAMLIB|80dd5d4d-edc5-50f4-bf8e-df008b752dd6|~samlib.dll
+ /Debug|16|301|20
+Microsoft-Windows-Schannel-Events|91cc1150-71aa-47e2-ae18-c96e61736b6f|~schannel.dll
+ /Perf|16|200|1
+Microsoft-Windows-SCPNP|9f650c63-9409-453c-a652-83d7185a2e83|~certprop.dll
+ System|8
+Microsoft-Windows-Sdbus|fe28004e-b08f-4407-92b3-bad3a2c51708|~drivers\sdbus.sys
+ /Analytic|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-Sdstor|afe654eb-0a83-4eb4-948f-d4510ec39c30|~drivers\sdstor.sys
+ /Analytic|16|200|1
+Microsoft-Windows-Search|ca4e628d-8567-4896-ab6b-835b221f373f|~tquery.dll
+ Application|9
+Microsoft-Windows-Search-Core|49c2c27c-fe2d-40bf-8c4e-c3fb518037e7|~SearchIndexer.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-Search-ProfileNotify|fc6f77dd-769a-470e-bcf9-1b6555a118be|~wsepno.dll
+Microsoft-Windows-Search-ProtocolHandlers|dab065a9-620f-45ba-b5d6-d6bb8efedee9|~SearchIndexer.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-SEC|16c6501a-ff2d-46ea-868d-8f96cb0cb52d|~Drivers\mssecflt.sys
+Microsoft-Windows-SEC-WFP|62834e12-795f-5ab2-b404-8d6d870dbbeb|~Drivers\mssecwfp.sys
+Microsoft-Windows-Security-Adminless|ea216962-877b-5b73-f7c5-8aef5375959e|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Security-Audit-Configuration-Client|08466062-aed4-4834-8b04-cddb414504e5|~auditcse.dll
+ /Operational|16|110|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-Security-Auditing|54849625-5478-4994-a5ba-3e3b0328c30d|~adtschema.dll||~msobjs.dll
+ Security|10
+Microsoft-Windows-Security-EnterpriseData-FileRevocationManager|2cd58181-0bb6-463e-828a-056ff837f966|~efswrt.dll
+ /Operational|16|110|1
+ Application|9
+Microsoft-Windows-Security-ExchangeActiveSyncProvisioning|9249d0d0-f034-402f-a29b-92fa8853d9f3|~easwrt.dll
+ /Performance|16|200|1
+ /Operational|17|100|1
+Microsoft-Windows-Security-IdentityListener|3c6c422b-019b-4f48-b67b-f79a3fa8b4ed|~IdListen.dll
+ /Operational|16|100|1
+Microsoft-Windows-Security-IdentityStore|00b7e1df-b469-4c69-9c41-53a6576e3dad|~idstore.dll
+ /Performance|16|200|1
+Microsoft-Windows-Security-Isolation-BrokeringFileSystem|cd8b60a0-2a19-5eb9-564f-6154e2d987f4|~drivers\bfs.sys
+ /Operational|16|111|3|m1048576
+Microsoft-Windows-Security-Kerberos|98e6cfcb-ee0a-41e0-a57b-622d4e1b30b1|~kerberos.dll
+ Microsoft-Windows-Kerberos/Operational|16|101|0
+Microsoft-Windows-Security-LessPrivilegedAppContainer|45eec9e5-4a1b-5446-7ad8-a4ab1313c437|~Microsoft-Windows-System-Events.dll
+ /Operational|16|111|0
+Microsoft-Windows-Security-Mitigations|fae10392-f0af-4ac0-b8ff-9f4d920c3cdf|~Microsoft-Windows-System-Events.dll
+ /KernelMode|16|111|0
+ /UserMode|17|110|1
+Microsoft-Windows-Security-Netlogon|e5ba83f6-07d0-46b1-8bc7-7e669a1d31dc|~netlogon.dll
+ Microsoft-Windows-NTLM/Operational|16
+ /Operational|17|111|0
+Microsoft-Windows-Security-SPP|e23b33b0-c8c9-472c-a5f9-f2bdfea0f156|~sppsvc.exe
+ Application|9
+ /Perf|16|200|1
+Microsoft-Windows-Security-SPP-UX|6bdadc96-673e-468c-9f5b-f382f95b2832|~slui.exe
+ /Analytic|16|200|1
+Microsoft-Windows-Security-SPP-UX-GC|bbbdd6a3-f35e-449b-a471-4d830c8eda1f|~sppcommdlg.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Security-SPP-UX-GenuineCenter-Logging|fb829150-cd7d-44c3-af5b-711a3c31cedc|~sppcommdlg.dll
+ /Operational|16|110|1
+Microsoft-Windows-Security-SPP-UX-Notifications|c4efc9bb-2570-4821-8923-1bad317d2d4b|~slui.exe
+ /ActionCenter|16|110|1
+Microsoft-Windows-Security-UserConsentVerifier|40783728-8921-45d0-b231-919037b4b4fd|~Windows.Security.Credentials.UI.UserConsentVerifier.dll
+ /Audit|16|111|0
+Microsoft-Windows-Security-Vault|e6c92fb8-89d7-4d1f-be46-d56e59804783|~vaultcli.dll
+ /Performance|16|200|1
+Microsoft-Windows-SecurityMitigationsBroker|ea8cd8a5-78ff-4418-b292-aadc6a7181df|~Windows.Internal.SecurityMitigationsBroker.dll
+ /Perf|16|200|1
+ /Operational|17|110|1
+ /Admin|18|000|1
+Microsoft-Windows-SendTo|35642cf5-da5e-410b-9d9c-a45f3638042b|~sendmail.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Sens|be69781c-b63b-41a1-8e24-a4fc7b3fc498|~sens.dll
+ /Debug|16|301|0|l15 k4294967295 ga0ca1d82-539d-4fb0-944b-1620c6e86231
+Microsoft-Windows-SENSE|fae96d09-ade1-5223-0098-af7b67348531|%ProgramFiles%\Windows Defender Advanced Threat Protection\MsSense.exe
+ /Operational|16|110|1
+Microsoft-Windows-SenseIR|b6d775ef-1436-4fe6-bad3-9e436319e218|%ProgramFiles%\Windows Defender Advanced Threat Protection\SenseIR.exe
+ /Operational|16|110|1
+Microsoft-Windows-Sensors|d8900e18-36cb-4548-966f-13f068d1f78e|~SensorPerformanceEvents.dll
+ /Performance|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-Sensors-Core|751c292b-23e6-58cf-1fd4-38f8512c66c2|~SensorsUtilsV2.dll
+Microsoft-Windows-Sensors-Core-Performance|9e051eaa-7fee-4f9f-8897-d86f3692e8af|~SensorsUtilsV2.dll
+Microsoft-Windows-Serial-ClassExtension|47bc9477-a8ba-452e-b951-4f2ed3593cf9|~drivers\SerCx.sys
+ /Analytic|16|201|0
+ System|8
+Microsoft-Windows-Serial-ClassExtension-V2|eee173ef-7ed2-45de-9877-01c70a852fbd|~drivers\SerCx2.sys
+ System|8
+ /Analytic|16|201|0
+Microsoft-Windows-ServiceReportingApi|606a6a38-70ec-4309-b3a3-82ff86f73329|~osbaseln.dll
+ /Debug|16|101|0
+Microsoft-Windows-Services|0063715b-eeda-4007-9429-ad526f62696e|~services.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-Services-Svchost|06184c97-5201-480e-92af-3a3626c5b140|~services.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-ServiceTriggerPerfEventProvider|6545939f-3398-411a-88b7-6a8914b8cec7|~RpcEpMap.dll
+Microsoft-Windows-Servicing|bd12f3b8-fc40-4a61-a307-b7a013a069c1|^servicing\cbsmsg.dll
+ Setup|16
+ /Debug|17|301|0
+Microsoft-Windows-SettingSync|83d6e83b-900b-48a3-9835-57656b6f6474|~SettingSyncCore.dll
+ /Operational|16|110|1
+ /Debug|17|110|1
+ /Analytic|18|200|1
+ /VerboseDebug|19|200|1
+Microsoft-Windows-SettingSync-Azure|9f973c1d-d056-4e38-84a5-7be81cdd6ab6|~AzureSettingSyncProvider.dll
+ /Operational|16|110|1
+ /Debug|17|110|1
+Microsoft-Windows-SettingSync-Desktop|579402a2-883c-45d8-b70a-9bc856407751|~SettingSync.dll
+ Microsoft-Windows-SettingSync/Operational|16
+ Microsoft-Windows-SettingSync/Debug|17
+ Microsoft-Windows-SettingSync/Analytic|18
+Microsoft-Windows-SettingSync-OneDrive|f43c3c35-22e2-53eb-f169-07594054779e|~OneDriveSettingSyncProvider.dll
+ /Operational|16|110|1
+ /Debug|17|110|1
+ /Analytic|18|200|1
+Microsoft-Windows-Setup|75ebc33e-997f-49cf-b49f-ecc50184b75d|~oobe\winsetup.dll
+ /Analytic|16|200|1
+ Setup|17
+ System|8
+Microsoft-Windows-SetupCl|75ebc33e-d017-4d0f-93ab-0b4f86579164|~setupcl.dll
+ /Analytic|16|200|1
+Microsoft-Windows-SetupPlatform|530fb9b9-c515-4472-9313-fb346f9255e3|~setupetw.dll
+ /Analytic|16|200|1
+ Setup|17
+ System|8
+Microsoft-Windows-SetupQueue|a615acb9-d5a4-4738-b561-1df301d207f8|~setupetw.dll
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-SetupUGC|75ebc33e-0870-49e5-bdce-9d7028279489|~SetupUGC.exe
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-SharedAccess_NAT|a6f32731-9a38-4159-a220-3d9b7fc5fe5d|~ipnathlp.dll
+Microsoft-Windows-ShareMedia-ControlPanel|02012a8a-adf5-4fab-92cb-ccb7bb3e689a|~sharemediacpl.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Shell-AppWizCpl|08d945eb-c8bd-44aa-994f-86079d8dce35|~appwiz.cpl
+ /Diagnostic|16|200|1
+Microsoft-Windows-Shell-AuthUI|63d2bb1d-e39a-41b8-9a3d-52dd06677588|~credprovhost.dll
+ Microsoft-Windows-Authentication User Interface/Operational|16|110|1
+ Microsoft-Windows-Shell-AuthUI-CredUI/Diagnostic|17|200|1
+ Microsoft-Windows-Shell-AuthUI-Logon/Diagnostic|18|200|1
+ Microsoft-Windows-Shell-AuthUI-Common/Diagnostic|19|200|1
+ Microsoft-Windows-Shell-AuthUI-Shutdown/Diagnostic|20|200|1
+ Microsoft-Windows-Shell-AuthUI-CredentialProviderUser/Diagnostic|21|200|1
+ Microsoft-Windows-Shell-AuthUI-BootAnim/Diagnostic|22|200|1
+ Microsoft-Windows-Shell-AuthUI-LogonUI/Diagnostic|23|200|1
+Microsoft-Windows-Shell-ConnectedAccountState|6df57621-e7e4-410f-a7e9-e43eeb61b11f|~ConnectedAccountState.dll
+ /ActionCenter|16|110|1
+Microsoft-Windows-Shell-Core|30336ed4-e327-447c-9de0-51b652c86108|~shsvcs.dll
+ /Diagnostic|16|200|1
+ /ActionCenter|17|110|1
+ /Operational|18|110|1
+ /AppDefaults|19|110|1
+ /LogonTasksChannel|20|110|1
+Microsoft-Windows-Shell-DefaultPrograms|65d99466-7a8e-489c-b8e1-962bc945031e|~sud.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Shell-LaunchDelivery|cbad9d01-8b80-5a24-d036-ed2a144f09b8|~windows.storage.dll
+ /Operational|16|110|1
+Microsoft-Windows-Shell-LockScreenContent|a3c0d58a-9fe5-4f24-a2ce-e16de8baa0d2|~LockScreenContent.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Shell-OpenWith|11bd2a68-77ff-4991-9658-f451f2eb6ce1|~OpenWith.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-Shell-Shwebsvc|f61cefc0-aa2e-11da-a746-0800200c9a66|~shwebsvc.dll
+ Microsoft-Windows-Shell-Shwebsvc|16|200|1
+Microsoft-Windows-Shell-ZipFolder|1f84007d-19ce-4b15-9e81-8a3dd8eb9ecb|~zipfldr.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-ShellCommon-StartLayoutPopulation|97ca8142-10b1-4baa-9fbb-70a7d11231c3|~Windows.Shell.StartLayoutPopulationEvents.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-Shsvcs|059c3e04-5535-4929-85e1-93030e78f47b|~shsvcs.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-SleepStudy|d37687e7-8bf0-4d11-b589-a7abe080756a|~microsoft-windows-sleepstudy-events.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-SmartCard-Audit|09ac07b9-6ac9-43bc-a50f-58419a797c69|~WinSCard.dll
+ /Authentication|16|110|1
+Microsoft-Windows-SmartCard-DeviceEnum|aaeac398-3028-487c-9586-44eacad03637|~ScDeviceEnum.dll
+ /Operational|16|110|1
+Microsoft-Windows-Smartcard-Server|4fcbf664-a33a-4652-b436-9d558983d955|~scardsvr.dll
+Microsoft-Windows-SmartCard-TPM-VCard-Module|125f2cf1-2768-4d33-976e-527137d080f8|~tpmvsc.dll
+ /Admin|16|011|0
+ /Operational|17|111|0
+Microsoft-Windows-Smartcard-Trigger|aedd909f-41c6-401a-9e41-dfc33006af5d|~scardsvr.dll
+Microsoft-Windows-SmartScreen|3cb2a168-fe34-4a4e-bdad-dcf422f34473|~smartscreen.exe
+ /Debug|16|100|1
+Microsoft-Windows-SMBClient|988c59c5-0a1c-45b6-a555-0c62276e327d|~drivers\mrxsmb.sys
+ /HelperClassDiagnostic|16|200|1
+ /ObjectStateDiagnostic|17|300|1|m536870912 r0 b65536 c1
+ /Operational|18|111|3|m8388608
+ /Analytic|19|202|6
+ /Diagnostic|20|202|3
+ /Connectivity|21|111|3|m8388608
+ /Security|22|111|3|m8388608
+ /Audit|23|111|3|m8388608
+Microsoft-Windows-SMBDirect|db66ea65-b7bb-4ca9-8748-334cb5c32400|~drivers\smbdirect.sys
+ /Operational|16|111|0|m8388608
+ /Connectivity|17|111|0|m8388608
+ /Netmon|18|201|0|m104857600 r0 b65536 c1 l255
+ /Admin||011|0
+ /Debug||301|0|m104857600 r0 b65536 c1 l4
+Microsoft-Windows-SMBServer|d48ce617-33a2-4bc3-a5c7-11aa4f29619e|~drivers\srv2.sys
+ /Performance|16|202|6
+ /Analytic|17|202|6
+ /Operational|18|111|3|m8388608
+ /Diagnostic|19|201|0
+ /Security|20|111|3|m8388608
+ /Connectivity|21|111|3|m8388608
+ /Audit|22|111|3|m8388608
+Microsoft-Windows-SMBWitnessClient|32254f6c-aa33-46f0-a5e3-1cbcc74bf683|~wkssvc.dll
+ /Admin|16|010|1
+ /Informational|17|110|1
+Microsoft-Windows-SmbWmiProvider|50b9e206-9d55-4092-92e8-f157a8235799|~SmbWmiv2.dll
+ SmbWmiAnalytic|16|200|1
+Microsoft-Windows-SoftwareRestrictionPolicies|7d29d58a-931a-40ac-8743-48c733045548|~Microsoft-Windows-System-Events.dll
+ Application|9
+Microsoft-Windows-SPB-ClassExtension|72cd9ff7-4af8-4b89-aede-5f26fda13567|~drivers\SpbCx.sys
+ /Analytic|16|201|0
+ System|8
+Microsoft-Windows-SPB-HIDI2C|991f8fe6-249d-44d6-b93d-5a3060c1dedb|~drivers\hidi2c.sys
+ /Analytic|16|201|0
+ System|8
+Microsoft-Windows-Speech-TTS|74dcc47a-846e-4c98-9e2c-80043ed82b15|~Speech\Engines\TTS\MSTTSEngine.dll
+ Microsoft-Windows-TTS/Diagnostic|16|200|1
+Microsoft-Windows-Speech-UserExperience|13480a22-d79f-4334-9d32-aa239398ad3c|~Speech\SpeechUX\SpeechUX.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Spell-Checking|d0e22efc-ac66-4b25-a72d-382736b5e940|~MsSpellCheckingFacility.dll
+ /Analytic|16|200|1
+ System|8
+ Application|9
+Microsoft-Windows-SpellChecker|b2fcd41f-9a40-4150-8c92-b224b7d8c8aa|~MsSpellCheckingFacility.dll
+ /Analytic|16|200|1
+ System|8
+ Application|9
+Microsoft-Windows-Spellchecking-Host|1bda2ab1-bbc1-4acb-a849-c0ef2b249672|~MsSpellCheckingHost.exe
+ /Analytic|16|200|1
+ Application|9
+Microsoft-Windows-SruMon|c8dbf506-e3d3-4822-930d-84c557eb6247|~srumapi.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-SrumTelemetry|48d445a8-2f64-4d49-b093-a5774d8dc531|~energyprov.dll
+ Microsoft-Windows-SrumTelemetry|16|200|1
+Microsoft-Windows-StartNameRes|277c9237-51d8-5c1c-b089-f02c683e5ba7|~drivers\afd.sys
+Microsoft-Windows-StartupRepair|c914f0df-835a-4a22-8c70-732c9a80c634|~reagent.dll
+ System|8
+Microsoft-Windows-StateRepository|89592015-d996-4636-8f61-066b5d4dd739|~Windows.StateRepository.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1|m5242880
+ /Debug|18|300|1
+ /Restricted|19|111|3
+Microsoft-Windows-stobject|86133982-63d7-4741-928e-ef1349b80219|~stobject.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Storage-Tiering|4a104570-ec6d-4560-a40f-858fa955e84f|~TieringEngineService.exe
+ /Admin|16|010|1
+Microsoft-Windows-Storage-Tiering-IoHeat|990c55fc-2662-47f6-b7d7-eb3c027cb13f|~microsoft-windows-storage-tiering-events.dll
+ /Heat|16|200|1
+Microsoft-Windows-StorageManagement|7e58e69a-e361-4f06-b880-ad2f4b64c944|storagewmi.dll
+ /Operational|16|110|1|m33554432 r0
+ /Debug|17|300|1|m10485760 r0
+Microsoft-Windows-StorageManagement-PartUtil|93db76c2-63ab-5de1-88b3-c068686675b8|mispace.dll
+ /Operational|16|111|0
+Microsoft-Windows-StorageManagement-WSP-FS|435f8e4b-8cc4-430e-9796-28cae4976576|~wsp_fs.dll
+ Microsoft-Windows-StorageManagement/Debug|16
+Microsoft-Windows-StorageManagement-WSP-Health|b1f01d1a-ae3a-4940-81ee-ddccbad380ef|~wsp_health.dll
+ Microsoft-Windows-StorageManagement/Debug|16
+Microsoft-Windows-StorageManagement-WSP-Host|595f33ea-d4af-4f4d-b4dd-9dacdd17fc6e|smphost.dll
+ Microsoft-Windows-StorageManagement/Operational|16
+ Microsoft-Windows-StorageManagement/Debug|17
+Microsoft-Windows-StorageManagement-WSP-Spaces|88c09888-118d-48fc-8863-e1c6d39ca4df|mispace.dll
+ Microsoft-Windows-StorageManagement/Operational|16
+Microsoft-Windows-StorageSettings|e934e6dd-62be-55d8-1cc8-416d0039498b|~SettingsHandlers_StorageSense.dll
+ /Diagnostic|16|110|1|m67108864
+Microsoft-Windows-StorageSpaces-Api|bcf0c6a7-6130-5208-f27d-fa77a91f12df|~drivers\spaceport.sys
+ /Operational|16|111|0
+Microsoft-Windows-StorageSpaces-Driver|595f7f52-c90a-4026-a125-8eb5e083f15e|~drivers\spaceport.sys
+ /Operational|16|111|0
+ /Diagnostic|17|111|0|m16777216
+ /Performance|18|201|0
+ /Verbose|19|201|0
+Microsoft-Windows-StorageSpaces-ManagementAgent|aa4c798d-d91b-4b07-a013-787f5803d6fc|~SpaceAgent.exe|~spaceagent.exe
+ /WHC|16|110|1
+Microsoft-Windows-StorageSpaces-Parser|5bcf2a5c-2e90-5a03-aa4e-2e459bae21b4|~drivers\spaceparser.sys
+ /Operational|16|111|0
+ /Diagnostic|17|111|0|m16777216
+Microsoft-Windows-StorageSpaces-SpaceManager|69c8ca7e-1adf-472b-ba4c-a0485986b9f6|~spaceman.exe
+ /Operational|16|110|1
+ /Diagnostic|17|110|1|m16777216
+Microsoft-Windows-StorageVolume|c8127b86-e611-5638-63f4-ae37539084d2|~drivers\volmgr.sys
+ /Operational|16|111|0
+ /Diagnostic|17|111|0|m16777216
+Microsoft-Windows-StorDiag|f5d05b38-80a6-4653-825d-c414e4ab3c68|~drivers\classpnp.sys
+ /Operational|16|200|1
+ Microsoft-Windows-Storage-ClassPnP/Diagnose|17|301|0
+ Microsoft-Windows-Storage-ClassPnP/Debug|18|301|0
+ Microsoft-Windows-Storage-ClassPnP/Analytic|19|201|0
+ Microsoft-Windows-Storage-ClassPnP/Operational|20|111|0|m6291456
+ Microsoft-Windows-Storage-ClassPnP/Admin|21|001|0
+Microsoft-Windows-Store|9c2a37f3-e5fd-5cae-bcd1-43dafeee1ff0|~LicenseManager.dll
+ /Operational|16|110|21|m20000000
+Microsoft-Windows-StorPort|c4636a1e-7986-4646-bf10-7bc3b4a76e8e|~drivers\storport.sys
+ /Operational|16|200|10
+ Microsoft-Windows-Storage-Storport/Diagnose|17|301|10|m33554432 r0
+ Microsoft-Windows-Storage-Storport/Debug|18|301|0
+ Microsoft-Windows-Storage-Storport/Analytic|19|201|10
+ Microsoft-Windows-Storage-Storport/Operational|20|111|10|m33554432
+ Microsoft-Windows-Storage-Storport/Admin|21|001|0
+ Microsoft-Windows-Storage-Storport/Health|22|111|10|m6291456
+Microsoft-Windows-Storsvc|a963a23c-0058-521d-71ec-a1cce6173f21|~storsvc.dll
+ /Diagnostic|16|111|0|m16777216
+Microsoft-Windows-Subsys-Csr|e8316a2d-0d94-4f52-85dd-1e15b66c5891|~csrsrv.dll
+ /Operational|16|200|1
+Microsoft-Windows-Subsys-SMSS|43e63da5-41d1-4fbf-aded-1bbed98fdd1d|~csrsrv.dll
+ /Operational|16|200|1
+ System|8
+Microsoft-Windows-Sudo|9d74dc62-b75f-54cd-be9e-c28940b5feed|~sudo.exe
+ /Admin|16|010|1
+Microsoft-Windows-Superfetch|99806515-9f51-4c2f-b918-1eae407aa8cb|~sysmain.dll
+ /Main|16|200|1|k3
+ /StoreLog|17|200|1|k4
+ /PfApLog|18|200|1
+Microsoft-Windows-Sysprep|75ebc33e-77b8-4ba8-9474-4f4a9db2f5c6|~sysprep\sysprep.exe
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-System-Profile-HardwareId|3419de6d-5d7f-4668-acc8-f80566814d96|~Windows.System.Profile.HardwareId.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-System-Restore|126cdb97-d346-4894-8a34-658da5eea1b6|~SrEvents.dll||~SrEvents.dll
+ Application|9
+Microsoft-Windows-SystemEventsBroker|b6bfcc79-a3af-4089-8d4d-0eecb1b80779|~SystemEventsBrokerServer.dll
+ SystemEventsBroker|16|301|0
+Microsoft-Windows-SystemSettingsHandlers|fbbd52e1-df97-529d-4b67-53f67da99a98|NetworkMobileSettings.dll
+ /Debug|16|300|1
+Microsoft-Windows-TabletPC-CoreInkRecognition|c2fa0899-8a10-412b-a42e-9e5b284a2437|%CommonProgramFiles%\Microsoft Shared\Ink\mshwLatin.dll
+Microsoft-Windows-TabletPC-InputPanel|e978f84e-582d-4167-977e-32af52706888|%CommonProgramFiles%\Microsoft Shared\Ink\tabskb.dll
+ TabletPC_InputPanel_Channel|16|200|1
+ OSK_SoftKeyboard_Channel|17|200|1
+ TabletPC_InputPanel_Channel/IHM|18|200|1
+ Physical_Keyboard_Manager_Channel|19|200|1
+ IHM_DebugChannel|20|300|1
+Microsoft-Windows-TabletPC-InputPersonalization|a8106e5c-293a-4cd0-9397-2e6fac7f9749|%CommonProgramFiles%\Microsoft Shared\Ink\InputPersonalization.exe
+Microsoft-Windows-TabletPC-MathInput|8443ccb7-feb0-4b8d-8e28-8d4c7cb814e8|%CommonProgramFiles%\Microsoft Shared\Ink\micaut.dll
+Microsoft-Windows-TabletPC-MathRecognizer|bdb462fc-a297-49a2-bf2e-4f1809e12abc|%CommonProgramFiles%\Microsoft Shared\Ink\mraut.dll
+Microsoft-Windows-TabletPC-Platform-Input-Core|b5fd844a-01d4-4b10-a57f-58b13b561582|~tabsvc.dll
+Microsoft-Windows-TabletPC-Platform-Input-Ninput|2c3e6d9f-8298-450f-8e5d-49b724f1216f|~ninput.dll
+Microsoft-Windows-TabletPC-Platform-Input-Wisp|e5aa2a53-30be-40f5-8d84-ad3f40a404cd|~wisp.dll
+Microsoft-Windows-TabletPC-Platform-Manipulations|2fd7a9a5-b1a1-4fc7-b95c-c32fed818f30|%CommonProgramFiles%\Microsoft Shared\Ink\rtscom.dll
+Microsoft-Windows-TaskbarCPL|05d7b0f0-2121-4eff-bf6b-ed3f69b894d7|~taskbarcpl.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-TaskScheduler|de7b24ea-73c8-4a09-985d-5bdadcfa9017|~schedsvc.dll
+ /Operational|16|100|1|m10485760
+ System|8
+ /Debug|17|300|1|m10485760 l4 k4294967295 g047311a9-fa52-4a68-a1e4-4e289fbb8d17
+ /Diagnostic|18|200|1|m10485760 l15 k4294967295
+ /Maintenance|19|110|1|m1048576
+Microsoft-Windows-TCPIP|2f07e2ee-15db-40f1-90ef-9d7ba282188a|~drivers\tcpip.sys
+ /Diagnostic|16|201|0|l255
+ /Operational|17|101|0
+Microsoft-Windows-TenantRestrictions|4053fada-178b-5aa8-746b-7cf8538b5118|~cloudidsvc.dll
+ /Operational|16|110|22
+Microsoft-Windows-TerminalServices-ClientActiveXCore|28aa95bb-d444-4719-a36f-40462168127e|~mstscax.dll||~mstscax.dll
+ Application|9
+ Microsoft-Windows-TerminalServices-RDPClient/Operational|16|110|1
+ Microsoft-Windows-TerminalServices-RDPClient/Analytic|17|200|1
+ Microsoft-Windows-TerminalServices-RDPClient/Debug|18|300|1
+Microsoft-Windows-TerminalServices-ClientUSBDevices|6e400999-5b82-475f-b800-cef6fe361539|~drivers\tsusbflt.sys
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-TerminalServices-LocalSessionManager|5d896912-022d-40aa-a3a8-4fa5515c76d7|~lsm.dll
+ System|8
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-TerminalServices-MediaRedirection|3f7b2f99-b863-4045-ad05-f6afb62e7af1|~tsmf.dll||~tsmf.dll
+ /Analytic|16|200|1
+Microsoft-Windows-TerminalServices-PnPDevices|27a8c1e2-eb19-463e-8424-b399df27a216|~umrdp.dll
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-TerminalServices-Printers|952773bf-c2b7-49bc-88f4-920744b82c43|~umrdp.dll
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-TerminalServices-RdpSoundDriver|127e0dc5-e13b-4935-985e-78fd508b1d80|~rdpendp.dll||~rdpendp.dll
+ /Playback|16|201|0
+ /Capture|17|201|0
+Microsoft-Windows-TerminalServices-RemoteConnectionManager|c76baa63-ae81-421c-b425-340b4b24157f|~termsrv.dll
+ System|8
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-TerminalServices-ServerUSBDevices|dcbe5aaa-16e2-457c-9337-366950045f0a|~drivers\tsusbhub.sys
+ /Admin|16|010|1
+ /Analytic|17|200|1
+ /Operational|18|110|1
+ /Debug|19|300|1
+Microsoft-Windows-Tethering-Manager|cc311f1f-623c-4ca4-ba44-a458016555e8|~TetheringMgr.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Tethering-Station|585cab4f-9351-436e-9d99-dc4b41a20de0|~TetheringStation.dll
+ /Analytic|16|200|1
+Microsoft-Windows-TextPredictionEngine|39a63500-7d76-49cd-994f-ffd796ef5a53|~msTextPrediction.dll
+Microsoft-Windows-ThemeCPL|61f044af-9104-4ca5-81ee-cb6c51bb01ab|~themecpl.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-ThemeUI|869fb599-80aa-485d-bca7-db18d72b7219|~themeui.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-Thermal-Polling|e8a7c168-81ee-465c-8e8e-d39a2ac1ca41|~microsoft-windows-kernel-power-events.dll
+Microsoft-Windows-Threat-Intelligence|f4e1897c-bb5d-5668-f1d8-040f4d8dd344|~Microsoft-Windows-System-Events.dll
+ /Analytic|16|200|1
+Microsoft-Windows-Time-Service|06edcfeb-0fd0-4e53-acca-a6f8bbf81bcb|~w32time.dll
+ System|8
+ /Operational|16|110|1
+Microsoft-Windows-Time-Service-PTP-Provider|cffb980e-327c-5b87-19c6-62c4c3be2290|~ptpprov.dll
+ /PTP-Operational|16|110|1
+Microsoft-Windows-TimeBroker|0657adc1-9ae8-4e18-932d-e6079cda5ab3|~TimeBrokerServer.dll
+ TimeBroker|16|301|0
+Microsoft-Windows-TPM-WMI|7d5387b0-cbe0-11da-a94d-0800200c9a66|~TpmCoreProvisioning.dll
+ System|8
+Microsoft-Windows-TriggerEmulatorProvider|f230d19a-5d93-47d9-a83f-53829edfb8df|~schedsvc.dll
+Microsoft-Windows-Troubleshooting-Recommended|4969de67-439c-516f-f805-a82a4f905730|~MitigationClient.dll
+ /Admin|16|010|1
+ /Operational|17|110|1
+Microsoft-Windows-TSF-msctf|4fba1227-f606-4e5f-b9e8-fab9ab5740f3|~msctf.dll
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-TSF-msutb|74b655a2-8958-410e-80e2-3457051b8dff|~msutb.dll
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+Microsoft-Windows-TSF-UIManager|4dd778b8-379c-4d8c-b659-517a43d6df7d|~msctfuimanager.dll
+ UIManager_Channel|16|200|1
+Microsoft-Windows-TunnelDriver|4edbe902-9ed3-4cf0-93e8-b8b5fa920299|~drivers\tunnel.sys||~drivers\tunnel.sys
+ Microsoft-Windows-TunnelDriver|16|200|1|l255
+Microsoft-Windows-TunnelDriver-SQM-Provider|4214dcd2-7c33-4f74-9898-719ccceec20f|~drivers\tunnel.sys||~drivers\tunnel.sys
+Microsoft-Windows-TZSync|3527cb55-1298-49d4-ab94-1243db0fcaff|~tzsyncres.dll
+ /Analytic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-TZUtil|2d318b91-e6e7-4c46-bd04-bfe6db412cf9|~tzutil.exe
+ /Operational|16|110|1
+Microsoft-Windows-UAC|e7558269-3fa5-46ed-9f4d-3c6e282dde55|~Microsoft-Windows-System-Events.dll
+ /Operational|16|110|1
+Microsoft-Windows-UAC-FileVirtualization|c02afc2b-e24e-4449-ad76-bcc2c2575ead|~drivers\luafv.sys
+ /Operational|16|111|3|m1048576
+Microsoft-Windows-UI-Input-Inking|bf1db390-3e67-4d4d-a287-8958044a3db4|~Windows.UI.Input.Inking.dll
+Microsoft-Windows-UI-Search|d8965fcf-7397-4e0e-b750-21a4580bd880|~Windows.UI.Search.dll
+ Microsoft-Windows-SearchUI/Diagnostic|16|200|1
+ Microsoft-Windows-SearchUI/Operational|17|110|1
+Microsoft-Windows-UI-Shell|e3ee1525-8742-4e05-871b-dd2a60330c53|~Windows.UI.Shell.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-UIAnimation|e0a40b26-30c4-4656-bc9a-74a5c3a0b2ec|~UIAnimation.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-UIAutomationCore|820a42d8-38c4-465d-b64e-d7d56ea1d612|~UIAutomationCore.dll
+ /Diagnostic|16|200|1
+ /Perf|17|200|1
+ /Debug|18|300|1
+Microsoft-Windows-UIRibbon|87d476fe-1a0f-4370-b785-60b028019693|~UIRibbon.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-UniversalTelemetryClient|6489b27f-7c43-5886-1d00-0a61bb2a375b|~diagtrack.dll
+ /Operational|16|110|1
+Microsoft-Windows-URLMon|245f975d-909d-49ed-b8f9-9a75691d6b6b|~urlmon.dll
+ Microsoft-Windows-WinURLMon/Analytic|16|200|1
+Microsoft-Windows-USB-CCID|f708c483-4880-11e6-9121-5cf37068b67b|~Drivers\UMDF\UsbccidDriver.dll
+ System|8
+Microsoft-Windows-USB-MAUSBHOST|7725b5f9-1f2e-4e21-baeb-b2af4690bc87|~drivers\MAUSBHOST.sys
+ System|8
+ Microsoft-Windows-USB-MAUSBHOST-Analytic|16|200|1
+Microsoft-Windows-USB-UCMUCSICX|569d11aa-5068-5ee5-da22-ce541c0b1481|~drivers\UcmUcsiCx.sys
+ /Operational|16|111|0
+Microsoft-Windows-USB-UCX|36da592d-e43a-4e28-af6f-4bc57c5a11e8|~drivers\ucx01000.sys
+ Microsoft-Windows-USB-UCX-Analytic|16|200|1
+Microsoft-Windows-USB-USBHUB|7426a56b-e2d5-4b30-bdef-b31815c1a74a|~drivers\usbhub.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-USB-USBHUB3|ac52ad17-cc01-4f85-8df5-4dce4333c99b|~drivers\usbhub3.sys
+ System|8
+ Microsoft-Windows-USB-USBHUB3-Analytic|16|200|1
+Microsoft-Windows-USB-USBPORT|c88a4ef5-d048-4013-9408-e04b7db2814a|~drivers\usbport.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-USB-USBXHCI|30e1d284-5d88-459c-83fd-6345b39b19ec|~drivers\usbxhci.sys
+ System|8
+ Microsoft-Windows-USB-USBXHCI-Analytic|16|200|1
+ Microsoft-Windows-USB-USBXHCI-Trustlet-Analytic|17|200|1
+ Microsoft-Windows-USB-USBXHCI-Operational|18|111|0
+Microsoft-Windows-USBVideo|da1d1dbd-3186-4fa2-bc2d-075efd9e43e2|~drivers\usbvideo.sys
+ /Operational|16|111|23
+ /Analytic|17|201|23
+Microsoft-Windows-User Device Registration|23b8d46b-67dd-40a3-b636-d43e50552c6d|~dsreg.dll
+ /Admin|16|010|1
+ /Debug|17|300|1|b16
+Microsoft-Windows-User Profiles General|db00dfb6-29f9-4a9c-9b3b-1f4f9e7d9770|~userenv.dll
+ Application|9
+ Microsoft-Windows-User Profile Service/Operational|16
+ Microsoft-Windows-User Profile Service/Diagnostic|17
+Microsoft-Windows-User Profiles Service|89b1e9f0-5aff-44a6-9b44-0a07a7ce5845|~profsvc.dll
+ Application|9
+ Microsoft-Windows-User Profile Service/Operational|16|110|1|m4194304
+ Microsoft-Windows-User Profile Service/Diagnostic|17|200|1
+Microsoft-Windows-User-ControlPanel|319122a9-1485-4e48-af35-7db2d93b8ad2|~usercpl.dll
+ Microsoft-Windows-User Control Panel/Diagnostic|16|200|1
+ Microsoft-Windows-User Control Panel Performance/Diagnostic|17|200|1
+ Microsoft-Windows-User Control Panel Usage/Diagnostic|18|200|1
+ Microsoft-Windows-User Control Panel/Operational|19|110|1
+Microsoft-Windows-User-Diagnostic|305fc87b-002a-5e26-d297-60223012ca9c|~Microsoft-Windows-System-Events.dll
+Microsoft-Windows-User-Loader|b059b83f-d946-4b13-87ca-4292839dc2f2|~Microsoft-Windows-System-Events.dll
+ Application|9
+ /Operational|16|110|1
+ /Analytic|17|200|1
+Microsoft-Windows-UserAccountControl|2683b597-3cca-410a-97fe-6f7ee3d09b94|~UserAccountControlSettings.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-UserDataAccess-CallHistoryClient|f5988abb-323a-4098-8a34-85a3613d4638|CallHistoryClient.dll
+Microsoft-Windows-UserDataAccess-CEMAPI|83a9277a-d2fc-4b34-bf81-8ceb4407824f|cemapi.dll
+Microsoft-Windows-UserDataAccess-PimIndexMaintenance|99c66ba7-5a97-40d5-aa01-8a07fb3db292|PimIndexMaintenance.dll
+Microsoft-Windows-UserDataAccess-Poom|0bd19909-eb6f-4b16-8074-6dce803f091d|pimstore.dll
+Microsoft-Windows-UserDataAccess-UnifiedStore|56f519ab-9df6-4345-8491-a4ba21ac825b|unistore.dll
+Microsoft-Windows-UserDataAccess-UserDataApis|b9b2de3c-3fbd-4f42-8ff7-33c3bad35fd4|AppointmentApis.dll
+ Microsoft-WindowsMobile-CommsApis-Channel|16
+Microsoft-Windows-UserDataAccess-UserDataService|fb19ee2c-0d22-4a2e-969e-dd41ae0ce1a9|UserDataService.dll
+Microsoft-Windows-UserDataAccess-UserDataUtils|d1f688bf-012f-4aec-a38c-e7d4649f8cd2|UserDataAccessRes.dll
+Microsoft-Windows-UserModePowerService|ce8dee0b-d539-4000-b0f8-77bed049c590|~umpo.dll
+ /Diagnostic|16|200|1
+ System|8
+Microsoft-Windows-UserPnp|96f4a050-7e31-453c-88be-9634f4e02139|~umpnpmgr.dll
+ System|8
+ /SchedulerOperations|16|300|1
+ /Performance|17|200|1
+ /DeviceMetadata/Debug|18|300|1
+ /DeviceInstall|19|110|1
+ /ActionCenter|20|110|1
+Microsoft-Windows-UserSettingsBackup-BackupUnitProcessor|dc84bbf4-cded-56ef-bf3b-e2051d5589d5|~migwiz\UserSettingsBackup.BackupUnitProcessor.dll
+ /Operational|16|110|1
+Microsoft-Windows-UserSettingsBackup-EarlyDownloader|c675305e-51bd-5da6-08b4-d4cb88d198f0|~Windows.CloudStore.EarlyDownloader.dll
+ /Operational|16|110|1
+Microsoft-Windows-UserSettingsBackup-Orchestrator|47ae8351-b61a-51d1-0ad0-9d870c38f53a|~Windows.CloudStore.Schema.DesktopShell.dll
+ /Operational|16|110|1
+Microsoft-Windows-UxInit|4154a29c-40d9-445f-8d65-24da473e8f65|~shsvcs.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-UxTheme|422088e6-cd0c-4f99-bd0b-6985fa290bdf|~shsvcs.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-VAN|01578f96-c270-4602-ade0-578d9c29fc0c|~van.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-VDRVROOT|e4480490-85b6-11dd-ad8b-0800200c9a66|~drivers\vdrvroot.sys
+ /Operational|16|111|0
+Microsoft-Windows-VerifyHardwareSecurity|f3f53c76-b06d-4f15-b412-61164a0d2b73|~wldp.dll
+ /Operational|16|100|1
+ /Admin|17|010|1
+Microsoft-Windows-VHDMP|e2816346-87f4-4f85-95c3-0c79409aa89d|~drivers\vhdmp.sys
+ Microsoft-Windows-VHDMP-Operational|16|111|0
+ Microsoft-Windows-VHDMP-Analytic|17|200|1
+Microsoft-Windows-Video-For-Windows|712abb2d-d806-4b42-9682-26da01d8b307|~mciavi32.dll
+ Application|9
+Microsoft-Windows-VIRTDISK|4d20df22-e177-4514-a369-f1759feedeb3|~virtdisk.dll
+ Microsoft-Windows-VIRTDISK-Analytic|16|201|0
+Microsoft-Windows-Volume|9f7b5df4-b902-48bc-bc94-95068c6c7d26|~drivers\volmgr.sys
+ /Diagnostic|16|111|0
+Microsoft-Windows-VolumeControl|07de7879-1c96-41ce-afbd-c659a0e8e643|~sndvolsso.dll
+ /Performance|16|200|1
+Microsoft-Windows-VolumeSnapshot-Driver|67fe2216-727a-40cb-94b2-c02211edb34a|~drivers\volsnap.sys
+ /Analytic|16|200|1
+ /Operational|17|111|0
+Microsoft-Windows-VPN-Client|3c088e51-65be-40d1-9b90-62bfec076737|~wbem\VpnClientPSProvider.dll
+ /Operational|16|110|1
+Microsoft-Windows-VStack-Synth3dVideo|60295907-77c5-43c2-aef3-df86da77f304|~vmsynth3dvideo.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft-Windows-VWiFi|314b2b0d-81ee-4474-b6e0-c2aaec0ddbde|~drivers\vwififlt.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-WABSyncProvider|17f14a23-551d-40cc-a086-e4194d64ed4c|~WABSyncProvider.dll
+ /Analytic|16|201|0
+Microsoft-Windows-Wallet|6ed11b00-c1b5-48cb-aecc-ff72ebefbae8|~WalletService.dll
+Microsoft-Windows-Watchdog-Events|70e74dd8-39db-5f6f-6fd1-f5581b29e834|~drivers\watchdog.sys
+ /WdLog|16|200|1
+Microsoft-Windows-Wcmsvc|67d07935-283a-4791-8f8d-fa9117f3e6f2|~wcmsvc.dll
+ /Operational|16|110|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-WCN-Config-Registrar|c100becf-d33a-4a4b-bf23-bbef4663d017|~wcncsvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WCN-Config-Registrar-Secure|c100becc-d33a-4a4b-bf23-bbef4663d017|~wcncsvc.dll
+ Microsoft-Windows-WCN-Config-Registrar/Diagnostic|16
+Microsoft-Windows-WCNWiz|e8aa5402-26a1-455e-a21b-f240ed62d155|~wcnwiz.dll
+ /Analytic|16|200|1
+Microsoft-Windows-WDAG-PolicyEvaluator-CSP|64a98c25-9e00-404e-84ad-6700dfe02529|~hvsievaluator.exe
+ /Operational|16|110|1
+Microsoft-Windows-WDAG-PolicyEvaluator-GP|e53df8ba-367a-4406-98d5-709ffb169681|~hvsigpext.dll
+ /Operational|16|110|1
+Microsoft-Windows-WebAuth|db6972b6-dddf-4820-84b1-2ed6ac0b96e5|~AuthHost.exe
+ /Operational|16|100|1
+Microsoft-Windows-WebAuthN|3ae1ea61-c002-47fb-b06c-4022a8c98929|~webauthn.dll
+ /Operational|16|110|1|m5242880
+ Synced-Passkey-Provider/Operatonal|17|110|1|m5242880
+ Synced-Passkey-Provider/Debug|18|300|1|m5242880
+ Plugin-Passkey-Providers/Operational|19|110|1|m5242880
+Microsoft-Windows-WebcamExperience|9e12ceb1-e3ff-46ad-a0aa-11738b122d20|~WebcamUi.dll
+ Microsoft-Windows-WebcamProvider/Analytic|16|201|0
+Microsoft-Windows-WebdavClient-LookupServiceTrigger|22b6d684-fa63-4578-87c9-effcbe6643c7|~davclnt.dll
+Microsoft-Windows-WebIO|50b3e73c-9370-461d-bb9f-26f32d68887d|~webio.dll||~webio.dll
+ /Diagnostic|16|202|1|c1
+ Microsoft-Windows-WebIO-NDF/Diagnostic|17|100|1
+ /Operational|18|110|1
+Microsoft-Windows-WebServices|e04fe2e0-c6cf-4273-b59d-5c97c9c374a4|~WebServices.dll
+ /Tracing|16|200|1|b64 c1
+Microsoft-Windows-Websocket-Protocol-Component|cba5f63c-e2cf-4b36-8305-bde1311924fc|~websocket.dll
+ /Tracing|16|200|1|c1
+Microsoft-Windows-WEPHOSTSVC|d5f7235b-48e2-4e9c-92fe-0e4950aba9e8|~wephostsvc.dll
+ /Operational|16|100|1
+Microsoft-Windows-WER-Diag|ad8aa069-a01b-40a0-ba40-948d1d8dedc5|~werfault.exe
+ /Operational|16|110|1
+Microsoft-Windows-WER-PayloadHealth|4afddfde-002d-51ac-c109-c3b7897858d0|~wer.dll
+ /Operational|16|110|1
+Microsoft-Windows-WER-SystemErrorReporting|abce23e7-de45-4366-8631-84fa6c525952|~werfault.exe
+ System|8
+Microsoft-Windows-WerKernel|87a623f0-8db5-5c11-7c80-a2ebbcbe5189|~drivers\werkernel.sys
+ /Operational|16|111|0
+Microsoft-Windows-WFP|0c478c5b-0351-41b1-8c58-4a6737da32e3|~drivers\fwpkclnt.sys
+ Microsoft-Windows-IKE/Operational|16|111|0
+ /Operational|17|111|0
+ /Analytic|18|201|0
+ Microsoft-Windows-IKEDBG/Debug|19|301|0
+ Microsoft-Windows-VPN/Operational|20|111|0
+Microsoft-Windows-WHEA-Logger|c26c4f3c-3f66-4e99-8f8a-39405cfed220|~whealogr.dll
+ System|8
+Microsoft-Windows-WiFiDisplay|712880e9-7813-41a3-8e4c-e4e0c4f6580a|~wifidisplay.dll
+ /Analytic|16|200|1
+Microsoft-Windows-WiFiHotspotService|814182fe-58f7-11e1-853c-78e7d1ca7337|~wifinetworkmanager.dll
+Microsoft-Windows-WiFiNetworkManager|e5c16d49-2464-4382-bb20-97a4b5465db9|~wifinetworkmanager.dll
+ Microsoft-WindowsPhone-Connectivity-WiFiConnSvc-Channel|105|110|1
+Microsoft-Windows-Win32k|8c416c79-d49b-4f01-a467-e56d3aa8234c|~win32kbase.sys
+ /Tracing|16|200|1
+ /UIPI|17|300|1
+ /Power|18|200|1
+ /Concurrency|19|200|1
+ /Render|20|200|1
+ /Messages|21|200|1
+ /Contention|22|200|1
+ /Operational|23|111|0
+Microsoft-Windows-Windeploy|75ebc33e-c8ae-4f93-9ca1-683a53e20cb6|~oobe\windeploy.exe
+ /Analytic|16|200|1
+ Setup|17
+Microsoft-Windows-Windows Defender|11cd958a-c507-4ef3-b3f2-5fd9dfbd2c78|%ProgramFiles%\Windows Defender\MpEvMsg.dll||%ProgramFiles%\Windows Defender\MpEvMsg.dll
+ /Operational|16|111|0|m262144
+ /WHC|17|111|0|m262144
+Microsoft-Windows-Windows Firewall With Advanced Security|d1bc9aff-2abf-4d71-9146-ecb2a986eb85|~mpssvc.dll||~mpssvc.dll
+ /Firewall|16|110|1
+ /ConnectionSecurity|17|111|24
+ /FirewallVerbose|18|100|1
+ /ConnectionSecurityVerbose|19|101|24
+ Network Isolation Operational|20|101|24
+ /FirewallDiagnostics|21|110|1
+ System|8
+Microsoft-Windows-WindowsBackup|01979c6a-42fa-414c-b8aa-eee2c8202018|~sdclt.exe
+ /ActionCenter|16|011|0
+Microsoft-Windows-WindowsColorSystem|d53270e3-c8cf-4707-958a-dad20c90073c|~mscms.dll
+ /Operational|16|100|1
+ /Debug|17|300|1|m104857600 r4294967295 c1
+Microsoft-Windows-WindowsSystemAssessmentTool|11a75546-3234-465e-bec8-2d301cb501ac|~WINSAT.EXE
+ /Operational|16|110|1
+ /Tracing|17|200|1
+ Application|9
+Microsoft-Windows-WindowsToGo-StartupOptions|2e6cb42e-161d-413b-a6c1-84ca4c1e5890|~pwlauncher.dll
+ System|8
+Microsoft-Windows-WindowsUIImmersive|74827cbb-1e0f-45a2-8523-c605866d2f22|~Windows.UI.Immersive.dll
+ /Diagnostic|16|200|1
+ /Operational|17|100|1
+Microsoft-Windows-WindowsUpdateClient|945a8954-c147-4acd-923f-40c45405a658|~wuaueng.dll||~wuaueng.dll
+ System|8
+ /Operational|16|111|0
+ /Analytic|17|200|1
+Microsoft-Windows-WinHttp|7d44233d-3055-4b9c-ba64-0d47ca40a232|~winhttp.dll
+ /Diagnostic|16|202|1|c1
+ Microsoft-Windows-WinHTTP-NDF/Diagnostic|17|100|1
+ /Operational|18|110|1
+Microsoft-Windows-WinHttp-Diagnostics|64de121b-5f08-5853-ab48-7758f2ea2dd3|~winhttp.dll
+ Microsoft-Windows-WebIO-DiagInfo|16|200|1
+Microsoft-Windows-WinHttp-Pca|d071ce03-0d7b-5b27-e817-b9c12961934e|~winhttp.dll
+ Microsoft-Windows-WinHttp-Pca|16|200|1
+Microsoft-Windows-WinINet|43d1a55c-76d6-4f7e-995c-64c711e5cafe|~wininet.dll
+ /Analytic|16|200|1
+ /UsageLog|17|200|1
+ /WebSocket|18|200|1
+Microsoft-Windows-WinINet-Capture|a70ff94f-570b-4979-ba5c-e59c9feab61b|~wininet.dll
+ /Analytic|16|100|1
+ Microsoft-Windows-WinINet/Operational|17|110|1
+Microsoft-Windows-WinINet-Config|5402e5ea-1bdd-4390-82be-e108f1e634f5|~wininet.dll
+ /ProxyConfigChanged|16|110|1
+Microsoft-Windows-WinINet-Pca|4860ea43-3f05-5fb8-20ce-7ba346a44747|~wininet.dll
+ Microsoft-Windows-WinINet/Pca|16|200|1
+Microsoft-Windows-Wininit|206f6dea-d3c5-4d10-bc72-989f03c8b84b|~wininit.exe
+ /Diagnostic|16|200|1
+ System|8
+Microsoft-Windows-WinJson|4637124c-1d40-4b4d-892f-2aaecf24ff06|~winjson.dll
+Microsoft-Windows-Winlogon|dbe9b383-7cf3-4331-91cc-a3cb16a3b538|~winlogon.exe
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+ System|8
+Microsoft-Windows-WinMDE|77549803-7bb1-418b-a98e-f2e22f35a873|~winmde.dll
+ /MDE|16|200|1
+Microsoft-Windows-WinML|c8517e09-bea2-5bb6-bef3-50b4c91c431e|~WinML.dll
+ /Analytic|16|200|1
+Microsoft-Windows-WinNat|66c07ecd-6667-43fc-93f8-05cf07f446ec|~drivers\winnat.sys
+ /Trace|16|201|0|l255
+ /Oper|17|101|0
+Microsoft-Windows-WinQuic|2bcfefe5-5026-536b-1686-b249cb49cae3|~drivers\msquic.sys
+Microsoft-Windows-WinREAgent|1f7a6c55-5532-573b-35b7-2107e43a6ef5|~WinREAgent.dll
+ System|8
+Microsoft-Windows-WinRM|a7975c8f-ac13-49f1-87da-5a984a4ab417|~wsmres.dll||~wsmres.dll
+ /Debug|16|300|1
+ /Operational|17|110|1
+ /Analytic|18|200|1
+Microsoft-Windows-WinRT-Error|a86f8471-c31d-4fbc-a035-665d06047b03|~combase.dll
+ Microsoft-Windows-Runtime/Error|16|200|1
+Microsoft-Windows-Winsock-AFD|e53c6823-7bb8-44bb-90dc-3f86090d48a6|~drivers\afd.sys
+ /Operational|16|101|0
+Microsoft-Windows-Winsock-NameResolution|55404e71-4db9-4deb-a5f5-8f86e46dde56|~ws2_32.dll
+ /Operational|16|100|1
+Microsoft-Windows-Winsock-Sockets|bde46aea-2357-51fe-7367-d5296f530bd1|~ws2_32.dll
+Microsoft-Windows-Winsock-SQM|093da50c-0bb9-4d7d-b95c-3bb9fcda5ee8|~drivers\afd.sys
+Microsoft-Windows-Winsock-WS2HELP|d5c25f9a-4d47-493e-9184-40dd397a004d|~ws2_32.dll
+ /Operational|16|111|0
+Microsoft-Windows-Winsrv|9d55b53d-449b-4824-a637-24f9d69aa02f|~winsrv.dll
+ Application|9
+ /Analytic|16|200|1
+Microsoft-Windows-Wired-AutoConfig|b92cf7fd-dc10-4c6b-a72d-1613bf25e597|~dot3svc.dll
+ /Operational|16|110|1
+ /Diagnostic|17|200|1
+Microsoft-Windows-WLAN-AutoConfig|9580d7dd-0379-4658-9870-d5be7d52d6de|~wlansvc.dll
+ /Operational|16|110|1
+ System|8
+ /Diagnostic|17|200|1
+ /WiFiAwareDiagnostic|18|200|1
+Microsoft-Windows-WLAN-Driver|daa6a96b-f3e7-4d4d-a0d6-31a350e6a445|~wlansvc.dll
+ /Analytic|16|200|1
+Microsoft-Windows-WLAN-MediaManager|323dad74-d3ec-44a8-8b9d-cafeb4999274|~WlanMM.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WlanConn|239cfb83-cbb7-4bbc-a02e-9bdb496aa7c2|~WlanConn.dll
+ Microsoft-Windows-WLANConnectionFlow/Diagnostic|16|200|1
+Microsoft-Windows-WlanDlg|d4afa0dc-4dd1-40af-afce-cb0d0e6736a7|~Wlandlg.dll
+ /Analytic|16|200|1
+Microsoft-Windows-WlanPref|ca5ba219-c0d4-4efa-9ceb-72aff92672b0|~wlanpref.dll
+Microsoft-Windows-WLGPA|46098845-8a94-442d-9095-366a6bcfefa9|~wlgpclnt.dll
+ Microsoft-Windows-WLAN-AutoConfig/Operational|16
+Microsoft-Windows-Wlpasvc-eSIM-Provisioning-V2|bf311968-3015-5d3f-f70c-cbca54f34283|~lpasvc.dll
+ /Operational|16|110|1
+Microsoft-Windows-wmbclass|12d25187-6c0d-4783-ad3a-84caa135acfd|~drivers\mbbcx.sys||~drivers\mbbcx.sys
+ /Trace|16|100|1
+ /Analytic|17|200|1
+Microsoft-Windows-Wmbclass-Opn|a42fe227-a7bf-4483-a502-6bcda428cd96|~drivers\mbbcx.sys||~drivers\mbbcx.sys
+Microsoft-Windows-WMI|1edeee53-0afe-4609-b846-d8c0b2075b1f|~wbem\WinMgmtR.dll
+ Application|9
+Microsoft-Windows-WMI-Activity|1418ef04-b0b4-4623-bf7e-d74ab47bbdaa|~wbem\WinMgmtR.dll
+ /Trace|16|200|1
+ /Operational|17|100|1
+ /Debug|18|300|1
+Microsoft-Windows-WMP|f3f14ff3-7b80-4868-91d0-d77e497b025e|~wmp.dll
+ WMPSyncEngine|16|200|1
+Microsoft-Windows-WMP-Setup_WM|0d759f0f-cff9-4902-8867-eb9e29d7a98b|%ProgramFiles%\Windows Media Player\setup_wm.exe
+ WMPSetup|16|200|1
+Microsoft-Windows-WMPDMCUI|3f9e07bd-0e26-4241-a5a5-28cafa150a75|~WMPDMC.exe
+ /Diagnostic|16|200|1
+Microsoft-Windows-WMPNSS-PublicAPI|614696c9-85af-4e64-b389-d2c0db4ff87b|%PROGRAMFILES%\Windows Media Player\WMPMediaSharing.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WMPNSS-Service|6a2dc7c1-930a-4fb5-bb44-80b30aebed6c|%PROGRAMFILES%\Windows Media Player\wmpnetwk.exe
+ /Diagnostic|16|200|1
+ System|8
+ /Operational|17|110|1
+Microsoft-Windows-WMPNSSUI|7c314e58-8246-47d1-8f7a-4049dc543e0b|%PROGRAMFILES%\Windows Media Player\wmpnssui.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-wmvdecod|55bacc9f-9ac0-46f5-968a-a5a5dd024f8a|~wmvdecod.dll
+ WINDOWS_wmvdecod_CHANNEL|16|200|1
+Microsoft-Windows-WMVENCOD|313b0545-bf9c-492e-9173-8de4863b8573|~wmvencod.dll
+ WINDOWS_VC1ENC_CHANNEL|16|200|1
+Microsoft-Windows-Wordpad|54ffd262-99fe-4576-96e7-1adb500370dc|%ProgramFiles%\Windows NT\Accessories\WORDPAD.EXE
+ /Diagnostic|16|200|1
+ /Debug|17|300|1
+ /Admin|18|100|1
+Microsoft-Windows-WorkFolders|34a3697e-0f10-4e48-af3c-f869b5babebb|~WorkFoldersSvc.dll
+ /Operational|16|110|1
+ /Debug|17|302|25
+ /Analytic|18|202|25
+ /WHC|19|110|1
+Microsoft-Windows-Workplace Join|76ab12d5-c986-4e60-9d7c-2a092b284cdd|~deviceregistration.dll
+ /Admin|16|010|1
+Microsoft-Windows-WPD-API|31569dcf-9c6f-4b8e-843a-b7c1cc7ffcba|~wpd_ci.dll
+ /Analytic|16|201|0
+Microsoft-Windows-WPD-CompositeClassDriver|355c44fe-0c8e-4bf8-be28-8bc7b5a42720|~wpd_ci.dll
+ /Operational|16|111|0
+ /Analytic|17|201|0
+Microsoft-Windows-WPD-MTPBT|92ab58d3-f351-4af5-9c72-d52f36ee2c92|~wpd_ci.dll
+ /Analytic|16|201|0
+Microsoft-Windows-WPD-MTPClassDriver|21b7c16e-c5af-4a69-a74a-7245481c1b97|~wpd_ci.dll
+ /Operational|16|111|0
+ /Analytic|17|201|0
+Microsoft-Windows-WPD-MTPIP|c374d21e-69b2-4cd7-9a25-62187c5a5619|~wpd_ci.dll
+ /Analytic|16|201|0
+Microsoft-Windows-WPD-MTPUS|dcfc4489-9ce0-403c-99df-a05422c60898|~wpd_ci.dll
+ /Analytic|16|201|0
+Microsoft-Windows-WPDClassInstaller|ad5162d8-daf0-4a25-88a7-01cbeb33902e|~wpd_ci.dll
+ Microsoft-Windows-WPD-ClassInstaller/Operational|16|111|0
+ Microsoft-Windows-WPD-ClassInstaller/Analytic|17|201|0
+Microsoft-Windows-WSC-SRV|5857d6ca-9732-4454-809b-2a87b70881f8|~wscui.cpl
+ /Diagnostic|16|200|1
+Microsoft-Windows-WUSA|09608c12-c1da-4104-a6fe-b959cf57560a|~wusa.exe
+ Setup|16
+ /Debug|17|301|0
+Microsoft-Windows-WWAN-CFE|71c993b8-1e28-4543-9886-fb219b63fdb3|~WWanConn.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WWAN-MediaManager|f4c9be26-414f-42d7-b540-8bff965e6d32|~WWanConn.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WWAN-MM-EVENTS|7839bb2a-2ea3-4eca-a00f-b558ba678bec|~wwansvc.dll
+ /Diagnostic|16|200|1
+Microsoft-Windows-WWAN-NDISUIO-EVENTS|b3eee223-d0a9-40cd-adfc-50f1888138ab|~drivers\ndisuio.sys
+ /Diagnostic|16|200|1
+Microsoft-Windows-WWAN-SVC-EVENTS|3cb40aaa-1145-4fb8-b27b-7e30f0454316|~wwansvc.dll
+ /Diagnostic|16|200|1
+ /Operational|17|110|1
+Microsoft-Windows-WwanClient_78a296b22cdd39e3fbd875649b1791b6|78a296b2-2cdd-39e3-fbd8-75649b1791b6|~wwapi.dll
+Microsoft-Windows-WwanClient_aae3404a85263e6445b54c5a3120beb5|aae3404a-8526-3e64-45b5-4c5a3120beb5|~wwapi.dll
+Microsoft-Windows-WwanProtDim_63b898b4cb6f373be0297c41cb660be6|63b898b4-cb6f-373b-e029-7c41cb660be6|~wwanprotdim.dll
+Microsoft-Windows-WwanProtDim_a0038701a8403ce61298d40a3c8477a4|a0038701-a840-3ce6-1298-d40a3c8477a4|~wwanprotdim.dll
+Microsoft-Windows-XAML|531a35ab-63ce-4bcf-aa98-f88c7a89e455|~Windows.UI.Xaml.dll
+ /Default|16|200|1
+Microsoft-Windows-XAML-Diagnostics|59e7a714-73a4-4147-b47e-0957048c75c4|~Windows.UI.Xaml.dll
+ /Default|16|200|1
+Microsoft-Windows-XAudio2|1ee3abdb-c1fc-4b43-9e56-11064abba866|~XAudio2_9.dll
+ /Debug|16|300|1
+ /Performance|17|200|1
+Microsoft-Windows-XWizards|777ba8fe-2498-4875-933a-3067de883070|~xwizards.dll
+ Application|9
+Microsoft-Windows-ZTDNS|8507cd07-f18b-54f0-b871-23c43a5bf118|~drivers\ztdns.sys||~drivers\ztdns.sys
+ /Operational|16|110|1
+ /PermittedConnections|17|101|0
+ /BlockedConnections|18|111|0
+ System|8
+Microsoft-Windows-ZTHELPER|40e3fc75-59e8-5443-47cb-a1e1b197fde0|~zthelper.dll||~zthelper.dll
+ /Operational|16|100|1
+ System|8
+Microsoft-Windows-ZTraceMaps|b865b57b-bdda-4e1d-a2c8-adfa69fe6ab9|~ZTrace_Maps.dll
+ /Operational|16|100|1
+ /Function|17|300|1
+Microsoft-WindowsPhone-ConfigManager2|2f94e1cc-a8c5-4fe7-a1c3-53d7bda8e73e|~configmanager2.dll
+ Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Admin|16
+Microsoft-WindowsPhone-CoreMessaging|922cdcf3-6123-42da-a877-1a24f23e39c5|~CoreMessaging.dll
+Microsoft-WindowsPhone-CoreUIComponents|a0b7550f-4e9a-4f03-ad41-b8042d06a2f7|~ETWCoreUIComponentsResources.dll
+Microsoft-WindowsPhone-LocationServiceProvider|4d13548f-c7b8-4174-bb7a-d7f64bf22d29|~LocationFramework.dll
+ /Debug|16|300|1
+Microsoft-WindowsPhone-Net-Cellcore-CellManager|9a6615a6-902a-4705-804b-57b8813089b8|~NetCellcoreCellManagerProviderResources.dll
+ /Debug|16|300|1
+Microsoft-WindowsPhone-Net-Cellcore-CellularAPI|6b7b5e3a-f4de-42d9-9545-bae12852d778|~CellularAPI.dll
+ /Debug|16|300|1
+Microsoft-WindowsPhone-Ufx|e98ebdbf-3058-4784-8521-47860b1d2b8e|~drivers\ufx01000.sys
+Microsoft-WindowsPhone-UfxSynopsys|49b12c7c-4bd5-4f93-bb75-30fce739600b|~drivers\ufxsynopsys.sys
+Microsoft.Windows.HyperV.VmIcCore|e5ea3ca6-5eb0-597d-504a-2fd09ccdefda|~vmiccore.dll
+ Microsoft-Windows-Hyper-V-Worker-Admin|16
+ Microsoft-Windows-Hyper-V-Worker-Analytic|17
+Microsoft.Windows.ResourceManager|4180c4f7-e238-5519-338f-ec214f0b49aa|~PsmServiceExtHost.dll
+NetJoin|9741fd4e-3757-479f-a3c6-fc49f6d5edd0|~netjoin.dll
+ System|8
+NisDrvWFP Provider|49d6ad7b-52c4-4f79-a164-4dcd908391e4|~drivers\wdnisdrv.sys
+ NIS-Driver-WFP/Diagnostic|16|200|1
+Ntfs|dd70bc80-ef44-421b-8ac3-cd31da613a4e|~drivers\ntfs.sys||~drivers\ntfs.sys
+ System|8
+Schannel|1f678132-5938-4686-9fdc-c8ff68f15c85|~lsasrv.dll
+ System|8
+Service Control Manager|555908d1-a6d7-4695-8e1e-26931d2012f4|~services.exe||~kernel32.dll
+ System|8
+TPM|1b6b0772-251b-4d42-917d-faca166bc059|~drivers\tpm.sys
+ System|8
+User32|b0aa8734-56f7-41cc-b2f4-de228e98b946|~user32.dll
+ System|8
+Volsnap|cb017cd2-1f37-4e65-82bc-3e91f6a37559|~drivers\volsnap.sys||~drivers\volsnap.sys
+ System|8
+Windows Error Reporting|0ead09bd-2157-539a-8d6d-c87f95b64d70|~wer.dll
+ Application|9
+Windows-ApplicationModel-Store-SDK|ff79a477-c45f-4a52-8ae0-2b324346d4e4|~Windows.ApplicationModel.Store.dll
+ Microsoft-Windows-Store/Operational|16
+WINSATAPI_ETW_PROVIDER|617853d6-728b-4b59-8a78-c3a9a5eade92|~WinSATAPI.dll
+winsrvext|2b9537f0-4a90-557b-1313-d0ce2827a94a|~winsrvext.dll||~winsrvext.dll
+ System|8
+WudfUsbccidDriver|22c370a7-a3db-4390-ade5-3a1accf4b5d5|~Drivers\UMDF\WudfUsbccidDriver.dll
+ System|8

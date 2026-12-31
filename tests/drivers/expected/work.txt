@@ -1,0 +1,11 @@
+hardware id 0 ROOT\\WORK, 22 bytes
+key of the device 0
+interface 0 \\??\\ROOT#WORK#0000#{5f3c7a11-1b2c-4d5e-8f90-a1b2c3d4e5f6}
+stack 2, below is the bus 1, top is ours 1
+start 0, below said 0
+direct: in 3 out 4096, mdl 1, bytes 4096
+request: 0, 3 bytes: 03 02 01
+request: 0, 3 bytes: 02 03 04
+remove, interface off 0
+unload, devices left 0
+work.sys: waits: no driver has anything to do: work is unloaded

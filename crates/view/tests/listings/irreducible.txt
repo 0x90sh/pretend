@@ -1,0 +1,27 @@
+--- function
+func 0x140001000 64 ?
+abi (rcx: i32, rdx: i32) -> (rax: i32) keeps f0e8 ffc0
+b0(v0: i32, v1: i32) @0x140001000
+  v2: i32 = con 0x0
+  v3: i1 = slt v0 v2
+  if v3 b1(v0) b2(v1)
+b1(v4: i32) @0x140001010
+  v5: i32 = con 0x7
+  v6: i32 = mul v4 v5
+  jump b2(v6)
+b2(v7: i32) @0x140001020
+  v8: i32 = con 0x64
+  v9: i1 = slt v8 v7
+  if v9 b3() b1(v7)
+b3() @0x140001030
+  ret v7
+--- view
+u32 sub_140001000(int a1, int a2) {
+    if (a1 >= 0) {
+    L2:
+        if (a2 > 100) return a2;
+        a1 = a2;
+    }
+    a2 = a1 * 7;
+    goto L2;
+}

@@ -1,0 +1,25 @@
+filters 0, on a volume 1
+1: context 0, 
+enlisted 0
+once more c01c001b
+  hears 1, context 1, a transaction 1
+  hears 2, context 1, a transaction 1
+  hears 4, context 1, a transaction 1
+commit 0
+  context 1 of kind 20 is gone
+2: context 0, 
+enlisted 0
+once more c01c001b
+  hears 1, context 2, a transaction 1
+  hears 2, context 2, a transaction 1
+  hears 4, context 2, a transaction 1
+  hears 40000000, context 2, a transaction 1
+commit 0
+  context 2 of kind 20 is gone
+3: context 0, 
+enlisted 0
+once more c01c001b
+  hears 8, context 3, a transaction 1
+  context 3 of kind 20 is gone
+roll back 0
+~kflt\.sys: waits: no driver has anything to do: kflt is unloaded.*

@@ -1,0 +1,7 @@
+module ntoskrnl.exe 1
+goes into what was packed
+hello from \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Services\\packed, pid 4, irql 0
+request: 0, 3 bytes: 5b 58 a5
+hello is gone
+the stub goes
+packed.sys: waits: no driver has anything to do: packed is unloaded

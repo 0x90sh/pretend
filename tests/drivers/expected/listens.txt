@@ -1,0 +1,3 @@
+EtwWriteTransfer(reghandle=Pretend.Listen, eventdescriptor=event 0 level 4 channel 11 keyword 0x10, activityid=0, relatedactivityid=0, userdatacount=5, userdata=Started {Path="C:\\in.sys" Count=3 Status=ACCESS_DENIED}) = 0
+EtwWrite(reghandle={8d0f6a32-52c4-4f7e-9a1b-3c7710e24502}, eventdescriptor=event 300 level 4, activityid=0, userdatacount=3, userdata=["C:\\in.sys" 0x3 0xc0000022]) = 0
+WmiTraceMessage(loggerhandle=0xffffffff00ff0012, messageflags=0x2b, messageguid={8d0f6a33-52c4-4f7e-9a1b-3c7710e24503}, messagenumber=0xa, data=["C:\\in.sys" 0x3]) = 0

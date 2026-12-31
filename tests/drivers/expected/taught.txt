@@ -1,0 +1,2 @@
+system calls go to nt 0, star 230010
+cr0 80050033, wp 1, smep 1, smap 1, efer d01

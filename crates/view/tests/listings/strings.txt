@@ -1,0 +1,54 @@
+--- names
+0x140001000 int check(const char *line);
+0x140003000 int puts(const char *text);
+0x140005000 "welcome \"home\"\n"
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64) -> (rax: i32) keeps f0e8 ffc0
+name v2 length
+b0(v0: i64) @0x140001000
+  v1: i64 = con 0x0
+  jump b1(v1)
+b1(v2: i64) @0x140001008
+  v3: i64 = add v0 v2
+  v4: i8 = load v3
+  v5: i8 = con 0x0
+  v6: i1 = eq v4 v5
+  if v6 b4() b2()
+b2() @0x140001010
+  v7: i8 = con 0x61
+  v8: i8 = sub v4 v7
+  v9: i8 = con 0x1a
+  v10: i1 = ult v8 v9
+  if v10 b3() b5()
+b3() @0x140001020
+  v11: i64 = con 0x1
+  v12: i64 = add v2 v11
+  jump b1(v12)
+b4() @0x140001030
+  v13: i64 = con 0x8
+  v14: i1 = eq v2 v13
+  if v14 b6() b5()
+b5() @0x140001040
+  v15: i32 = con 0x0
+  ret v15
+b6() @0x140001050
+  v16: i64 = image 0x140005000
+  v17 = call import 0x140003000 sp -0x28 (rcx: v16) -> (rax: i32) keeps f0e8 ffc0 reads writes
+  v18: i32 = con 0x1
+  ret v18
+--- view
+int check(const char *line) {
+    u64 length = 0;
+    while (1) {
+        u8 v1 = line[length];
+        if (v1 == 0) {
+            if (length != 8) break;
+            puts("welcome \"home\"\n");
+            return 1;
+        }
+        if (v1 < 'a' || v1 > 'z') break;
+        length++;
+    }
+    return 0;
+}

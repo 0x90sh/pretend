@@ -1,0 +1,1137 @@
+# System calls and their arguments, each with a letter for its type:
+# h handle  H pointer to a handle  a object attributes  n counted string  w string  s I/O status block
+# p address  x flags  r access rights  g page protection  u unsigned  d signed  l pointer to a 64-bit number
+# b:N input bytes with the length in argument N  o:N and O:N output bytes with the length in the status block or at
+#   the address in argument N  m message  W window  M message number  L string or atom  q quad  t time
+#   v:N registry value of the type in argument N  z size or address behind a pointer
+AcceptConnectPort port:H context:p message:p accept:u server:p client:p
+AccessCheck sd:p token:h rights:r mapping:p privileges:p size:p granted:p status:p
+AccessCheckByType sd:p self:p token:h rights:r types:p count:u mapping:p privileges:p size:p granted:p status:p
+AddAtomEx name:b:1 size:u atom:p flags:x
+AddAtom name:b:1 size:u atom:p
+AdjustPrivilegesToken token:h disable:u new:p size:u old:p needed:p
+AdjustGroupsToken token:h reset:u new:p size:u old:p needed:p
+AlertResumeThread thread:h count:p
+AlertThread thread:h
+AlertThreadByThreadId thread:u
+AlertThreadByThreadIdEx thread:u lock:p
+AlertMultipleThreadByThreadId threads:p count:u boost:p size:u
+AllocateLocallyUniqueId luid:p
+AllocateReserveObject handle:H attributes:a kind:u
+AllocateUserPhysicalPages process:h count:p frames:p
+AllocateUuids time:p range:p sequence:p seed:p
+AllocateVirtualMemory process:h base:z zerobits:x size:z type:x protect:g
+AllocateVirtualMemoryEx process:h base:z size:z type:x protect:g params:p count:u
+AlpcAcceptConnectPort port:H connection:h flags:x attributes:a portattributes:p context:p message:p msgattributes:p accept:u
+AlpcCancelMessage port:h flags:x context:p
+AlpcConnectPort port:H name:n attributes:a portattributes:p flags:x sid:p message:p size:p out:p in:p timeout:l
+AlpcConnectPortEx port:H connection:a client:a portattributes:p flags:x sd:p message:p size:p out:p in:p timeout:l
+AlpcCreatePort port:H attributes:a portattributes:p
+AlpcCreatePortSection port:h flags:x section:h size:x alpcsection:p actual:p
+AlpcCreateResourceReserve port:h flags:x size:u reserve:p
+AlpcCreateSectionView port:h flags:x view:p
+AlpcCreateSecurityContext port:h flags:x security:p
+AlpcDeletePortSection port:h flags:x section:h
+AlpcDeleteResourceReserve port:h flags:x reserve:x
+AlpcDeleteSectionView port:h flags:x view:p
+AlpcDeleteSecurityContext port:h flags:x context:h
+AlpcDisconnectPort port:h flags:x
+AlpcImpersonateClientOfPort port:h message:p flags:p
+AlpcOpenSenderProcess process:H port:h message:p flags:x access:r attributes:a
+AlpcOpenSenderThread thread:H port:h message:p flags:x access:r attributes:a
+AlpcQueryInformation port:h class:u buffer:p size:u needed:p
+AlpcQueryInformationMessage port:h message:p class:u buffer:p size:u needed:p
+AlpcSendWaitReceivePort port:h flags:x send:P sendattributes:p receive:p size:p receiveattributes:p timeout:l
+AlpcSetInformation port:h class:u buffer:p size:u
+ApphelpCacheControl command:u data:p
+AreMappedFilesTheSame one:p two:p
+AssignProcessToJobObject job:h process:h
+AssociateWaitCompletionPacket packet:h port:h object:h key:x context:x status:x info:x signaled:p
+CallbackReturn result:p size:u status:x
+CancelIoFile file:h io:s
+CancelIoFileEx file:h which:p io:s
+CancelSynchronousIoFile thread:h which:p io:s
+CancelTimer timer:h state:p
+CancelTimer2 timer:h params:p
+CancelWaitCompletionPacket packet:h remove:u
+ClearEvent event:h
+Close handle:h
+CloseObjectAuditAlarm subsystem:n id:p generate:u
+CompareObjects one:h two:h
+CompareSigningLevels one:u two:u
+CompareTokens one:h two:h equal:p
+CompressKey key:h
+CompleteConnectPort port:h
+ConnectPort port:H name:n qos:p client:p server:p max:p info:p size:p
+Continue context:p alert:u
+ContinueEx context:p argument:p
+ConvertBetweenAuxiliaryCounterAndPerformanceCounter to:u from:p into:p error:p
+CreateCompositionSurfaceHandle attributes:a access:r handle:H
+CreateDebugObject handle:H access:r attributes:a flags:x
+CreateDirectoryObject handle:H access:r attributes:a
+CreateDirectoryObjectEx handle:H access:r attributes:a shadow:h flags:x
+CopyFileChunk from:h to:h event:h io:s size:u offset:l target:l key:p targetkey:p flags:x
+CreateEvent handle:H access:r attributes:a type:u state:u
+CreateFile handle:H access:r attributes:a io:s size:l fileattributes:x share:x disposition:u options:x ea:p easize:u
+CreateIoCompletion handle:H access:r attributes:a count:u
+CreateIRTimer handle:H buffer:p access:r
+CreateJobObject handle:H access:r attributes:a
+CreateKey handle:H access:r attributes:a index:u class:n options:x disposition:p
+CreateKeyedEvent handle:H access:r attributes:a flags:x
+CreateKeyTransacted handle:H access:r attributes:a index:u class:n options:x transaction:h disposition:p
+CreateLowBoxToken token:H existing:h access:r attributes:a sid:p count:u caps:p handles:u list:p
+CreateMailslotFile handle:H access:r attributes:a io:s options:x quota:u max:u timeout:l
+CreateMutant handle:H access:r attributes:a owned:u
+CreateNamedPipeFile handle:H access:r attributes:a io:s share:x disposition:u options:x type:u readmode:u completion:u max:u in:u out:u timeout:l
+CreatePagingFile name:n min:l max:l priority:u
+CreatePartition parent:h handle:H access:r attributes:a node:u
+CreatePort port:H attributes:a info:u message:u pool:u
+CreatePrivateNamespace handle:H access:r attributes:a boundary:p
+CreateProcess handle:H access:r attributes:a parent:h inherit:u section:h debug:h token:h
+CreateProcessEx handle:H access:r attributes:a parent:h flags:x section:h debug:h token:h reserved:u
+CreateProcessStateChange handle:H access:r attributes:a process:h reserved:x
+CreateThreadStateChange handle:H access:r attributes:a thread:h reserved:x
+ChangeProcessState change:h process:h action:u more:p size:u reserved:x
+ChangeThreadState change:h thread:h action:u more:p size:u reserved:x
+CreateSection handle:H access:r attributes:a size:l protect:g kind:x file:h
+CreateSectionEx handle:H access:r attributes:a size:l protect:g kind:x file:h params:p count:u
+CreateSemaphore handle:H access:r attributes:a count:d max:d
+CreateSymbolicLinkObject handle:H access:r attributes:a target:n
+CreateThread handle:H access:r attributes:a process:h client:p context:p teb:p suspended:u
+CreateThreadEx handle:H access:r attributes:a process:h start:p argument:x flags:x zerobits:x stack:x maxstack:x list:p
+CreateTimer handle:H access:r attributes:a type:u
+CreateTimer2 handle:H reserved:p attributes:a flags:x access:r
+CreateToken handle:H access:r attributes:a type:u id:p expires:p user:p groups:p privileges:p owner:p primary:p dacl:p source:p
+CreateTransaction handle:H access:r attributes:a uow:p tm:h options:x isolation:u flags:x timeout:l text:n
+CreateUserProcess process:H thread:H processaccess:r threadaccess:r processattributes:a threadattributes:a processflags:x threadflags:x parameters:p create:p list:p
+CreateWaitCompletionPacket handle:H access:r attributes:a
+CreateWaitablePort port:H attributes:a info:u message:u pool:u
+CreateWnfStateName name:p lifetime:u scope:u permanent:u type:p max:u sd:p
+CreateWorkerFactory handle:H access:r attributes:a port:h process:h start:p context:p max:u reserve:x commit:x
+DCompositionBoostCompositorClock on:u
+DCompositionCommitChannel channel:x batch:p zero:p end:u
+DCompositionCreateAndBindSharedSection channel:x resource:u size:x section:H
+DCompositionCreateChannel channel:p size:p memory:p
+DCompositionDestroyChannel channel:x flags:x
+DCompositionEnableMMCSS on:u
+DCompositionGetBatchId channel:x kind:u batch:p
+DCompositionGetDeletedResources channel:x room:u tags:p count:p
+DCompositionGetFrameId kind:u frame:p
+DCompositionGetFrameIdFromBatchId channel:x batch:u frame:p
+DCompositionGetFrameStatistics out:p more:p
+DCompositionGetStatistics frame:p out:p room:u targets:p count:p
+DCompositionGetTargetStatistics frame:p target:p out:p
+DCompositionProcessChannelBatchBuffer channel:x size:x done:p gone:p
+DCompositionReleaseAllResources channel:x gone:p
+DCompositionSetChannelCommitCompletionEvent channel:x event:h
+DCompositionSetChannelConnectionId channel:x id:u
+DCompositionSynchronize channel:x number:p
+DCompositionTelemetrySetApplicationId channel:x size:x name:b:1
+DCompositionWaitForChannel channel:x kind:u
+DCompositionWaitForCompositorClock count:u handles:p milliseconds:u
+DebugActiveProcess process:h debug:h
+DebugContinue debug:h client:p status:x
+DelayExecution alertable:u time:l
+DeleteAtom atom:x
+DeleteBootEntry id:u
+DeleteFile attributes:a
+DeleteKey key:h
+DeleteObjectAuditAlarm subsystem:n id:p generate:u
+DeletePrivateNamespace handle:h
+DeleteValueKey key:h name:n
+DeleteWnfStateData name:p scope:p
+DeleteWnfStateName name:p
+DeviceIoControlFile file:h event:h apc:p context:p io:s code:x in:b:7 insize:u out:p outsize:u
+DisplayString text:n
+DuplicateObject sourceprocess:h source:h targetprocess:h target:H access:r attributes:x options:x
+DuplicateToken token:h access:r attributes:a effective:u type:u new:H
+EnumerateBootEntries buffer:p size:p
+EnumerateKey key:h index:u class:u buffer:p size:u needed:p
+EnumerateSystemEnvironmentValuesEx class:u buffer:p size:p
+EnumerateValueKey key:h index:u class:u buffer:p size:u needed:p
+ExtendSection section:h size:l
+FilterToken token:h flags:x disable:p delete:p restrict:p new:H
+FindAtom name:b:1 size:u atom:p
+FlushBuffersFile file:h io:s
+FlushBuffersFileEx file:h flags:x params:p size:u io:s
+FlushInstructionCache process:h base:p size:x
+FlushKey key:h
+FlushProcessWriteBuffers
+FlushVirtualMemory process:h base:z size:z io:s
+FlushWriteBuffer
+FreeUserPhysicalPages process:h count:p frames:p
+FreeVirtualMemory process:h base:z size:z type:x
+FreezeRegistry timeout:u
+FsControlFile file:h event:h apc:p context:p io:s code:x in:b:7 insize:u out:p outsize:u
+GetCachedSigningLevel file:h flags:p level:p thumb:p size:p algorithm:p
+GetCompleteWnfStateSubscription old:p id:p mask:x status:x descriptor:p size:u
+GetContextThread thread:h context:p
+GetCurrentProcessorNumber
+GetCurrentProcessorNumberEx number:p
+GetDevicePowerState device:h state:p
+GetMUIRegistryInfo flags:x size:p data:p
+GetNextProcess process:h access:r attributes:x flags:x new:H
+GetNextThread process:h thread:h access:r attributes:x flags:x new:H
+GetNlsSectionPtr type:u data:u context:p section:p size:p
+GetNotificationResourceManager rm:h buffer:p size:u timeout:l needed:p async:u context:p
+GetWriteWatch process:h flags:x base:p size:x addresses:p count:p granularity:p
+ImpersonateAnonymousToken thread:h
+ImpersonateThread server:h client:h qos:p
+InitializeNlsFiles base:p locale:p size:p
+InitializeRegistry condition:u
+InitiatePowerAction action:u state:u flags:x async:u
+IsOneCoreTransformMode
+IsProcessInJob process:h job:h
+IsSystemResumeAutomatic
+IsUILanguageComitted
+ListenPort port:h message:p
+LoadDriver name:n
+LoadKey key:a file:a
+LoadKey2 key:a file:a flags:x
+LoadKeyEx key:a file:a flags:x trust:h event:h access:r root:H io:s
+LockFile file:h event:h apc:p context:p io:s offset:l size:l key:x now:u exclusive:u
+LockProductActivationKeys one:p two:p
+LockVirtualMemory process:h base:z size:z type:x
+MakePermanentObject handle:h
+MakeTemporaryObject handle:h
+ManageHotPatch class:u data:p size:u needed:p
+ManagePartition target:h source:h class:u data:p size:u
+MapCMFModule what:x index:u info:p flags:p size:p base:p
+MapUserPhysicalPages base:p count:u frames:p
+MapUserPhysicalPagesScatter bases:p count:u frames:p
+MapViewOfSection section:h process:h base:z zerobits:x commit:x offset:l size:z inherit:u type:x protect:g
+MapViewOfSectionEx section:h process:h base:z offset:l size:z type:x protect:g params:p count:u
+NotifyChangeDirectoryFile file:h event:h apc:p context:p io:s buffer:p size:u filter:x tree:u
+NotifyChangeDirectoryFileEx file:h event:h apc:p context:p io:s buffer:p size:u filter:x tree:u class:u
+NotifyChangeKey key:h event:h apc:p context:p io:s filter:x tree:u buffer:p size:u async:u
+NotifyChangeMultipleKeys key:h count:u others:p event:h apc:p context:p io:s filter:x tree:u buffer:p size:u async:u
+NotifyChangeSession session:h sequence:u time:p event:u new:u old:u data:p size:u
+OpenDirectoryObject handle:H access:r attributes:a
+OpenEvent handle:H access:r attributes:a
+OpenFile handle:H access:r attributes:a io:s share:x options:x
+OpenIoCompletion handle:H access:r attributes:a
+OpenJobObject handle:H access:r attributes:a
+OpenKey handle:H access:r attributes:a
+OpenKeyEx handle:H access:r attributes:a options:x
+OpenKeyTransacted handle:H access:r attributes:a transaction:h
+OpenKeyTransactedEx handle:H access:r attributes:a options:x transaction:h
+OpenKeyedEvent handle:H access:r attributes:a
+OpenMutant handle:H access:r attributes:a
+OpenPartition handle:H access:r attributes:a
+OpenPrivateNamespace handle:H access:r attributes:a boundary:p
+OpenProcess handle:H access:r attributes:a client:p
+OpenProcessToken process:h access:r token:H
+OpenProcessTokenEx process:h access:r attributes:x token:H
+OpenSection handle:H access:r attributes:a
+OpenSemaphore handle:H access:r attributes:a
+OpenSession handle:H access:r attributes:a
+OpenSymbolicLinkObject handle:H access:r attributes:a
+OpenThread handle:H access:r attributes:a client:p
+OpenThreadToken thread:h access:r self:u token:H
+OpenThreadTokenEx thread:h access:r self:u attributes:x token:H
+OpenTimer handle:H access:r attributes:a
+OpenTransactionManager handle:H access:r attributes:a log:n id:p options:x
+OpenTransaction handle:H access:r attributes:a uow:p tm:h
+OpenRegistryTransaction handle:H access:r attributes:a
+OpenResourceManager handle:H access:r tm:h id:p attributes:a
+OpenEnlistment handle:H access:r rm:h id:p attributes:a
+PowerInformation class:u in:b:2 insize:u out:p outsize:u
+PrivilegeCheck token:h privileges:p result:p
+PrivilegeObjectAuditAlarm subsystem:n id:p token:h access:r privileges:p granted:u
+PrivilegedServiceAuditAlarm subsystem:n service:n token:h privileges:p granted:u
+ProtectVirtualMemory process:h base:z size:z protect:g old:p
+PssCaptureVaSpaceBulk process:h base:p info:p size:u needed:p
+PulseEvent event:h state:p
+QueryAttributesFile attributes:a info:p
+QueryAuxiliaryCounterFrequency frequency:p
+QueryBootEntryOrder ids:p count:p
+QueryBootOptions options:p size:p
+QueryDebugFilterState component:u level:u
+QueryDefaultLocale user:u locale:p
+QueryDefaultUILanguage language:p
+QueryDirectoryFile file:h event:h apc:p context:p io:s buffer:p size:u class:u single:u pattern:n restart:u
+QueryDirectoryFileEx file:h event:h apc:p context:p io:s buffer:p size:u class:u flags:x pattern:n
+QueryDirectoryObject directory:h buffer:p size:u single:u restart:u context:p needed:p
+QueryDriverEntryOrder ids:p count:p
+QueryEaFile file:h io:s buffer:p size:u single:u list:p listsize:u index:p restart:u
+QueryEvent event:h class:u buffer:p size:u needed:p
+QueryFullAttributesFile attributes:a info:p
+QueryInformationAtom atom:x class:u buffer:p size:u needed:p
+QueryInformationByName attributes:a io:s buffer:p size:u class:u
+QueryInformationCpuPartition partition:h class:u buffer:p size:u needed:p
+QueryInformationFile file:h io:s buffer:p size:u class:u
+QueryInformationJobObject job:h class:u buffer:p size:u needed:p
+QueryInformationPort port:h class:u buffer:p size:u needed:p
+QueryInformationProcess process:h class:u buffer:p size:u needed:p
+QueryInformationThread thread:h class:u buffer:p size:u needed:p
+QueryInformationToken token:h class:u buffer:p size:u needed:p
+QueryInformationTransaction transaction:h class:u buffer:p size:u needed:p
+QueryInformationWorkerFactory factory:h class:u buffer:p size:u needed:p
+QueryInstallUILanguage language:p
+QueryIoCompletion port:h class:u buffer:p size:u needed:p
+QueryIoRingCapabilities size:u buffer:p
+QueryKey key:h class:u buffer:p size:u needed:p
+QueryLicenseValue name:n type:p buffer:p size:u needed:p
+QueryMultipleValueKey key:h entries:p count:u buffer:p size:p needed:p
+QueryMutant mutant:h class:u buffer:p size:u needed:p
+QueryObject handle:h class:u buffer:p size:u needed:p
+QueryOpenSubKeys key:a count:p
+QueryOpenSubKeysEx key:a size:u buffer:p needed:p
+QueryPerformanceCounter counter:q frequency:p
+QueryPortInformationProcess
+QueryQuotaInformationFile file:h io:s buffer:p size:u single:u list:p listsize:u sid:p restart:u
+QuerySection section:h class:u buffer:p size:u needed:p
+QuerySecurityAttributesToken token:h names:p count:u buffer:p size:u needed:p
+QuerySecurityObject handle:h info:x sd:p size:u needed:p
+QuerySecurityPolicy policy:n key:n value:n type:p buffer:p size:p
+QuerySemaphore semaphore:h class:u buffer:p size:u needed:p
+QuerySymbolicLinkObject link:h target:n needed:p
+QuerySystemEnvironmentValue name:n value:p size:u needed:p
+QuerySystemEnvironmentValueEx name:n guid:p value:p size:p attributes:p
+QuerySystemInformation class:u buffer:p size:u needed:p
+QuerySystemInformationEx class:u in:b:2 insize:u buffer:p size:u needed:p
+QuerySystemTime time:t
+QueryTimer timer:h class:u buffer:p size:u needed:p
+QueryTimerResolution max:p min:p current:p
+QueryValueKey key:h name:n class:u buffer:v:2 size:u needed:p
+QueryVirtualMemory process:h base:p class:u buffer:p size:x needed:p
+QueryVolumeInformationFile file:h io:s buffer:p size:u class:u
+QueryWnfStateData name:p type:p scope:p stamp:p buffer:p size:p
+QueryWnfStateNameInformation name:p class:u scope:p buffer:p size:u
+QueueApcThread thread:h routine:p arg1:x arg2:x arg3:x
+QueueApcThreadEx thread:h reserve:h routine:p arg1:x arg2:x arg3:x
+QueueApcThreadEx2 thread:h reserve:h flags:x routine:p arg1:x arg2:x arg3:x
+RaiseException record:p context:p first:u
+RaiseHardError status:x count:u mask:x params:p options:u response:p
+ReadFile file:h event:h apc:p context:p io:s buffer:o:4 size:u offset:l key:p
+ReadFileScatter file:h event:h apc:p context:p io:s segments:p size:u offset:l key:p
+ReadRequestData port:h message:p index:u buffer:p size:x done:p
+ReadVirtualMemory process:h base:p buffer:O:4 size:x done:p
+ReadVirtualMemoryEx process:h base:p buffer:p size:x done:p flags:x
+RegisterThreadTerminatePort port:h
+ReleaseKeyedEvent handle:h key:x alertable:u timeout:l
+ReleaseMutant mutant:h old:p
+ReleaseSemaphore semaphore:h count:d old:p
+ReleaseWorkerFactoryWorker factory:h
+RemoveIoCompletion port:h key:p context:p io:s timeout:l
+RemoveIoCompletionEx port:h list:p count:u removed:p timeout:l alertable:u
+RemoveProcessDebug process:h debug:h
+RenameKey key:h name:n
+ReplaceKey new:a target:h old:a
+ReplacePartitionUnit target:n spare:n flags:x
+ReplyPort port:h message:p
+ReplyWaitReceivePort port:h context:p reply:p message:p
+ReplyWaitReceivePortEx port:h context:p reply:p message:p timeout:l
+ReplyWaitReplyPort port:h message:p
+RequestPort port:h message:p
+RequestWaitReplyPort port:h request:p reply:p
+ResetEvent event:h state:p
+ResetWriteWatch process:h base:p size:x
+RestoreKey key:h file:h flags:x
+ResumeProcess process:h
+ResumeThread thread:h count:p
+RevertContainerImpersonation
+RollbackTransaction transaction:h wait:u
+CommitTransaction transaction:h wait:u
+SetInformationTransaction transaction:h class:u buffer:p size:u
+EnumerateTransactionObject root:h type:u cursor:p size:u needed:p
+CreateRegistryTransaction handle:H access:r attributes:a options:x
+CommitRegistryTransaction transaction:h flags:x
+RollbackRegistryTransaction transaction:h flags:x
+CreateTransactionManager handle:H access:r attributes:a log:n options:x strength:u
+QueryInformationTransactionManager tm:h class:u buffer:p size:u needed:p
+SetInformationTransactionManager tm:h class:u buffer:p size:u
+RecoverTransactionManager tm:h
+RollforwardTransactionManager tm:h clock:l
+RenameTransactionManager log:n id:p
+CreateResourceManager handle:H access:r tm:h id:p attributes:a options:x text:n
+CreateEnlistment handle:H access:r rm:h transaction:h attributes:a options:x mask:x key:p
+QueryInformationResourceManager rm:h class:u buffer:p size:u needed:p
+SetInformationResourceManager rm:h class:u buffer:p size:u
+RecoverResourceManager rm:h
+PropagationComplete rm:h cookie:u size:u buffer:p
+PropagationFailed rm:h cookie:u status:x
+QueryInformationEnlistment enlistment:h class:u buffer:p size:u needed:p
+SetInformationEnlistment enlistment:h class:u buffer:p size:u
+RecoverEnlistment enlistment:h key:p
+PrePrepareEnlistment enlistment:h clock:p
+PrepareEnlistment enlistment:h clock:p
+CommitEnlistment enlistment:h clock:p
+RollbackEnlistment enlistment:h clock:p
+PrePrepareComplete enlistment:h clock:p
+PrepareComplete enlistment:h clock:p
+CommitComplete enlistment:h clock:p
+ReadOnlyEnlistment enlistment:h clock:p
+RollbackComplete enlistment:h clock:p
+SaveKey key:h file:h
+SaveKeyEx key:h file:h format:x
+SecureConnectPort port:H name:n qos:p client:p sid:p server:p max:p info:p size:p
+SetCachedSigningLevel flags:x level:u files:p count:u target:h
+SetContextThread thread:h context:p
+SetDebugFilterState component:u level:u state:u
+SetDefaultHardErrorPort port:h
+SetDefaultLocale user:u locale:x
+SetDefaultUILanguage language:x
+SetEaFile file:h io:s buffer:p size:u
+SetEvent event:h state:p
+SetEventEx event:h lock:p
+SetEventBoostPriority event:h
+SetHighEventPair pair:h
+SetInformationDebugObject debug:h class:u buffer:p size:u needed:p
+SetInformationFile file:h io:s buffer:p size:u class:u
+SetInformationIoRing ring:h class:u size:u buffer:p
+SetInformationJobObject job:h class:u buffer:p size:u
+SetInformationKey key:h class:u buffer:p size:u
+SetInformationObject handle:h class:u buffer:p size:u
+SetInformationProcess process:h class:u buffer:p size:u
+SetInformationSymbolicLink link:h class:u buffer:p size:u
+SetInformationThread thread:h class:u buffer:p size:u
+SetInformationToken token:h class:u buffer:p size:u
+SetInformationVirtualMemory process:h class:u count:u entries:p info:p size:u
+SetInformationWorkerFactory factory:h class:u buffer:p size:u
+SetIntervalProfile interval:u source:u
+SetIoCompletion port:h key:x context:x status:x info:x
+SetIoCompletionEx port:h packet:h key:x context:x status:x info:x
+SetLdtEntries one:u low:x high:x two:u low2:x high2:x
+SetSecurityObject handle:h info:x sd:p
+SetSystemEnvironmentValue name:n value:n
+SetSystemInformation class:u buffer:b:2 size:u
+SetSystemPowerState action:u state:u flags:x
+SetSystemTime new:l old:p
+SetThreadExecutionState flags:x old:p
+SetTimer timer:h due:l apc:p context:p resume:u period:d state:p
+SetTimer2 timer:h due:l period:l params:p
+SetTimerEx timer:h class:u buffer:p size:u
+SetTimerResolution wanted:u set:u current:p
+SetUuidSeed seed:p
+SetValueKey key:h name:n index:u type:u data:b:5 size:u
+SetVolumeInformationFile file:h io:s buffer:p size:u class:u
+SetWnfProcessNotificationEvent event:h
+ShutdownSystem action:u
+ShutdownWorkerFactory factory:h pending:p
+SignalAndWaitForSingleObject signal:h wait:h alertable:u timeout:l
+SinglePhaseReject enlistment:h clock:p
+StartProfile profile:h
+StopProfile profile:h
+SubscribeWnfStateChange name:p stamp:u mask:x id:p
+SuspendProcess process:h
+SuspendThread thread:h count:p
+SystemDebugControl command:u in:b:2 insize:u out:p outsize:u needed:p
+TerminateEnclave base:p flags:x
+TerminateJobObject job:h status:x
+TerminateProcess process:h status:x
+TerminateThread thread:h status:x
+TestAlert
+ThawRegistry
+TokenManagerCreateCompositionTokenHandle surface:p a:u b:u count:p number:p handle:H
+TraceControl code:u in:b:2 insize:u out:p outsize:u needed:p
+TraceEvent trace:x flags:x size:u fields:p
+TranslateFilePath path:p type:u out:p size:p
+UmsThreadYield param:p
+UnloadDriver name:n
+UnloadKey key:a
+UnloadKey2 key:a flags:x
+UnlockFile file:h io:s offset:l size:l key:x
+UnlockVirtualMemory process:h base:z size:z type:x
+UnmapViewOfSection process:h base:p
+UnmapViewOfSectionEx process:h base:p flags:x
+UnsubscribeWnfStateChange name:p
+UpdateWnfStateData name:p buffer:p size:u type:p scope:p stamp:u check:u
+VdmControl service:u data:p
+WaitForAlertByThreadId address:p timeout:l
+WaitForDebugEvent debug:h alertable:u timeout:l event:p
+WaitForKeyedEvent handle:h key:x alertable:u timeout:l
+WaitForMultipleObjects count:u handles:p kind:u alertable:u timeout:l
+WaitForMultipleObjects32 count:u handles:p kind:u alertable:u timeout:l
+WaitForSingleObject handle:h alertable:u timeout:l
+WaitForWorkViaWorkerFactory factory:h packets:p count:u returned:p deferred:p
+WorkerFactoryWorkerReady factory:h
+WriteFile file:h event:h apc:p context:p io:s buffer:b:6 size:u offset:l key:p
+WriteFileGather file:h event:h apc:p context:p io:s segments:p size:u offset:l key:p
+WriteRequestData port:h message:p index:u buffer:p size:x done:p
+WriteVirtualMemory process:h base:p buffer:b:3 size:x done:p
+YieldExecution
+Wow64AllocateVirtualMemory64 process:h base:z zerobits:x size:z type:x protect:g
+
+# win32u
+GdiAbortPath dc:x
+GdiAddFontMemResourceEx memory:p size:u design:p designsize:u count:p
+GdiAddFontResourceW files:p chars:u number:u flags:x thread:u design:p
+GdiAlphaBlend dc:x x:d y:d cx:d cy:d from:x fromx:d fromy:d fromcx:d fromcy:d blend:x color:x
+GdiAngleArc dc:x x:d y:d radius:d start:x sweep:x
+GdiAnyLinkedFonts
+GdiArcInternal kind:u dc:x left:d top:d right:d bottom:d xs:d ys:d xe:d ye:d
+GdiBeginGdiRendering bitmap:x discard:u
+GdiBeginPath dc:x
+GdiBitBlt dc:x x:d y:d cx:d cy:d from:x fromx:d fromy:d rop:x back:x flags:x
+GdiClearBitmapAttributes bitmap:x flags:x
+GdiClearBrushAttributes brush:x flags:x
+GdiCloseFigure dc:x
+GdiCombineRgn to:x a:x b:x how:u
+GdiComputeXformCoefficients dc:x
+GdiCreateBitmap cx:d cy:d planes:u bits:u points:p
+GdiCreateCompatibleBitmap dc:x cx:d cy:d
+GdiCreateCompatibleDC dc:x
+GdiCreateColorSpace space:p
+GdiSetColorSpace dc:x space:x
+GdiDeleteColorSpace space:x
+GdiUpdateTransform dc:x
+GdiGetDCDpiScaleValue dc:x
+GdiGetBitmapDpiScaleValue bitmap:x
+GdiGetPublicFontTableChangeCookie
+GdiQueryFonts list:p count:u time:p
+GdiDrawEscape dc:x escape:u insize:u in:p
+GdiStartDoc dc:x info:p banding:p job:d
+GdiStartPage dc:x
+GdiEndPage dc:x
+GdiEndDoc dc:x
+GdiAbortDoc dc:x
+GdiCreateDIBBrush info:p usage:u size:u isdib:u pen:u client:p
+GdiCreateDIBSection dc:x section:h offset:x info:p usage:u size:u flags:x color:x points:p
+GdiCreateDIBitmapInternal dc:x cx:d cy:d init:x points:p info:p usage:u infosize:u size:u flags:x transform:x
+GdiCreateEllipticRgn left:d top:d right:d bottom:d
+GdiConvertMetafileRect dc:x rect:p
+GdiCreateClientObj type:x
+GdiDeleteClientObj object:x
+GdiCreateMetafileDC dc:x
+GdiMonoBitmap bitmap:x
+GdiCreateHalftonePalette dc:x
+GdiCreateHatchBrushInternal style:u color:x pen:u
+GdiCreatePaletteInternal palette:p entries:u
+GdiCreatePatternBrushInternal bitmap:x pen:u bits8:u
+GdiCreatePen style:u width:d color:x brush:x
+GdiCreateRectRgn left:d top:d right:d bottom:d
+GdiCreateRoundRectRgn left:d top:d right:d bottom:d cx:d cy:d
+GdiCreateSolidBrush color:x brush:x
+GdiDeleteObjectApp object:x
+GdiDoPalette palette:x start:u entries:u colors:p what:u in:u
+GdiDrawStream dc:x size:u stream:p
+GdiEllipse dc:x left:d top:d right:d bottom:d
+GdiEndGdiRendering bitmap:x discard:u flags:p
+GdiEndPath dc:x
+GdiEnumFonts dc:x kind:u flags:x chars:u name:p charset:u size:p buffer:p
+GdiEnumObjects dc:x kind:u size:u buffer:p
+GdiCancelDC dc:x
+GdiEnableEudc on:u
+GdiSetUMPDSandboxState on:u
+GdiGetMonitorID dc:x size:u name:p
+GdiEqualRgn a:x b:x
+GdiExcludeClipRect dc:x left:d top:d right:d bottom:d
+GdiExtCreatePen style:x width:u brush:u color:x client:p hatch:p count:u styles:p size:u old:u brushhandle:x
+GdiExtCreateRegion transform:p size:u data:p
+GdiExtEscape dc:x driver:p driverlen:u escape:u insize:u in:p outsize:u out:p
+GdiExtFloodFill dc:x x:d y:d color:x kind:u
+GdiExtGetObjectW object:x size:u buffer:p
+GdiExtSelectClipRgn dc:x region:x how:u
+GdiExtTextOutW dc:x x:d y:d flags:x rect:p text:w chars:u widths:p codepage:u
+GdiFillPath dc:x
+GdiFillRgn dc:x region:x brush:x
+GdiFlattenPath dc:x
+GdiFlush
+GdiFontIsLinked dc:x
+GdiFrameRgn dc:x region:x brush:x cx:d cy:d
+GdiGetAndSetDCDword dc:x what:u value:x old:p
+GdiGetAppClipBox dc:x rect:p
+GdiGetBitmapBits bitmap:x size:u buffer:p
+GdiGetBitmapDimension bitmap:x size:p
+GdiGetBoundsRect dc:x rect:p flags:x
+GdiGetCharABCWidthsW dc:x first:u count:u chars:p flags:x buffer:p
+GdiGetCharSet dc:x
+GdiGetCharWidthInfo dc:x info:p
+GdiGetCharWidthW dc:x first:u count:u chars:p flags:x buffer:p
+GdiGetCharacterPlacementW dc:x text:w chars:u room:d results:p flags:x
+GdiGetColorAdjustment dc:x adjustment:p
+GdiGetCurrentDpiInfo monitor:x info:p
+GdiGetDCDword dc:x what:u value:p
+GdiGetDCObject dc:x kind:x
+GdiGetDCPoint dc:x what:u point:p
+GdiGetDCforBitmap bitmap:x
+GdiGetDIBitsInternal dc:x bitmap:x start:u rows:u points:p info:p usage:u size:u infosize:u
+GdiGetDeviceCaps dc:x index:u
+GdiGetDeviceCapsAll dc:x caps:p
+GdiGetEntry handle:x entry:p
+GdiScaleViewportExtEx dc:x xup:d xdown:d yup:d ydown:d old:p
+GdiScaleWindowExtEx dc:x xup:d xdown:d yup:d ydown:d old:p
+DxgkEnumAdapters3 list:p
+DxgkGetProperties info:p
+DxgkIsFeatureEnabled info:p
+DxgkSetProperties info:p
+GdiDdDDICacheHybridQueryValue info:p
+GdiDdDDICheckOcclusion info:p
+GdiDdDDICloseAdapter info:p
+GdiDdDDIConfigureSharedResource info:p
+GdiDdDDICreateAllocation info:p
+GdiDdDDICreateContextVirtual info:p
+GdiDdDDICreateDevice info:p
+GdiDdDDICreatePagingQueue info:p
+GdiDdDDICreateSynchronizationObject info:p
+GdiDdDDIDestroyAllocation info:p
+GdiDdDDIDestroyAllocation2 info:p
+GdiDdDDIDestroyContext info:p
+GdiDdDDIDestroyDevice info:p
+GdiDdDDIDestroyPagingQueue info:p
+GdiDdDDIDestroySynchronizationObject info:p
+GdiDdDDIEnumAdapters list:p
+GdiDdDDIEnumAdapters2 list:p
+GdiDdDDIEscape info:p
+GdiDdDDIGetCachedHybridQueryValue info:p
+GdiDdDDIGetDeviceState info:p
+GdiDdDDIGetProcessSchedulingPriorityClass process:h class:p
+GdiDdDDILock info:p
+GdiDdDDILock2 info:p
+GdiDdDDIOpenAdapterFromDeviceName info:p
+GdiDdDDIOpenAdapterFromGdiDisplayName info:p
+GdiDdDDIOpenAdapterFromHdc info:p
+GdiDdDDIOpenAdapterFromLuid info:p
+GdiDdDDIPresent info:p
+GdiDdDDIShareObjects count:u things:p attributes:a access:r handle:H
+GdiDdDDIQueryAdapterInfo info:p
+GdiDdDDIQueryStatistics info:p
+GdiDdDDISetProcessDeviceRemovalSupport info:p
+GdiDdDDISetProcessSchedulingPriorityClass process:h class:u
+GdiDdDDISignalSynchronizationObjectFromCpu info:p
+GdiDdDDISignalSynchronizationObjectFromGpu info:p
+GdiDdDDISignalSynchronizationObjectFromGpu2 info:p
+GdiDdDDISubmitCommand info:p
+GdiDdDDIUnlock info:p
+GdiDdDDIUnlock2 info:p
+GdiDdDDIWaitForSynchronizationObjectFromCpu info:p
+GdiDdDDIWaitForSynchronizationObjectFromGpu info:p
+GdiGetFontData dc:x table:x offset:u buffer:p size:u
+GdiGetFontFileData id:x file:u offset:p buffer:p size:q
+GdiGetFontFileInfo id:x file:u info:p size:q needed:p
+GdiGetFontUnicodeRanges dc:x ranges:p
+GdiGetGlyphIndicesW dc:x text:w chars:u glyphs:p flags:x
+GdiGetGlyphOutline dc:x char:u format:u metrics:p size:u buffer:p matrix:p ignorerotation:u
+GdiGetKerningPairs dc:x count:u pairs:p
+GdiGetMiterLimit dc:x limit:p
+GdiGetNearestColor dc:x color:x
+GdiGetNearestPaletteIndex palette:x color:x
+GdiGetOutlineTextMetricsInternalW dc:x size:u buffer:p tmd:p
+GdiGetPath dc:x points:p kinds:p room:d
+GdiGetPixel dc:x x:d y:d
+GdiGetRandomRgn dc:x region:x which:d
+GdiGetRasterizerCaps caps:p size:u
+GdiGetRealizationInfo dc:x info:p
+GdiGetRegionData region:x size:u buffer:p
+GdiGetRgnBox region:x rect:p
+GdiGetSystemPaletteUse dc:x
+GdiGetTextCharsetInfo dc:x signature:p flags:x
+GdiGetTextExtent dc:x text:w chars:u size:p flags:x
+GdiGetTextExtentExW dc:x text:w chars:u room:d fit:p widths:p size:p flags:x
+GdiGetTextFaceW dc:x chars:u buffer:p alias:u
+GdiGetTextMetricsW dc:x metrics:p size:u
+GdiGetTransform dc:x what:x transform:p
+GdiGetWidthTable dc:x special:u chars:p count:u widths:p data:p flags:p
+GdiGradientFill dc:x vertices:p count:u mesh:p meshcount:u mode:u
+GdiHfontCreate font:p size:u kind:u flags:x client:p
+GdiInit
+GdiInit2
+GdiIntersectClipRect dc:x left:d top:d right:d bottom:d
+GdiInvertRgn dc:x region:x
+GdiLineTo dc:x x:d y:d
+GdiMakeInfoDC dc:x set:u
+GdiMaskBlt dc:x x:d y:d cx:d cy:d from:x fromx:d fromy:d mask:x maskx:d masky:d rop:x color:x
+GdiMirrorWindowOrg dc:x
+GdiCombineTransform to:p a:p b:p
+GdiModifyWorldTransform dc:x transform:p mode:u
+GdiMoveTo dc:x x:d y:d old:p
+GdiOffsetClipRgn dc:x dx:d dy:d
+GdiOffsetRgn region:x dx:d dy:d
+GdiOpenDCW device:n mode:p output:p kind:u display:u info:p driver:p printer:p
+GdiPatBlt dc:x x:d y:d cx:d cy:d rop:x
+GdiPathToRegion dc:x
+GdiPlgBlt dc:x points:p from:x x:d y:d cx:d cy:d mask:x maskx:d masky:d color:x
+GdiPolyDraw dc:x points:p kinds:p count:u
+GdiPolyPatBlt dc:x rop:x rects:p count:u mode:u
+GdiPolyPolyDraw dc:x points:p counts:p polygons:u kind:u
+GdiPolyTextOutW dc:x texts:p count:u codepage:u
+GdiPtInRegion region:x x:d y:d
+GdiPtVisible dc:x x:d y:d
+GdiQueryFontAssocInfo dc:x
+GdiRectInRegion region:x rect:p
+GdiRectVisible dc:x rect:p
+GdiRectangle dc:x left:d top:d right:d bottom:d
+GdiRemoveFontMemResourceEx font:x
+GdiRemoveFontResourceW files:p chars:u number:u flags:x thread:u design:p
+GdiResizePalette palette:x entries:u
+GdiRestoreDC dc:x level:d
+GdiRoundRect dc:x left:d top:d right:d bottom:d cx:d cy:d
+GdiSaveDC dc:x
+GdiSelectBitmap dc:x bitmap:x
+GdiSelectBrush dc:x brush:x
+GdiSelectClipPath dc:x how:u
+GdiSelectFont dc:x font:x
+GdiSelectPen dc:x pen:x
+GdiSetBitmapAttributes bitmap:x flags:x
+GdiSetBitmapBits bitmap:x size:u points:p
+GdiSetBitmapDimension bitmap:x cx:d cy:d old:p
+GdiSetBoundsRect dc:x rect:p flags:x
+GdiSetBrushAttributes brush:x flags:x
+GdiSetBrushOrg dc:x x:d y:d old:p
+GdiSetColorAdjustment dc:x adjustment:p
+GdiSetDIBitsToDeviceInternal dc:x x:d y:d cx:u cy:u fromx:d fromy:d start:u rows:u points:p info:p usage:u size:u infosize:u transform:u color:x
+GdiSetFontEnumeration kind:u
+GdiSetIcmMode dc:x command:u mode:u
+GdiSetLayout dc:x width:d layout:x
+GdiSetMetaRgn dc:x
+GdiSetMiterLimit dc:x limit:x old:p
+GdiSetPixel dc:x x:d y:d color:x
+GdiSetRectRgn region:x left:d top:d right:d bottom:d
+GdiSetSizeDevice dc:x cx:d cy:d
+GdiSetSystemPaletteUse dc:x use:u
+GdiSetFontXform dc:x x:x y:x
+GdiSetTextJustification dc:x extra:d breaks:d
+GdiSetVirtualResolution dc:x cx:d cy:d mmx:d mmy:d
+GdiStretchBlt dc:x x:d y:d cx:d cy:d from:x fromx:d fromy:d fromcx:d fromcy:d rop:x back:x
+GdiStretchDIBitsInternal dc:x x:d y:d cx:d cy:d fromx:d fromy:d fromcx:d fromcy:d points:p info:p usage:u rop:x infosize:u size:u color:x
+GdiStrokeAndFillPath dc:x
+GdiStrokePath dc:x
+GdiTransformPoints dc:x in:p out:p count:u mode:u
+GdiTransparentBlt dc:x x:d y:d cx:d cy:d from:x fromx:d fromy:d fromcx:d fromcy:d color:x
+GdiUnrealizeObject object:x
+GdiUpdateColors dc:x
+GdiWidenPath dc:x
+UserActivateKeyboardLayout layout:x flags:x
+UserAddClipboardFormatListener window:W
+UserAllowSetForegroundWindow process:u
+UserAlterWindowStyle window:W mask:x style:x
+UserArrangeIconicWindows window:W
+UserAssociateInputContext window:W context:x flags:x
+UserAttachThreadInput thread:u to:u attach:u
+UserBeginDeferWindowPos count:u
+UserBeginPaint window:W paint:p
+UserBitBltSysBmp dc:x x:d y:d which:d rop:x
+UserBlockInput block:u
+UserBroadcastImeShowStatusChange window:W show:u
+UserBuildHimcList thread:u count:u list:p needed:p
+UserBuildHwndList desktop:h window:W children:u immersive:u thread:u count:u list:p needed:q
+UserBuildNameList station:h size:u buffer:p needed:p
+UserBuildPropList window:W count:u list:p needed:p
+UserCalcMenuBar window:W left:d right:d top:d rect:p
+UserCalculatePopupWindowPosition point:p size:p flags:x not:p rect:p
+UserCallMsgFilter message:p code:d
+UserCallNextHookEx code:d wparam:x lparam:x ansi:u
+UserCanCurrentThreadChangeForeground
+UserChangeClipboardChain window:W next:W
+UserChangeDisplaySettings device:n mode:p flags:x param:p
+UserChangeWindowMessageFilter message:M flag:u
+UserChangeWindowMessageFilterEx window:W message:M action:u change:p
+UserCheckImeShowStatusInThread window:W
+UserCheckMenuItem menu:x item:u flags:x
+UserCheckWindowThreadDesktop window:W thread:u
+UserChildWindowFromPointEx parent:W point:x flags:x
+UserClearWindowState window:W bits:x
+UserClipCursor rect:p
+UserCloseClipboard
+UserCloseDesktop desktop:h
+UserCloseWindowStation station:h
+UserConsoleControl command:u data:p size:u
+UserConvertMemHandle memory:p size:u
+UserCitSetInfo kind:u value:p size:u
+UserCompositionInputSinkLuidFromPoint kind:u point:p size:p luid:p matrix:p
+UserCopyAcceleratorTable table:x list:p count:u
+UserCountClipboardFormats
+UserCreateAcceleratorTable list:p count:u
+UserCreateCaret window:W bitmap:x cx:d cy:d
+UserCreateDCompositionHwndTarget window:W layer:u handle:H
+UserCreateDesktopEx attributes:a device:n mode:p flags:x access:r heap:u
+UserCreateEmptyCursorObject flags:x
+UserCreateInputContext context:p
+UserCreateLocalMemHandle memory:x buffer:p size:u needed:q
+UserCreateMenu
+UserCreatePopupMenu
+UserCreateWindowEx exstyle:x class:L version:L title:L style:x x:d y:d cx:d cy:d parent:W menu:x module:p param:x zero:x flags:x bits:x context:p
+UserCreateWindowStation attributes:a access:r
+UserDWP_GetEnabledPopupOffset window:W
+UserDefSetText window:W text:L
+UserDeferWindowPosAndBand positions:x window:W after:x x:d y:d cx:d cy:d flags:x band:u bandflags:u
+UserDelegateInput thread:u handler:p context:x window:W flags:x kind:u
+UserDeleteMenu menu:x item:u flags:x
+UserDeregisterShellHookWindow window:W
+UserDestroyAcceleratorTable table:x
+UserDestroyCaret
+UserDestroyCursor cursor:x flags:x
+UserDestroyInputContext context:x
+UserDestroyMenu menu:x
+UserDestroyWindow window:W
+UserDisableProcessWindowFiltering
+UserDisableProcessWindowsGhosting
+UserDisableThreadIme thread:u
+UserDispatchMessage message:m
+UserDisplayConfigGetDeviceInfo info:p
+UserDoInitMessagePumpHook
+UserDoUninitMessagePumpHook
+UserDragDetect window:W point:x
+UserDrainThreadCoreMessagingCompletions2 window:W
+UserDrawAnimatedRects window:W kind:u from:p to:p
+UserDrawCaption window:W dc:x rect:p flags:x
+UserDrawCaptionTemp window:W dc:x rect:p font:x icon:x text:n flags:x
+UserDrawIconEx dc:x x:d y:d icon:x cx:d cy:d step:u brush:x flags:x meta:u info:p
+UserDrawMenuBar window:W
+UserDrawMenuBarTemp window:W dc:x rect:p menu:x font:x
+UserDwmWindowNotificationsEnabled
+UserEmptyClipboard
+UserEnableChildWindowDpiMessage window:W enable:u
+UserEnableMenuItem menu:x item:u flags:x
+UserEnableMouseInputForCursorSuppression on:u
+UserEnableMouseInPointer enable:u
+UserEnableMouseInPointerForThread
+UserEnableMouseInPointerForWindow window:W on:u
+UserEnableNonClientDpiScaling window:W
+UserEnableResizeLayoutSynchronization window:W on:u
+UserEnableScrollBar window:W bar:u arrows:x
+UserEnableWindow window:W enable:u
+UserEnableWindowGDIScaledDpiMessage window:W on:u
+UserEndDeferWindowPosEx positions:x async:u
+UserEndMenu
+UserEndPaint window:W paint:p
+UserEnsureDpiDepSysMetCacheForPlateau dpi:u
+UserEnumClipboardFormats format:u
+UserEnumDisplayDevices device:n index:u info:p flags:x
+UserEnumDisplayMonitors dc:x clip:p proc:p param:x
+UserEnumDisplaySettings device:n index:d mode:p flags:x
+UserExcludeUpdateRgn dc:x window:W
+UserFillWindow parent:W window:W dc:x brush:x
+UserFindExistingCursorIcon module:n name:p what:p
+UserFindWindowEx parent:x after:x class:n title:n kind:u
+UserFlashWindowEx info:p
+UserGetActiveProcessesDpis
+UserGetAncestor window:W which:u
+UserGetAsyncKeyState key:x
+UserGetAtomName atom:x name:p
+UserGetAutoRotationState state:p
+UserGetCPD window:W flags:x proc:p
+UserGetCaretBlinkTime
+UserGetCaretPos point:p
+UserGetClassIcoCur window:W index:d
+UserGetClassInfoEx module:p name:n info:p menu:p ansi:u
+UserGetClassName window:W real:u name:p
+UserGetClipCursor rect:p
+UserGetClipboardData format:u info:p
+UserGetClipboardFormatName format:x buffer:p size:u
+UserGetClipboardOwner
+UserGetClipboardSequenceNumber
+UserGetClipboardViewer
+UserGetComboBoxInfo window:W info:p
+UserGetControlBrush window:W dc:x message:M
+UserGetControlColor parent:W window:W dc:x message:M
+UserGetCurrentDpiInfoForWindow window:W info:p
+UserGetCurrentInputMessageSource source:p
+UserGetCursor
+UserGetCursorFrameInfo cursor:x step:u rate:p steps:p
+UserGetCursorInfo info:p
+UserGetCursorPos point:p which:u
+UserGetDC window:W
+UserGetDCEx window:W region:x flags:x
+UserGetDisplayAutoRotationPreferences preferences:p
+UserGetDisplayConfigBufferSizes flags:x paths:p
+UserGetDoubleClickTime
+UserGetDpiForCurrentProcess process:h
+UserGetDpiForMonitor monitor:x kind:u x:p y:p
+UserGetForegroundWindow
+UserGetGUIThreadInfo thread:u info:p
+UserGetGestureConfig window:W flags:x reserved:u count:p config:p size:u
+UserGetGestureExtArgs gesture:h size:u args:p
+UserGetGestureInfo gesture:h info:p
+UserGetGuiResources process:h what:u
+UserGetHDevName monitor:x name:p
+UserGetIMEShowStatus
+UserGetIconInfo icon:x info:p module:p name:p bits:p internal:u
+UserGetIconSize icon:x step:u cx:p cy:p
+UserGetImeInfoEx info:p what:u
+UserGetKeyNameText lparam:x buffer:p chars:u
+UserGetKeyState key:x
+UserGetKeyboardLayout thread:u
+UserGetKeyboardLayoutList count:u list:p
+UserGetKeyboardLayoutName name:p
+UserGetKeyboardState keys:p
+UserGetKeyboardType what:u
+UserGetLayeredWindowAttributes window:W color:p alpha:p flags:p
+UserGetListBoxInfo window:W
+UserGetMenuBarInfo window:W object:d entry:u info:p
+UserGetMenuItemRect window:W menu:x entry:u rect:p
+UserGetMessage message:m window:W first:M last:M
+UserGetMessagePos
+UserGetMouseMovePointsEx size:u from:p to:p count:d resolution:u
+UserGetObjectInformation object:h class:u buffer:p size:u needed:p
+UserGetOemBitmapSize which:x size:p
+UserGetOpenClipboardWindow
+UserGetPointerCursorId pointer:u cursor:p
+UserGetPointerDevice device:h info:p
+UserGetPointerDeviceCursors device:h count:p info:p
+UserGetPointerDeviceProperties device:h count:p info:p
+UserGetPointerDeviceRects device:h own:p screen:p
+UserGetPointerDevices count:p devices:p
+UserGetPointerInfoList pointer:u type:u a2:u a3:u size:u entries:p count:p info:p
+UserGetPointerType pointer:u type:p
+UserGetPriorityClipboardFormat list:p count:u
+UserGetProcessDefaultLayout layout:p
+UserGetProcessDpiAwarenessContext process:h
+UserGetProcessUIContextInformation process:h info:p
+UserGetProcessWindowStation
+UserGetProp window:W atom:x
+UserGetProp2 window:W name:n
+UserGetQueueStatus mask:x
+UserGetQueueStatusReadonly mask:x
+UserGetRawInputBuffer data:p size:p header:u
+UserGetRawInputData input:x what:x data:p size:p header:u
+UserGetRawInputDeviceInfo device:h what:u data:p size:p
+UserGetRawInputDeviceList list:p count:p size:u
+UserGetRegisteredRawInputDevices list:p count:p size:u
+UserGetRequiredCursorSizes cursor:x sizes:p
+UserGetScrollBarInfo window:W object:d info:p
+UserGetSystemDpiForProcess process:h
+UserGetSystemMenu window:W reset:u
+UserGetThreadDesktop thread:u
+UserGetThreadState what:x
+UserGetTitleBarInfo window:W info:p
+UserGetTopLevelWindow window:W
+UserGetTouchInputInfo input:h count:u info:p size:u
+UserGetUnpredictedMessagePos
+UserGetUpdateRect window:W rect:p erase:u
+UserGetUpdateRgn window:W region:x erase:u
+UserGetUpdatedClipboardFormats formats:p most:u count:p
+UserGetWindowCompositionAttribute window:W data:p
+UserGetWindowContextHelpId window:W
+UserGetWindowDC window:W
+UserGetWindowDisplayAffinity window:W affinity:p
+UserGetWindowFeedbackSetting window:W feedback:u flags:x size:p config:p
+UserGetWindowMinimizeRect window:W rect:p
+UserGetWindowPlacement window:W placement:p
+UserGetWindowProcessHandle window:W access:x
+UserGetWindowRgnEx window:W region:x flags:x
+UserHideCaret window:W
+UserHideCursorNoCapture
+UserHiliteMenuItem window:W menu:x item:u flags:x
+UserHwndQueryRedirectionInfo window:W kind:u info:p size:p
+UserInheritWindowMonitor window:W from:W
+UserInitThreadCoreMessagingIocp2 window:W place:p
+UserInternalGetWindowIcon window:W kind:u
+UserInternalGetWindowText window:W buffer:p chars:u
+UserInvalidateRect window:W rect:p erase:u
+UserInvalidateRgn window:W region:x erase:u
+UserIsChildWindowDpiMessageEnabled window:W
+UserIsClipboardFormatAvailable format:u
+UserIsMouseInPointerEnabled
+UserIsNonClientDpiScalingEnabled window:W
+UserIsResizeLayoutSynchronizationEnabled window:W
+UserIsTopLevelWindow window:W
+UserIsTouchWindow window:W flags:p
+UserIsWindowBroadcastingDpiToChildren window:W
+UserIsWindowDisplayChangeSuppressed window:W
+UserIsWindowGDIScaledDpiMessageEnabled window:W
+UserKillSystemTimer window:W id:x
+UserKillTimer window:W id:x
+UserLoadKeyboardLayoutEx file:h offset:x extra:x names:p old:x name:n layout:x flags:x
+UserGetDManipHookInitFunction library:p function:p
+UserLoadUserApiHook
+UserLockSetForegroundWindow lock:u
+UserLockWindowUpdate window:W
+UserLockWorkStation
+UserLogicalToPerMonitorDPIPhysicalPoint window:W point:p
+UserLogicalToPhysicalDpiPointForWindow window:W point:p
+UserLogicalToPhysicalPoint window:W point:p
+UserLW_LoadFonts remote:u
+UserMapDesktopObject object:x
+UserMapVirtualKeyEx code:x how:u layout:x layoutgiven:u
+UserMenuItemFromPoint window:W menu:x point:x
+UserMessageBeep kind:x
+UserMessageCall window:W message:M wparam:x lparam:x extra:x kind:x ansi:u
+UserMinMaximize window:W command:u hide:u
+UserModifyUserStartupInfoFlags flags:x new:x
+UserModifyWindowTouchCapability window:W flags:x on:u
+UserMoveWindow window:W x:d y:d cx:d cy:d draw:u
+UserMsgWaitForMultipleObjectsEx count:u handles:p ms:d mask:x flags:x
+UserNotifyIMEStatus window:W open:u conversion:u
+UserNotifyWinEvent event:x window:W object:d child:d
+UserOpenClipboard window:W new:p
+UserOpenDesktop attributes:a flags:x access:r
+UserOpenInputDesktop flags:x inherit:u access:r
+UserOpenWindowStation attributes:a access:r
+UserPaintDesktop dc:x
+UserPaintMenuBar window:W dc:x left:d right:d top:d active:u
+UserPeekMessage message:m window:W first:M last:M flags:x
+UserPerMonitorDPIPhysicalToLogicalPoint window:W point:p
+UserPhysicalToLogicalDpiPointForWindow window:W point:p
+UserPhysicalToLogicalPoint window:W point:p
+UserPostMessage window:W message:M wparam:x lparam:x
+UserPostQuitMessage code:d
+UserPostThreadMessage thread:u message:M wparam:x lparam:x
+UserPrepareForLogoff flags:x
+UserPrintWindow window:W dc:x flags:x
+UserQueryDisplayConfig flags:x count:p paths:p none:x topology:p
+UserQueryInputContext context:x what:u
+UserQueryWindow window:W what:u
+UserRealChildWindowFromPoint window:W point:x
+UserRealInternalGetMessage message:m window:W first:M last:M flags:x wait:u
+UserRealWaitMessageEx mask:x ms:d
+UserRealizePalette dc:x
+UserRedrawFrame window:W
+UserRedrawFrameAndHook window:W
+UserRedrawTitle window:W
+UserRedrawWindow window:W rect:p region:x flags:x
+UserRegisterClassExWOW class:p name:n version:n menu:p kind:x flags:x wow:p
+UserRegisterHotKey window:W id:u modifiers:x key:x
+UserRegisterLPK flags:x
+UserRegisterPointerDeviceNotifications window:W on:u
+UserRegisterPointerInputTarget window:W type:u
+UserRegisterRawInputDevices devices:p count:u size:u
+UserRegisterShellHookWindow window:W
+UserRegisterTouchHitTestingWindow window:W value:u
+UserRegisterTouchWindow window:W flags:x
+UserRegisterUserApiHook info:p library:n initproc:n
+UserRegisterWindowMessage name:n
+UserReleaseCapture
+UserReleaseDC dc:x
+UserRemoteConnectState
+UserRemoveClipboardFormatListener window:W
+UserRemoveMenu menu:x item:u flags:x
+UserRemoveProp window:W atom:x
+UserReplyMessage result:x
+UserResetDblClk
+UserSBGetParms window:W bar:u data:p info:p
+UserScaleSystemMetricForDPIWithoutCache what:u dpi:u
+UserScheduleDispatchNotification window:W
+UserScrollDC dc:x dx:d dy:d rect:p clip:p region:x update:p
+UserScrollWindowEx window:W dx:d dy:d scroll:p clip:p region:x rect:p flags:x
+UserSelectPalette dc:x palette:x back:u
+UserSendInput count:u inputs:p size:u
+UserSetActiveWindow window:W
+UserSetBrokeredForeground hwnd:x
+UserSetCapture window:W
+UserSetCaretBlinkTime ms:u
+UserSetCaretPos x:d y:d
+UserSetClassLong window:W index:d value:x ansi:u
+UserSetClassLongPtr window:W index:d value:x ansi:u
+UserSetClassWord window:W index:d value:x
+UserSetClipboardData format:u memory:x info:p
+UserSetClipboardViewer window:W
+UserSetCursor cursor:x
+UserSetCursorIconDataEx cursor:x module:n name:n data:p flags:x
+UserSetCursorPos x:d y:d
+UserSetDialogControlDpiChangeBehavior window:W mask:x values:x
+UserSetDialogPointer window:W dialog:p
+UserSetDialogSystemMenu window:W
+UserSetDoubleClickTime ms:u
+UserSetFocus window:W
+UserSetForegroundWindow window:W
+UserSetGestureConfig window:W reserved:u count:u config:p size:u
+UserSetImeOwnerWindow window:W focus:W
+UserSetKeyboardState keys:p
+UserSetLayeredWindowAttributes window:W color:x alpha:x flags:x
+UserSetMenu window:W menu:x draw:u
+UserSetMenuContextHelpId menu:x id:u
+UserSetMenuDefaultItem menu:x item:u byplace:u
+UserSetMessageExtraInfo value:x
+UserSetMsgBox window:W
+UserSetParent window:W parent:x
+UserSetProcessDefaultLayout layout:x
+UserSetProcessDpiAwarenessContext context:x flags:x
+UserSetProcessWindowStation station:h
+UserSetProp window:W atom:x value:x
+UserSetProp2 window:W name:n value:x
+UserSetScrollInfo window:W bar:u info:p draw:u
+UserSetSysColors count:u which:p colors:p flags:x
+UserSetSystemCursor cursor:h id:x
+UserSetSysMenu window:W
+UserSetSystemMenu window:W menu:x
+UserSetSystemTimer window:W id:x ms:u proc:p
+UserSetThreadDesktop desktop:h
+UserSetThreadInputBlocked thread:u block:u
+UserSetThreadState new:x mask:x
+UserSetTimer window:W id:x ms:u proc:p tolerance:u
+UserSetVisible window:W flags:x
+UserSetWinEventHook first:x last:x module:p name:n proc:p process:u thread:u flags:x
+UserSetWindowCompositionAttribute window:W data:p
+UserSetWindowCompositionTransition window:W what:x
+UserSetWindowContextHelpId window:W id:u
+UserSetWindowDisplayAffinity window:W affinity:u
+UserSetWindowFNID window:W kind:x
+UserSetWindowFeedbackSetting window:W feedback:u flags:x size:u config:p
+UserSetWindowLong window:W index:d value:x ansi:u
+UserSetWindowLongPtr window:W index:d value:x ansi:u
+UserSetWindowMessageCapability window:W on:u
+UserSetWindowPlacement window:W placement:p
+UserSetWindowPos window:W after:x x:d y:d cx:d cy:d flags:x
+UserSetWindowRgn window:W region:x draw:u
+UserSetWindowRgnEx window:W region:x redraw:u
+UserSetWindowState window:W bits:x
+UserSetWindowWord window:W index:d value:x
+UserSetWindowsHookEx module:p name:n thread:u kind:d proc:p flags:x
+UserShowCaret window:W
+UserShowCursor show:u
+UserShowOwnedPopups window:W show:u
+UserShowScrollBar window:W bar:u show:u
+UserShowWindow window:W how:u
+UserShowWindowAsync window:W how:u
+UserShutdownBlockReasonCreate window:W text:p
+UserShutdownBlockReasonQuery window:W buffer:p chars:p
+UserShutdownReasonDestroy window:W
+UserSoundSentry
+UserSuppressWindowDisplayChange window:W on:u
+UserSwapMouseButton swap:u
+UserSwitchDesktop desktop:h fade:u
+UserSwitchToThisWindow window:W alt:u
+UserSystemParametersInfo what:x number:u value:p keep:x
+UserSystemParametersInfoForDpi what:x number:u value:p keep:x dpi:u
+UserThreadMessageQueueAttached thread:u
+UserThunkedMenuInfo menu:x info:p
+UserThunkedMenuItemInfo menu:x item:u byplace:u new:u info:p text:n
+UserToUnicodeEx key:x scan:x keys:p buffer:p chars:d flags:x layout:x
+UserTraceLoggingSendMixedModeTelemetry data:p
+UserTrackMouseEvent event:p
+UserTrackPopupMenuEx menu:x flags:x x:d y:d window:W exclude:p
+UserTranslateAccelerator window:W table:x message:p
+UserTranslateMessage message:p flags:x
+UserUndelegateInput window:W
+UserUnhookWinEvent hook:x
+UserUnhookWindowsHookEx hook:x
+UserUnloadKeyboardLayout layout:x
+UserUnregisterClass name:n module:p menu:p
+UserUnregisterHotKey window:W id:u
+UserUnregisterUserApiHook
+UserUpdateClientRect window:W
+UserUpdateInputContext context:x what:u value:x
+UserUpdateLayeredWindow window:W to:x position:p size:p from:x source:p color:x blend:p flags:x dirty:p
+UserUpdatePerUserImmEnabling
+UserUpdateWindow window:W
+UserUpdateWindows window:W region:x
+UserUserHandleGrantAccess object:x job:h grant:u
+UserValidateHandleSecure handle:x
+UserValidateRect window:W rect:p
+UserValidateRgn window:W region:x
+UserValidateTimerCallback proc:p
+UserVkKeyScanEx char:x layout:x given:u
+UserWaitForInputIdle process:u ms:u shared:b
+UserWaitMessage
+UserWindowFromDC dc:x
+UserWindowFromPhysicalPoint point:x
+UserWindowFromPoint point:x
+UserZapActiveAndFocus
+UserSetImeHotKey id:u modifiers:x key:x layout:x action:u
+UserSetWindowsHookAW kind:d proc:p flags:x
+UserUnhookWindowsHook kind:d proc:p
+UserSetShellWindowEx window:W list:W
+UserSetProgmanWindow window:W
+UserSetTaskmanWindow window:W
+UserRegisterTasklist window:W
+UserSetProcessLaunchForegroundPolicy process:u policy:u
+UserSetObjectInformation object:h class:u buffer:p size:u
+UserGetInputDesktop
+UserOpenThreadDesktop thread:u flags:x inherit:u access:r
+UserTransformPoint point:p from:x to:x window:W
+UserTransformRect rect:p from:x to:x window:W
+UserDdeInitialize instance:p window:p watched:p flags:x own:p
+UserUpdateInstance instance:x watched:p flags:x
+UserCsDdeUninitialize instance:x
+UserDestroyDCompositionHwndTarget window:W layer:u
+UserEvent packet:p
+UserImpersonateDdeClientWindow client:W server:W
+UserSetInternalWindowPos window:W show:u rect:p icon:p
+UserSetImeInfoEx info:p
+UserSetThreadLayoutHandles layout:x before:x
+UserGetImeHotKey id:u modifiers:p key:p layout:p
+UserGetAppImeLevel window:W
+UserGetDCompositionHwndBitmap window:W handle:H
+UserSetAppImeLevel window:W level:u

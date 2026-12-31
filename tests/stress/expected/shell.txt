@@ -1,0 +1,57 @@
+20 name8 2
+21 name7 2
+22 name6 2
+476 name0 4
+996 name1 0
+903 name10 4
+846 name11 0
+name7 12057 669.83
+name8 13025 723.61
+name9 12996 722.00
+18 name9
+18 name8
+106 107 108 109 110 111 112 113 
+2,5
+3;6
+826 <3> 3
+121
+26
+pair 1 2
+pair 3 4
+pair 5
+3695
+a/b/
+a/b/1
+a/c/2
+7ea5b013dca7ce0b2205a0947fe34a0a
+part.aa
+part.ab
+part.ac
+same
+b
+a
+3 3 x y z 
+file.tar.gz path/to/file path/from/file.tar.gz PATH/TO/FILE.TAR.GZ 19 gz
+3628800
+got it
+child 3
+err
+out
+1 0
+hello
+2-1
+4-3
+3339503577039b419851
+late 124
+003.1|ab   |ff|a\ b
+42
+yes
+b
+1f8b0800
+1970-01-02
+y
+/b
+50000
+377e869bc123
+bye
+exit code 5

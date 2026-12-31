@@ -1,0 +1,13 @@
+[package]
+name = "pretend-view"
+description = "Functions as readable pseudo code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-ssa = { path = "../ssa" }
+pretend-image = { path = "../image" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "nasm"] }

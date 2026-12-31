@@ -1,0 +1,37 @@
+--- function
+func 0x140001000 64 ?
+abi (rcx: i64, rdx: i64) -> (rax: i64) keeps f0e8 ffc0
+b0(v0: i64, v1: i64) @0x140001000
+  v2: i32 = trunc v0
+  v3: i32 = con 0xb
+  v4: i32 = rol v2 v3
+  v5: i32 = bswap v4
+  v6: i64 = highu v0 v1
+  v7: i64 = con 0x2
+  v8: i64 = shr v6 v7
+  v9: i64 = con 0xa
+  v10: i64 = remu v8 v9
+  v11: i32 = trunc v1
+  v12: i1 = slt v2 v11
+  v13: i32 = select v12 v2 v11
+  v14: i64 = sext v13
+  v15: i64 = con 0xfffffffffffffffb
+  v16: i64 = add v14 v15
+  v17: i32 = con 0x0
+  v18: i1 = slt v5 v17
+  v19: i32 = neg v5
+  v20: i32 = select v18 v19 v5
+  v21: i64 = zext v20
+  v22: i64 = mul v21 v10
+  v23: i64 = sub v16 v22
+  v24: i64 = clz v23
+  v25: i64 = shr v23 v24
+  v26: i64 = shl v25 v1
+  ret v26
+--- view
+u64 sub_140001000(u64 a1, u64 a2) {
+    u32 v1 = bswap32(rol32(a1, 11));
+    u64 v2 = abs((int)v1) * (((((u128)a1 * a2) >> 64) >> 2) % 10);
+    u64 v3 = (s64)min((int)a1, (int)a2) - 5 - v2;
+    return shl64(shr64(v3, lzcnt64(v3)), a2);
+}

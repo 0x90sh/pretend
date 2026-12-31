@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/judge", "crates/form", "crates/ssa", "crates/recover", "crates/simplify", "crates/emit", "crates/image", "crates/view", "crates/os", "crates/session", "crates/pretend", "crates/bench", "crates/bare", "crates/text", "crates/keep", "crates/keep/derive"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+publish = false
+
+[profile.release]
+debug = 1
+opt-level = 3
+codegen-units = 16
+panic = "unwind"
+
+[profile.dev]
+opt-level = 1

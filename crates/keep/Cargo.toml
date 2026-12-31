@@ -1,0 +1,11 @@
+[package]
+name = "pretend-keep"
+description = "Serialization of machine state"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-keep-derive = { path = "derive" }

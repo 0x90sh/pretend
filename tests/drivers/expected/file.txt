@@ -1,0 +1,30 @@
+driver: register 0
+driver: instance, flags 1, device 8, file system 2
+driver: start 0
+driver: opens \Device\HarddiskVolume3\filtered\one.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opened 0, did 2, folder 0, context 7
+driver: writes 5 bytes at 0, first 68
+driver: writes 2 bytes at 5, first 21
+driver: opens \Device\HarddiskVolume3\filtered\secret.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opens \Device\HarddiskVolume3\filtered\guarded.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opened 0, did 2, folder 0, context 7
+driver: writes 5 bytes at 0, first 68
+driver: writes 2 bytes at 5, first 21
+driver: opens \Device\HarddiskVolume3\filtered\one.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opened 0, did 1, folder 0, context 7
+driver: changes one.txt, class 10, stopped 0
+driver: opens \Device\HarddiskVolume3\filtered\guarded.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opened 0, did 1, folder 0, context 7
+driver: changes guarded.txt, class 64, stopped 1
+driver: changes guarded.txt, class 13, stopped 1
+driver: opens \Device\HarddiskVolume3\filtered\two.txt, volume \Device\HarddiskVolume3, kernel 0
+driver: opened 0, did 1, folder 0, context 7
+driver: changes two.txt, class 64, stopped 0
+one.txt: write 1 5, again 1, size 7, read 1 6 ello!!
+secret.txt: error 5
+guarded.txt: write 1 5, again 1, size 7, read 1 6 ello!!
+rename 1, delete guarded 0 error 5, delete two 1
+.
+..
+guarded.txt
+waiting no driver has anything to do

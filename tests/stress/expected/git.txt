@@ -1,0 +1,55 @@
+6fea1e0 step 8
+24d137e step 7
+d25430a step 6
+78ac041 step 5
+50f8955 step 4
+883f1c2 step 3
+ac84ad4 step 2
+f481d11 step 1
+v1-4-g6fea1e0
+78ac041806327806eba848d1608c9ca0c98aa353 is the first bad commit
+bisect found first bad commit
+[KSuccessfully rebased and updated refs/heads/side.
+caf51aa side two
+552bd5e side one
+6fea1e0 step 8
+CONFLICT (content): Merge conflict in n.txt
+Automatic merge failed; fix conflicts and then commit the result.
+UU n.txt
+A  new
+*   962622c fb74fbf caf51aa merged
+|\  
+| * caf51aa 552bd5e side two
+| * 552bd5e 6fea1e0 side one
+* | fb74fbf 6fea1e0 main one
+|/  
+* 6fea1e0 24d137e step 8
+* 24d137e d25430a step 7
+WIP on main: 962622c merged
+ f1 | 1 +
+ 1 file changed, 1 insertion(+)
+f1 f2 f3 f4 n.txt 
+  copy 6e8a1bc from the copy
+* main 962622c merged
+  side caf51aa side two
+from the copy
+
+ c.txt | 1 +
+ 1 file changed, 1 insertion(+)
+552bd5ea 1) one
+^f481d11 2) 2
+dangling tree b794efaaf4b28e95cec6acfd2dc6a24f14cc1a4d
+dangling commit d18988c4ae1da3ba54a5bcba7fe0d4c92188f18c
+dangling commit 63d10ab5724ba7afad1f2d854de0c913ffff26ac
+count: 0
+in-pack: 58
+../b is okay
+41ef8964e1b73928a71f10d7ed0ea1e8bf5839fb
+{+c+}
+    13	T
+14
+HEAD:n.txt:1:one
+step 5
+ade50d29c2128b081b8377250613ae2ea7b44674
+23a42de903d87eeb87cb7fcb70071a864bb9bedb
+exit code 6

@@ -1,0 +1,21 @@
+[package]
+name = "pretend-core"
+description = "Processor core of Pretend: decoders, intermediate representation, interpreter, JIT and guest memory"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# software implementations instead of host SSE instructions
+plain = []
+
+[dependencies]
+pretend-keep = { path = "../keep" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "nasm", "instr_info", "op_code_info"] }
+# pinned to the version that was validated against hardware
+softfpu = "=0.3.0"
+cranelift-codegen = "0.135"
+cranelift-frontend = "0.135"
+cranelift-native = "0.135"

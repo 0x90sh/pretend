@@ -1,0 +1,12 @@
+[package]
+name = "pretend-ssa"
+description = "Functions of a program in static single assignment form"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pretend-core = { path = "../core" }
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder"] }

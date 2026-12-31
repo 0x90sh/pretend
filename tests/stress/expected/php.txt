@@ -1,0 +1,23 @@
+Round 12.566 Hearts false
+3100 10007 518ecbb7a725cdbec9b5b739cba8c590f80b31f8b9f99e3e41693bc0066a0721
+0 got word
+1=1 2=4 3=9 end
+{"ä":[1.5,null,true],"o":{"0":1}} 2
+Syntax error
+3000 500 071af02badc994567011cbb0e5b80460
+15000
+bool(false)
+a,b,c a1 b2 c3
+got it
+3
+olleh
+0a38253555ce37f5c72a6b703f996814 t699FYTb 11db92683c105f1fc2b17e00ca94c62a
+42 26
+DivisionByZeroError finally
+{closure}(): Argument #1 ($x) 
+2026-03-01T00:30:00+01:00 Sun 22:30
+n9 9.2233720368548E+18 0.3 1 same 1,234,567.89
+3693111792 4 3 R163 0MPSN
+22
+bye
+exit code 13

@@ -1,0 +1,1 @@
+~trap\.sys: ended: bug check 0xd1 DRIVER_IRQL_NOT_LESS_OR_EQUAL \(0x0, 0x2, 0x1, 0x[0-9a-f]+\) at trap\.sys.*

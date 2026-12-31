@@ -1,0 +1,8 @@
+/target/
+/sysroot/
+__pycache__/
+*.obj
+*.exe
+*.dll
+*.sys
+*.trace
