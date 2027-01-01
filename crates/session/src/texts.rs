@@ -351,7 +351,8 @@ impl Session {
             }
             _ => (String::new(), part),
         };
-        let part = part.to_lowercase();
+        // as in `strings:*!PART`, a star alone stands for all
+        let part = if part == "*" { String::new() } else { part.to_lowercase() };
         let range = match place.split_once(':') {
             Some((a, n)) => {
                 let a = self.addr(a)?;

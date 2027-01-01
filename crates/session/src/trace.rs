@@ -876,10 +876,24 @@ impl Session {
         self.arrival(branch, entry, 1)
     }
 
+    /// Whether a call ended with the step before this moment. A kernel function that Pretend plays is one
+    /// step, so the moment in `calls` is already behind it.
+    fn just_returned(&mut self) -> bool {
+        let (at, tid, pc) = (self.m.cpu.icount, self.m.tid(), self.m.cpu.regs.at());
+        let log = &self.m.sys.log;
+        let ended = log
+            .since(log.len().saturating_sub(32))
+            .any(|e| e.at == at && e.thread == tid && e.pc == pc && matches!(e.what, What::Call { .. }));
+        ended && crate::stack::behind_call(&mut self.m.cpu, pc)
+    }
+
     /// When the call that is shown at `m` has returned to its caller.
     pub fn after_call(&mut self, m: Moment) -> Res<Moment> {
         let tip = self.line.branch(m.branch).tip();
         self.goto(m)?;
+        if self.just_returned() {
+            return Ok(m);
+        }
         let mut from = m;
         if self.insn_text(self.m.cpu.regs.at()).starts_with("call") && m.at < tip.at {
             from.at += 1;

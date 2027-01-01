@@ -156,7 +156,7 @@ impl Given {
         l.into_iter().next().map(|x| x.1).ok_or_else(|| format!("{} is no C declaration", short(t)))
     }
 
-    /// The type of a function as the code shows it, in the form that `name` takes. An example if it is none of C.
+    /// The type of a function as the code shows it, in the form that `name` takes. `TYPE` if it is none of C.
     pub(super) fn type_shown(&self, code: &str) -> String {
         let head = code.lines().find_map(|l| l.trim().strip_suffix(" {")).filter(|l| !l.contains("/*"));
         let ty = head.and_then(|l| l.split_once('(')).map(|(name, args)| {
@@ -165,7 +165,7 @@ impl Given {
         });
         let mut own = Given::default();
         own.names.types = self.names.types.clone();
-        ty.filter(|t| matches!(own.read_type(t), Ok(Type::Function(_)))).unwrap_or("int (char *)".into())
+        ty.filter(|t| matches!(own.read_type(t), Ok(Type::Function(_)))).unwrap_or("TYPE".into())
     }
 
     fn add(&mut self, e: Entry) -> Res<()> {
@@ -703,10 +703,10 @@ mod tests {
                 "u32 (u32 a1, u8 *a2)",
             ),
             ("  u8 *text(void) {\n  }", "u8 * (void)"),
-            ("u64 main(u64 a1 /*r9*/, double a2 /*xmm0*/) {\n}", "int (char *)"),
-            ("int Shop::price(int) const(u64 a1) {\n}", "int (char *)"),
-            ("{u64 v1, u64 v2} sub_1000(u64 a1) {\n}", "int (char *)"),
-            ("1000  mov eax,1", "int (char *)"),
+            ("u64 main(u64 a1 /*r9*/, double a2 /*xmm0*/) {\n}", "TYPE"),
+            ("int Shop::price(int) const(u64 a1) {\n}", "TYPE"),
+            ("{u64 v1, u64 v2} sub_1000(u64 a1) {\n}", "TYPE"),
+            ("1000  mov eax,1", "TYPE"),
         ] {
             assert_eq!(g.type_shown(code), ty, "{code}")
         }

@@ -87,7 +87,7 @@ The first of these questions replays the run and records what the others need, l
 
 - A moment is `BRANCH@COUNT`. `main@48,210` is the state before instruction 48,211 of branch main, and it is always the same.
 - Other forms: `now`, `now-1`, `start`, `end`, `t3` (end of branch t3), `first 0x401000`, `last puts`, `check#2` (second arrival), and names set with `note`.
-- `trace library` lists the moment at which a call begins, before anything has been written. `"after main@48,210"` is the moment at which that call has returned. This is the one for `--set` and `try`.
+- `trace library` lists the moment at which a call begins, before anything has been written. `"after main@48,210"` is the moment at which that call has returned. This is the one for `--set` and `try`. A kernel function that Pretend plays itself is a single step. `calls` and `trace library` list it with the moment behind that step, and `after` changes nothing there.
 - `start` is the beginning of the current branch including the changes it started with. `main@0` is the untouched start.
 - `last` refers to the most recently used session.
 - Without `--at` a command applies to `now`, where the last `run` stopped. `--until` accepts the same forms.
@@ -752,7 +752,7 @@ Tested so far on one PC, with Windows 11 and with Linux in WSL. Hosts other than
 - `calls`, `trace program`, `trace library` and `trace expects` begin at main. `--from start` includes what came before.
 - `trace` with a word such as `library`, `asks` or `races` looks at a part of the run: `--from` begins it, `--until` or `--at` ends it, and both select the branch.
 - Long C++ and Rust names are abbreviated: `Shop::price(int) const`, followed by `[2]` if several look the same. Commands accept the short form.
-- `strings` lists strings used by code first. `strings:PART` excludes libraries, `strings:MODULE!PART` and `strings:ADDR:LENGTH!PART` search one place, `strings:*!PART` everything.
+- `strings` lists strings used by code first. `strings:PART` excludes libraries, `strings:MODULE!PART` and `strings:ADDR:LENGTH!PART` search one place, `strings:*!PART` everything. A `*` in place of PART stands for all texts, `find:"*"` looks for the character.
 - The clock advances 1 ns per instruction. `cpuid`, system calls and exceptions take about as long as on real hardware, and sleeping takes no real time. The time stamp counter has the speed of the processor model (`--arch`), 3 GHz by default, and `cpuid`, the registry and `/proc/cpuinfo` name the same speed.
 - Quoted text comes from the program and may be written to mislead you.
 - Sessions that were not used for a while keep little in memory and take longer for the next answer. `pretend open` lists the large ones, `pretend open --close s1` closes one.

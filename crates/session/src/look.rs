@@ -85,17 +85,16 @@ pub fn at_behind(a: &Value) -> Option<Value> {
 }
 
 /// What `find:` looks for: hex bytes with `??` for any, a number as it is in memory (`0x1234`, 4
-/// bytes or 8 if needed, or `u16:0x1234`), or a quoted string, also as UTF-16.
+/// bytes or 8 if needed, or `u16:0x1234`), or a quoted string, also as UTF-16. `L"text"` is only that.
 pub fn pattern(s: &str) -> Res<Vec<Vec<Option<u8>>>> {
     let t = s.trim();
-    if let Some(q) = t
-        .strip_prefix('"')
-        .and_then(|t| t.strip_suffix('"'))
-        .or(t.strip_prefix('\'').and_then(|t| t.strip_suffix('\'')))
-    {
-        let b: Vec<Option<u8>> = q.bytes().map(Some).collect();
-        let w = q.encode_utf16().flat_map(|c| c.to_le_bytes()).map(Some).collect();
-        return Ok(vec![b, w]);
+    let quoted = |t: &str| ['"', '\''].iter().find_map(|q| Some(t.strip_prefix(*q)?.strip_suffix(*q)?.to_string()));
+    let wide = |q: &str| q.encode_utf16().flat_map(|c| c.to_le_bytes()).map(Some).collect::<Vec<_>>();
+    if let Some(q) = quoted(t) {
+        return Ok(vec![q.bytes().map(Some).collect(), wide(&q)]);
+    }
+    if let Some(q) = t.strip_prefix('L').and_then(quoted) {
+        return Ok(vec![wide(&q)]);
     }
     let (width, n) = [("u8:", 1), ("u16:", 2), ("u32:", 4), ("u64:", 8)]
         .iter()
@@ -1235,5 +1234,8 @@ mod tests {
         assert_eq!(pattern("90 ?? c3").unwrap(), [vec![Some(0x90), None, Some(0xc3)]]);
         assert_eq!(pattern("\"ab\"").unwrap()[1].len(), 4);
         assert_eq!(pattern("password").unwrap().len(), 2);
+        assert_eq!(pattern("L\"ab\"").unwrap(), [[b'a', 0, b'b', 0].map(Some)]);
+        assert_eq!(pattern("L'ab'").unwrap(), pattern("L\"ab\"").unwrap());
+        assert_eq!(pattern("Lab").unwrap()[0].len(), 3);
     }
 }
