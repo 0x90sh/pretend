@@ -48,6 +48,7 @@ WATCHED = {"reads": "state"}
 VIEWED = {"views": "shut"}
 FOLLOWED = {"follows": "hello"}
 LISTENED = {"listens": "listen"}
+RETURNED = {"returns": "hello"}
 CLEANED = {"cleans": ("flat", [], []), "regains": ("moved", [r"ioctl:\\.\PdMoved:0x222004=hex:6d6172626c65", r"ioctl:\\.\PdMoved:0x222008=hex:030000000800000005000000"], [["hex:6d6172626c65", "6"], ["hex:0800000002000000", "2", "0"]])}
 
 
@@ -250,6 +251,20 @@ def listens(tool, name):
     return [r["text"] for r in rows] or ["nothing: %s" % r]
 
 
+def returns(tool, name):
+    """Where a driver goes on behind the calls that `pretend calls` lists."""
+    ask = asker(tool)
+    s = ask("open", os.path.join(OUT, RETURNED[name] + ".sys")).get("session", "?")
+    ask("run", s)
+    said = []
+    for f in ("ExAllocatePool2", "IoCreateDevice"):
+        at = ask("calls", s, f).get("rows", [{}])[0].get("at", "?")
+        a = ask("look", s, "code:pc:1", "--at", "after %s" % at)
+        said.append("%s: %s%s" % (f, a["values"][0][0]["text"], "" if a["count"] == at else " later") if "values" in a else "%s: %s" % (f, a))
+    ask("close", s)
+    return said
+
+
 def cleans(tool, name):
     """Recovers functions, writes a new driver and compares what both print and answer."""
     ask = asker(tool)
@@ -343,7 +358,7 @@ def main():
     a = a.parse_args()
     sys.stdout.reconfigure(encoding="utf8")
     exe = os.path.abspath(a.exe)
-    drivers = {**{n: s[0] for n, s in SCENES.items()}, **PROGRAMS, **TAUGHT, **WATCHED, **VIEWED, **FOLLOWED, **LISTENED, **{n: c[0] for n, c in CLEANED.items()}, **{n: "hello" for n in INSTALLS}}
+    drivers = {**{n: s[0] for n, s in SCENES.items()}, **PROGRAMS, **TAUGHT, **WATCHED, **VIEWED, **FOLLOWED, **LISTENED, **RETURNED, **{n: c[0] for n, c in CLEANED.items()}, **{n: "hello" for n in INSTALLS}}
     names = [n for n in drivers if not a.names or n in a.names or drivers[n] in a.names]
     os.makedirs(OUT, exist_ok=True)
     t, bad = time.time(), 0
@@ -357,7 +372,7 @@ def main():
     if any(n not in SCENES for n in names):
         subprocess.run([os.path.abspath(a.tool), "status"], capture_output=True, env={**os.environ, "PRETEND_HOME": os.path.join(ROOT, "target", "pretend-home-drivers"), "PRETEND_PLACE": "here"})
     with ThreadPoolExecutor(3) as pool:
-        ways = [(PROGRAMS, meet), (TAUGHT, taught), (WATCHED, reads), (VIEWED, views), (FOLLOWED, follows), (LISTENED, listens), (CLEANED, cleans), (INSTALLS, installs)]
+        ways = [(PROGRAMS, meet), (TAUGHT, taught), (WATCHED, reads), (VIEWED, views), (FOLLOWED, follows), (LISTENED, listens), (RETURNED, returns), (CLEANED, cleans), (INSTALLS, installs)]
         results = list(pool.map(lambda n: next((how(os.path.abspath(a.tool), n) for l, how in ways if n in l), None) or play(exe, n), names))
     results = list(results)
     if any(n not in SCENES for n in names):

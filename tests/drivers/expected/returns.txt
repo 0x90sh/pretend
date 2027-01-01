@@ -1,0 +1,2 @@
+~ExAllocatePool2: mov r\w+,rax
+~IoCreateDevice: (mov \w+,eax|test eax,eax)

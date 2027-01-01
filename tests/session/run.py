@@ -1195,6 +1195,10 @@ def used_strings_come_first():
     a = str(s.look("strings", lines=12)).split("\n")
     assert "used at main+0x" in a[2] or "used at main+0x" in a[3], a[:6]
     assert not any("left out" in x for x in a[3:]) and "more: strings:PART" in a[-2] + a[-1], a[-3:]
+    plain = str(s.look("strings", lines=12))
+    assert str(s.look("strings:*", lines=12)) == plain, plain
+    if WIN:
+        has(s.look('find:L"crackme"'), r"[1-9]\d* places? for")
     names = str(s.look("names", lines=1000))
     has(names, "and those of .* names:PART looks everywhere, names:MODULE! shows one file")
     assert "!" not in names.split("and those of")[0], names

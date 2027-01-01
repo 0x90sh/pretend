@@ -119,7 +119,7 @@ code, code:ADDR:20, code:F:all, code:ADDR:rest (to the end of the function), cod
 il:METHOD (.NET, Class.* for a whole class), x:ADDR:64 (bytes), s:ADDR or s:ADDR:LEN (text)
 ptrs:ADDR:12 (a table of pointers with the texts behind them)
 any expression: [rbx+rcx], u32:0x404000, rax*2
-strings:PART, strings:MODULE!PART, strings:*!PART, find:\"text\", find:48??6c, find:0x1234
+strings:PART, strings:MODULE!PART, strings:*!PART, find:\"text\", find:L\"text\", find:48??6c, find:0x1234
 modules, modules:PART (details), maps, imports:PART
 dump:MODULE (as a file, also for code that exists only in memory such as mem1, and for unpacked programs)
 functions, names:PART, names:MODULE! (without symbols, functions are recognized by what they do)
