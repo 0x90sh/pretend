@@ -3,7 +3,7 @@
 //! comparisons.
 
 use crate::edit::{is, rewrite, Edit, To};
-use crate::{bytes, divide, numbers, Settings};
+use crate::{bytes, divide, mixes, numbers, Settings};
 use pretend_ssa::fold::{bits, number, signed};
 use pretend_ssa::{Func, Op, Ty, Val};
 
@@ -87,7 +87,7 @@ fn factor(e: &Edit, v: Val) -> (Val, u64) {
     e.one(v, Op::Neg).map_or((v, 1), |x| (x, ONES))
 }
 
-fn times(e: &mut Edit, x: Val, k: u64) -> Val {
+pub fn times(e: &mut Edit, x: Val, k: u64) -> Val {
     let m = e.ty(x).mask();
     match k & m {
         0 => e.k(e.ty(x), 0),
@@ -918,7 +918,7 @@ fn sext(e: &mut Edit, a: Val, ty: Ty) -> Option<To> {
 }
 
 /// The number that gives 1 when multiplied with this odd one.
-fn inverse(k: u64) -> u64 {
+pub fn inverse(k: u64) -> u64 {
     (0..6).fold(k, |x, _| x.wrapping_mul(2u64.wrapping_sub(k.wrapping_mul(x))))
 }
 
@@ -1084,6 +1084,10 @@ fn equal_k(e: &mut Edit, op: Op, a: Val, k: u64, from: Ty) -> Option<To> {
         (Op::Add, Some(n)) => e.is_k(op, x, k.wrapping_sub(n)),
         (Op::Xor, Some(n)) => e.is_k(op, x, k ^ n),
         (Op::Sub | Op::Xor, None) if k == 0 => is(op, &[x, y]),
+        (Op::Xor | Op::Or, None) => {
+            let k = e.k(from, k);
+            mixes::bitwise(e, op, a, k)
+        }
         (Op::Sub, None) => {
             if let Some(n) = e.con(x) {
                 return e.is_k(op, y, n.wrapping_sub(k));
@@ -1158,18 +1162,16 @@ fn equal(e: &mut Edit, op: Op, a: Val, b: Val) -> Option<To> {
         return e.is_k(op, rest, 0);
     }
     let (i, j) = (*e.f.inst(a), *e.f.inst(b));
-    if i.op != j.op {
-        return None;
-    }
     let ([p, q, _], [r, s, _]) = (i.a, j.a);
     match i.op {
+        _ if i.op != j.op => mixes::equal(e, op, a, b),
         Op::Zext | Op::Sext if e.ty(p) == e.ty(r) => is(op, &[p, r]),
-        Op::Not | Op::Neg => is(op, &[p, r]),
-        Op::Add | Op::Xor | Op::Sub if q == s => is(op, &[p, r]),
+        Op::Not | Op::Neg | Op::Bswap => is(op, &[p, r]),
+        Op::Add | Op::Xor | Op::Sub | Op::Rol | Op::Ror if q == s => is(op, &[p, r]),
         Op::Add | Op::Xor | Op::Sub if p == r => is(op, &[q, s]),
         Op::Add | Op::Xor if p == s => is(op, &[q, r]),
         Op::Add | Op::Xor if q == r => is(op, &[p, s]),
-        _ => None,
+        _ => mixes::equal(e, op, a, b),
     }
 }
 
