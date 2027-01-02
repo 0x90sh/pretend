@@ -82,7 +82,7 @@ struct Found {
     text: String,
 }
 
-fn good(c: u8) -> bool {
+pub(crate) fn good(c: u8) -> bool {
     (32..127).contains(&c) || c == 9
 }
 

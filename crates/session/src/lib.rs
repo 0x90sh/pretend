@@ -69,6 +69,7 @@ mod states;
 mod steps;
 mod stubs;
 mod survey;
+mod sweep;
 pub mod table;
 mod texts;
 pub mod through;

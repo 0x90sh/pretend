@@ -330,6 +330,10 @@ impl Reader {
         self.by_address.contains_key(&at)
     }
 
+    pub fn function(&self, at: u64) -> Option<&Function> {
+        self.by_address.get(&at).map(|f| &**f)
+    }
+
     pub fn name_of(&self, at: u64) -> Option<&str> {
         self.by_address.get(&at).map(|f| &f.name[..])
     }

@@ -32,6 +32,7 @@ Places can be names (`main+0x74`), addresses of the run, or addresses from a dis
 | What does it do with the input? | `origin s1 stdin --to compares`, or `"args[1]"` or `file:NAME` in place of `stdin` |
 | Where does this value come from? | `origin s1 rax --at MOMENT` |
 | What does it hide in memory? | `look s1 strings:http`, then `origin s1 x:ADDRESS:LENGTH` for the code that decrypted it |
+| What is in code that never ran? | `trace s1 sweep`, calls and decrypted texts that are possible. It does not say that they happen |
 | What if this were different? | `run s1 --at main@0 --stdin "other\n"`, or `--set 'args[1]="other"'` |
 | What would this function return? | `call s1 0x401530 '"text"' 4` |
 | What is in this packed file? | `run ./packed.exe --until unpacked`, then `look s1 dump:packed.exe --save out.exe` |

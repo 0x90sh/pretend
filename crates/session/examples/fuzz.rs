@@ -932,7 +932,7 @@ fn names(b: &Bench, r: &mut Rng) {
     let set = format!("{}={}", r.of::<str>(&["rsp", "rbp", "pc", "rbx", "esp", "eip"]), r.odd());
     let _ = b.ask("run", json!({"session": s, "set": [set], "until": "+1", "at": "start", "time": 2}));
     let _ = b.ask("look", json!({"session": s, "what": ["callers, stack, code"]}));
-    let _ = b.ask("trace", json!({"session": s, "what": r.of::<str>(&["functions", "program", "steps", "f", "go"]), "inside": r.one_in(2)}));
+    let _ = b.ask("trace", json!({"session": s, "what": r.of::<str>(&["functions", "program", "steps", "sweep", "f", "go"]), "inside": r.one_in(2)}));
 }
 
 fn odd_text(r: &mut Rng) -> String {

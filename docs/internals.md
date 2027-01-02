@@ -71,6 +71,8 @@ Questions about a whole run watch such a replay (`Observer`). There are three sp
 
 `survey.rs` records in one replay what `library`, `expects`, `report` and `map` need, and keeps the last two results. Long runs are divided at fixed instruction counts and replayed on several cores. The parts must never depend on the number of cores or on existing snapshots.
 
+`sweep.rs` starts every function of a module in copies of the machine of one moment (`sweep/walk.rs`). Each copy begins with the same memory, clock and random numbers, so the order of the functions does not matter. Only the processor runs there and no operating system: a called function that needs the system is taken back and returns a made-up value. The sides of conditions wait in a list with the state in front of them, those behind the fewest forced conditions first. A forced comparison gets a value with which it really comes out that way, and a number that was checked against the size of a jump table gets each value once.
+
 When memory is scarce (`brake.rs`), idle sessions give back what can be calculated again, running commands thin out their snapshots, and only then does a command stop.
 
 A live run keeps a journal of the code that does not come from a file (`core/src/fresh.rs`): the bytes of every such block and the moment of its first execution. Blocks are noted when they are looked up, so running them costs nothing. `unpack.rs` turns the journal into images, layers and the start of the original program by visiting those moments. A live run stops before the first code of a new area and takes a snapshot there, so these visits are cheap. The way back to the data (`whence.rs`) repeats parts of the run and is only followed for the commands that show it.

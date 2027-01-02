@@ -192,7 +192,7 @@ impl Hasher for Fx {
 }
 
 pub type FxMap<K, V> = HashMap<K, V, BuildHasherDefault<Fx>>;
-type FxSet<K> = HashSet<K, BuildHasherDefault<Fx>>;
+pub type FxSet<K> = HashSet<K, BuildHasherDefault<Fx>>;
 
 #[derive(Default)]
 struct Live {
@@ -794,6 +794,21 @@ impl Cpu {
             return self.flush();
         }
         let other: Vec<u64> = self.code.pages.iter().copied().filter(|p| !self.mem.same_code(&new, *p)).collect();
+        self.change_code_of(new, other)
+    }
+
+    /// The same for a memory that can only differ in these pages, without a look at all others that have code.
+    pub fn change_written(&mut self, new: Mem, written: &std::collections::BTreeSet<u64>) {
+        if self.code.shared || self.code.live_in != self.epoch || self.paged() {
+            self.mem = new;
+            return self.flush();
+        }
+        let code = written.iter().copied().filter(|p| self.code.pages.contains(p));
+        let other = code.filter(|p| !self.mem.same_code(&new, *p)).collect();
+        self.change_code_of(new, other)
+    }
+
+    fn change_code_of(&mut self, new: Mem, other: Vec<u64>) {
         if other.len() > 64 {
             self.epoch += 1
         } else {

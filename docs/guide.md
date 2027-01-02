@@ -39,6 +39,7 @@ pretend trace s1 exceptions                    exceptions with type, message and
 pretend trace s1 machine                       the byte code of an interpreter inside of the program
 pretend trace s1 races                         memory shared by two threads without ordering
 pretend trace s1 locks                         locks taken in opposite orders
+pretend trace s1 sweep                         calls and texts of all functions, also of those that never ran
 pretend look s1 strings:http imports net       strings, imports, network traffic
 ```
 
@@ -232,6 +233,25 @@ In programs without symbols, functions are recognized by calling them in a copy 
 - Several functions of the same kind are numbered: `strlen`, `strlen[2]`.
 - For programs treated by a protector, the list names the functions whose body was moved into its code. They are recognized like all others as long as they can be called. `trace` shows their arguments and results, and counts the pieces of the virtual machine instead of listing them.
 - Recognized library functions and the runtime of the compiler count as library code. When it is not clear where the runtime begins, everything counts as code of the program. `trace program` shows such calls without their inside, and `origin --to compares` lists them last.
+
+## Code that never ran
+
+```
+pretend trace s1 sweep                            every function of the program, as its memory is now
+pretend trace s1 sweep --at main@5,000,000        at another moment, for example before keys are wiped
+pretend trace s1 sweep:helper.dll --lines 400     another module
+pretend trace s1 sweep:check                      one function, by name or address
+pretend trace s1 sweep --show "Reg*|http"         only calls and texts that contain this
+```
+
+A run shows one path. `sweep` starts every function in a copy of the memory of one moment, follows what executes, and comes back for the side of each condition that did not run. Decrypted texts and calculated call targets appear this way in functions that the run never entered, as long as the keys are in memory at that moment. The session stays as it is.
+
+- The result is what the code can do, and never proof that it happens. Arguments are made up, and `behind 2 forced conditions` means that two conditions were turned around on the way. Such a state may be impossible. Without this remark, made-up arguments alone led there.
+- It lists calls out of the module, calculated calls, calls with texts as arguments, and texts that appear on the stack, behind arguments and behind results. Numbers in arguments are not shown, because they can be made up.
+- Called functions run up to a limit. One that needs the system, takes too long or fails is left out and returns a made-up pointer to zeros. Memory that does not exist reads as zeros as well. The lines `not seen` count all of this, and name functions that were cut off in a loop.
+- Texts that the module holds in the same form are only counted, because `strings` shows them. `--show "*"` lists them, and `--inside` adds the runtime of the compiler.
+- Functions come from unwind data, symbols and direct calls. It works for 64-bit x86 programs of Windows and Linux. Thousands of functions can need more than the 60 seconds that it takes at most, `--time 600` extends that.
+- For programs, `s.trace("sweep")["functions"]` has all calls and texts with their addresses. `how` is `direct`, `slot` for a fixed place in memory such as an import, `calculated` or `system`, and `forced` counts the conditions.
 
 ## Protected code
 

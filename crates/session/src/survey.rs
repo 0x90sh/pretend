@@ -211,11 +211,7 @@ impl Session {
             return Ok(vec![work(&job, 0, m, names)?]);
         }
         self.goto(to)?;
-        let workers = std::thread::available_parallelism()
-            .map_or(1, |n| n.get().saturating_sub(2))
-            .min((crate::brake::spare() / PER_WORKER) as usize)
-            .clamp(1, MOST_WORKERS)
-            .min(parts.len());
+        let workers = workers(parts.len());
         let (compiled, images) = (self.m.cpu.code.jit.is_some(), self.m.images.clone());
         let next = AtomicUsize::new(0);
         let (done, broken) = (Mutex::new(vec![]), Mutex::new(None));
@@ -408,6 +404,15 @@ impl Session {
 
 /// Memory for the decoded code and the changed pages of a machine.
 const PER_WORKER: u64 = 400 << 20;
+
+/// How many machines may work at the same time.
+pub fn workers(parts: usize) -> usize {
+    std::thread::available_parallelism()
+        .map_or(1, |n| n.get().saturating_sub(2))
+        .min((crate::brake::spare() / PER_WORKER) as usize)
+        .clamp(1, MOST_WORKERS)
+        .min(parts)
+}
 
 #[cfg(test)]
 mod tests {
