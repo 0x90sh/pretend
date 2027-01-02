@@ -4005,6 +4005,59 @@ def build_library(name, bits):
     return out
 
 
+def build_driver(name, out):
+    env = {**os.environ, "LINK": "/DRIVER /SUBSYSTEM:NATIVE /ENTRY:DriverEntry /NODEFAULTLIB"}
+    subprocess.run([r"C:\Program Files\Git\bin\bash.exe", "tools/cl.sh", "64", out.replace("\\", "/"), f"tests/programs/{name}.c", "/GS-", "/kernel"], check=True, stdout=subprocess.DEVNULL, cwd=ROOT, env=env)
+    return out
+
+
+def code_in(path):
+    """The time in the header and the first section."""
+    with open(path, "rb") as f:
+        d = f.read()
+    pe = struct.unpack_from("<I", d, 60)[0]
+    size, at = struct.unpack_from("<II", d, pe + 24 + struct.unpack_from("<H", d, pe + 20)[0] + 16)
+    return d[pe + 4:pe + 12] + d[at:at + size]
+
+
+@test
+def only_the_opened_file_is_cleaned():
+    if not WIN:
+        return "only on Windows"
+    library, driver = (os.path.join(DIR, n) for n in ("leaves-early.dll", "stays-out.sys"))
+    shutil.copy(build_library("leaves", "64"), library)
+    build_driver("stays_out", driver)
+    for f, function in ((library, "twice"), (driver, None)):
+        name, out = os.path.basename(f), os.path.join(DIR, "new-" + os.path.basename(f))
+        s = pretend.open(f)
+        s.run()
+        # the file is not loaded any more at the end
+        for work in (
+            lambda: s.clean(out, only_names=True),
+            lambda: s.clean(out, functions=[name], only_names=True),
+            lambda: s.lift(),
+            lambda: s.lift(name),
+            lambda: s.lift(name + "!hidden"),
+            *([lambda: s.lift(function)] if function else []),
+        ):
+            try:
+                raise AssertionError(work())
+            except pretend.Error as e:
+                has(e, re.escape(name) + r" is not loaded at main@[\d,]+. It was from main@[\d,]+ to (main@[\d,]+), so add --at")
+                at = re.search(r" to (main@[\d,]+)", str(e))[1]
+        assert not os.path.exists(out)
+        for functions in (None, [name]):
+            s.clean(out, functions=functions, only_names=True, at=at)
+            # a reference to the new PDB comes in addition
+            assert code_in(out) == code_in(f)
+            os.remove(out)
+        try:
+            raise AssertionError(s.lift("no-such.dll"))
+        except pretend.Error as e:
+            has(e, r"no file of the program is called no-such\.dll")
+        s.close()
+
+
 @test
 def libraries_get_their_code_back():
     if not WIN:

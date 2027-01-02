@@ -427,6 +427,8 @@ pretend clean s1 --save out/                        out/host.exe and out/sample.
 
 With `--save clean.exe` the program gets that name and the libraries keep theirs beside it. If a file of a library, or any file of `out/`, exists there already, nothing is written, as it may be an original.
 
+A library or a driver is gone from memory once it was unloaded or refused to start. `lift` and `clean` then name the moments at which it was there, such as `add --at main@2,815,925`.
+
 A new program can be opened and cleaned again. A function with new code gets the next one in its place, whether you name it by its old address or by that of its code. Names of functions stay unless you give others, and the answer counts the functions that keep the code of an earlier `clean`.
 
 A driver needs requests that reach its hidden functions:

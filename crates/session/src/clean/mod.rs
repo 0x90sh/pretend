@@ -2,6 +2,7 @@
 //! them with the original, and writes a program with the new functions in place of the old ones.
 
 pub mod abi;
+mod absent;
 pub mod beside;
 pub mod caught;
 pub mod check;
