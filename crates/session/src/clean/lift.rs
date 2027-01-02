@@ -3,7 +3,7 @@
 
 use super::abi::{conv, conv_at, formatted, is_passed, takes_format};
 use super::caught::{caught, without_handlers, Caught, CATCHES, CLEANS, FOREIGN, QUIET};
-use super::check::{has_undefined, is_open, same_meaning, unknown_numbers, Checked, RANDOM, RECORDED};
+use super::check::{has_undefined, is_open, same_meaning, unknown_numbers, Checked, Trial, RANDOM, RECORDED};
 use super::differ::not_compared;
 use super::make::read_values;
 use super::numbers::of_this_run;
@@ -588,6 +588,11 @@ fn complete(o: &Order, mut raw: Func, found: Arc<Found>, callers: &Callers) -> R
     })
 }
 
+/// How many threads work on functions at the same time. The rest of the computer stays free for the replays.
+fn at_once(cores: usize) -> usize {
+    (cores / 2).clamp(1, 12)
+}
+
 /// Works on a list with several threads, until it is through or the time is over.
 pub(super) fn side_by_side<A: Sync, B: Send>(
     list: &[A],
@@ -914,7 +919,7 @@ impl Session {
         orders.sort_by_key(|o| {
             (self.clean.slow.contains(&o.at), scene.end_of(o.at).map_or(0, |e| e.saturating_sub(o.at)))
         });
-        let threads = (cores / 2).clamp(1, 12);
+        let threads = at_once(cores);
         // a program that can move is followed twice at the same time
         let first = if scene.movable { threads / 2 } else { threads }.clamp(1, 6);
         let at_once = orders.len().min(first) * if scene.movable { 2 } else { 1 };
@@ -957,24 +962,31 @@ impl Session {
             l.short = Some(time)
         }
         self.for_all_branches(&orders, &mut done, &others, first);
+        let (mut at, mut ready) = (vec![], vec![]);
         for (o, r) in orders.iter().zip(done) {
             let Some(r) = r else {
                 failed.insert(o.at, "there was no time left for it".into());
                 continue;
             };
             let r = r.map(|l| Lift { calls: o.known.clone(), ..l });
-            let r = r.and_then(|l| self.by_itself(|s| s.finish(l)));
-            match r.and_then(|l| l.ok_or_else(|| self.stopped())) {
+            let r = r.and_then(|l| self.by_itself(|s| s.prepared(l)));
+            at.push(o.at);
+            ready.push(r.and_then(|l| l.ok_or_else(|| self.stopped())))
+        }
+        // what is left needs no session, and it takes longer than all before for a big function
+        let finished = side_by_side(&ready, threads, |x| Some(x.as_ref().map_err(|e| e.clone()).and_then(finished)));
+        for (at, r) in at.into_iter().zip(finished) {
+            match r.unwrap_or_else(|| Err("there was no thread left for it".into())) {
                 Ok(l) => {
-                    self.clean.slow.remove(&o.at);
-                    self.clean.lifts.insert(o.at, Arc::new(l));
+                    self.clean.slow.remove(&at);
+                    self.clean.lifts.insert(at, Arc::new(l));
                 }
                 Err(e) => {
                     if self.brake.on() {
-                        self.clean.slow.insert(o.at);
+                        self.clean.slow.insert(at);
                     }
-                    self.clean.lifts.remove(&o.at);
-                    failed.insert(o.at, e);
+                    self.clean.lifts.remove(&at);
+                    failed.insert(at, e);
                 }
             }
         }
@@ -1086,22 +1098,15 @@ impl Session {
         Ok(())
     }
 
-    /// Runs the passes of the user, gives names to values and makes machine code.
-    fn finish(&mut self, mut l: Lift) -> Res<Lift> {
+    /// Runs the passes of the user and gives names to values. [`finished`] does the rest.
+    fn prepared(&mut self, mut l: Lift) -> Res<Ready> {
         let own = l.f.clone();
         self.run_passes(&mut l)?;
         // made-up values say nothing about a pass that knows more
         let own = if self.trusted_passes(&l).is_empty() { l.f.clone() } else { own };
         l.plain = l.f.names.clone();
-        l = self.named(l);
-        if l.open.is_empty() {
-            // a quick look at both versions, long before the comparison with the original
-            let same = same_meaning(&l.raw, &own, &l.constants(), 24);
-            if let Err(e) = same {
-                l.refused.push(format!("DOUBT: the simplification may have changed the meaning: {e}"))
-            }
-        }
-        Ok(l)
+        let (l, whole) = self.labelled(l);
+        Ok(Ready { l, whole, own })
     }
 
     /// The same function with new code that keeps these registers besides those of its convention, if none of them is
@@ -1121,7 +1126,14 @@ impl Session {
     }
 
     /// Gives names to the function and its values, and makes machine code that knows them.
-    fn named(&mut self, mut l: Lift) -> Lift {
+    fn named(&mut self, l: Lift) -> Lift {
+        let (l, whole) = self.labelled(l);
+        with_code(l, whole.as_ref())
+    }
+
+    /// Gives names to the function and its values. The second result is what the machine code has to be made of if
+    /// that is not the function itself.
+    fn labelled(&mut self, mut l: Lift) -> (Lift, Option<Func>) {
         let mut f = (*l.f).clone();
         if let Ok(old) = &l.code {
             f.notes.retain(|n| !old.notes.contains(n))
@@ -1130,11 +1142,9 @@ impl Session {
         self.clean.given.label(&mut f);
         f.name = self.own_name(&l.scene, l.at).unwrap_or_default();
         let whole = self.promised(l.at).and_then(|s| extended(&f, s.signed));
-        l.code = emitted(whole.as_ref().unwrap_or(&f), &l.scene);
-        f.notes.extend(l.code.iter().flat_map(|e| e.notes.clone()));
         l.f = Arc::new(f);
         l.labels = self.clean.given.version;
-        l
+        (l, whole)
     }
 
     /// Whether a call of the function was recorded, in any branch or made by hand.
@@ -1150,17 +1160,30 @@ impl Session {
         self.clean.lifts.get(&at).cloned().ok_or_else(|| format!("{at:#x} could not be recovered"))
     }
 
-    pub(super) fn checked(&mut self, l: &Lift, random: u64) -> Res<Checked> {
+    /// How many random calls a comparison has to make, or the result if that is done.
+    fn to_compare(&self, l: &Lift, random: u64) -> Result<u64, Checked> {
         let old = lock(&l.checked).clone();
         let goes_on = self.has_more_time(*lock(&l.cut));
-        if let Some(c) = old.as_ref().filter(|c| c.bad.is_some() || c.asked >= random && !goes_on) {
-            return Ok(c.clone());
+        match old {
+            Some(c) if c.bad.is_some() || c.asked >= random && !goes_on => Err(c),
+            // what a limit ended is done again with all calls that were asked for
+            Some(c) if goes_on => Ok(c.asked.max(random)),
+            _ => Ok(random),
         }
-        // what a limit ended is done again with all calls that were asked for
-        let random = old.filter(|_| goes_on).map_or(random, |c| c.asked.max(random));
+    }
+
+    pub(super) fn checked(&mut self, l: &Lift, random: u64) -> Res<Checked> {
+        let random = match self.to_compare(l, random) {
+            Ok(n) => n,
+            Err(done) => return Ok(done),
+        };
         let begun = Instant::now();
-        let mut c = self.compare(l, l.code.as_ref().ok(), random)?;
-        let is_over = begun.elapsed() >= self.limits.time;
+        let c = self.compare(l, l.code.as_ref().ok(), random)?;
+        Ok(self.keep_answer(l, c, begun.elapsed() >= self.limits.time))
+    }
+
+    /// Keeps the result of a comparison. With `is_over` it took all of its time.
+    fn keep_answer(&self, l: &Lift, mut c: Checked, is_over: bool) -> Checked {
         if !self.clean.by_clock && c.bad.is_none() && is_over {
             // fewer calls than usual may miss a difference, and how many it were depends on the clock
             let gaps = vec![(format!("the comparison was {}", self.stopped()), 0)];
@@ -1170,7 +1193,72 @@ impl Session {
         let stopped = self.brake.on().then_some(Duration::ZERO);
         *lock(&l.cut) = stopped.or(is_over.then_some(self.limits.time));
         *lock(&l.checked) = Some(c.clone());
-        Ok(c)
+        c
+    }
+
+    /// Compares several functions at the same time, as far as [`Session::settled`] will ask for it. What fails here is
+    /// left to it.
+    fn compare_all(&mut self, list: &[Arc<Lift>], random: u64) {
+        // the recorded calls of a part are in memory together
+        const PART: usize = 64;
+        let threads = at_once(std::thread::available_parallelism().map_or(1, |n| n.get()));
+        let (whole, time) = (self.brake.clone(), self.limits.time);
+        for part in list.chunks(PART) {
+            let mut trials = vec![];
+            for l in part {
+                let Ok(n) = self.to_compare(l, random) else { continue };
+                if let (false, Ok(Ok(t))) = (whole.on(), self.trial(l, l.code.as_ref().ok(), n)) {
+                    trials.push((l, Brake::default(), Mutex::new(t)))
+                }
+            }
+            let run = |(_, own, trial): &(&Arc<Lift>, Brake, Mutex<Trial>)| {
+                let _busy = (watch_part(own), own.within(time));
+                let begun = Instant::now();
+                let c = lock(trial).run(own);
+                let is_over = begun.elapsed() >= time;
+                own.check().err().filter(|_| !is_over).map_or(Ok((c, is_over)), Err)
+            };
+            let done = each(&whole, None, &trials, threads, |x| &x.1, run);
+            for ((l, ..), c) in trials.iter().zip(done) {
+                if let Some(Ok((c, is_over))) = c {
+                    self.keep_answer(l, c, is_over);
+                }
+            }
+        }
+    }
+
+    /// Does the long part of [`Session::settled`] for several functions at the same time.
+    pub(super) fn settle_all(&mut self, list: &[u64], random: u64) {
+        let all = list.iter().filter_map(|a| self.clean.lifts.get(a)).filter(|l| l.open.is_empty());
+        let mut all: Vec<Arc<Lift>> = all.cloned().collect();
+        if all.len() < 2 {
+            return;
+        }
+        self.compare_all(&all, random);
+        let mut again = vec![];
+        // what was recovered at another moment is recovered anew first
+        for l in all.iter_mut().filter(|l| !l.moved) {
+            let c = lock(&l.checked).clone();
+            if let Some(new) = c.and_then(|c| self.without_chance(l, &c)) {
+                again.push(new.clone());
+                *l = new
+            }
+        }
+        self.compare_all(&again, random);
+        let mut changed = vec![];
+        for l in all {
+            let Some(c) = lock(&l.checked).clone().filter(|c| c.bad.is_none()) else { continue };
+            if let Some(new) = self.sparing(&l, &c) {
+                changed.push((l, new))
+            }
+        }
+        let new: Vec<Arc<Lift>> = changed.iter().map(|x| x.1.clone()).collect();
+        self.compare_all(&new, random);
+        for (old, new) in changed {
+            if lock(&new.checked).as_ref().is_none_or(|c| c.bad.is_some()) {
+                self.clean.lifts.insert(old.at, old);
+            }
+        }
     }
 
     /// Compares a function as well, and makes new code that also leaves the registers alone which the original
@@ -1181,15 +1269,30 @@ impl Session {
             l = self.anew(&l)?;
             c = self.checked(&l, random)?
         }
-        // in the calls so far a register may have had the same value before and after only by chance
-        let chance = l.f.abi.keeps.without(l.raw.abi.keeps).without(c.spared);
-        if c.bad.is_some() && !chance.is_empty() {
-            if let Some(new) = self.keeping(&l, RegSet::default()) {
-                l = new;
-                c = self.checked(&l, random)?
-            }
+        if let Some(new) = self.without_chance(&l, &c) {
+            l = new;
+            c = self.checked(&l, random)?
         }
-        let Ok(e) = &l.code else { return Ok((l, c)) };
+        let Some(new) = self.sparing(&l, &c) else { return Ok((l, c)) };
+        let k = self.checked(&new, random.max(c.asked))?;
+        if k.bad.is_some() && c.bad.is_none() {
+            self.clean.lifts.insert(l.at, l.clone());
+            return Ok((l, c));
+        }
+        Ok((new, k))
+    }
+
+    /// The function with code that may change all registers that its convention lets it change, if it was wrong to keep
+    /// more: in the calls so far a register may have had the same value before and after only by chance.
+    fn without_chance(&mut self, l: &Lift, c: &Checked) -> Option<Arc<Lift>> {
+        let chance = l.f.abi.keeps.without(l.raw.abi.keeps).without(c.spared);
+        (c.bad.is_some() && !chance.is_empty()).then(|| self.keeping(l, RegSet::default())).flatten()
+    }
+
+    /// The function with code that also leaves the registers alone which the original left alone in all compared calls,
+    /// if it changes one of them.
+    fn sparing(&mut self, l: &Lift, c: &Checked) -> Option<Arc<Lift>> {
+        let e = l.code.as_ref().ok()?;
         // what a called function may change is not known better than its convention
         let all = l.f.calls.iter().fold(c.spared, |all, x| all.both(x.abi.keeps));
         let all = l.f.abi.rets.iter().fold(all, |all, p| all.without(RegSet::of(p.at)));
@@ -1197,13 +1300,7 @@ impl Session {
         let (changes, less) = (e.changes, all.without(RegSet::RARE));
         let sets = [Some(all), Some(less).filter(|k| *k != all)].into_iter().flatten();
         let mut sets = sets.filter(|k| !k.both(changes).is_empty());
-        let Some(new) = sets.find_map(|k| self.keeping(&l, k)) else { return Ok((l, c)) };
-        let k = self.checked(&new, random.max(c.asked))?;
-        if k.bad.is_some() && c.bad.is_none() {
-            self.clean.lifts.insert(l.at, l.clone());
-            return Ok((l, c));
-        }
-        Ok((new, k))
+        sets.find_map(|k| self.keeping(l, k))
     }
 
     /// Recovers a function with all that is known now, because it does something else than the original in calls that
@@ -1467,6 +1564,7 @@ impl Session {
         let random = a["check"].as_u64().unwrap_or(if a["check"] == true { RANDOM } else { 0 });
         let mut rows: Vec<(u8, String, Value)> = vec![];
         let (mut same, mut open, mut bad, mut unchecked) = (0, 0, 0, 0);
+        self.settle_all(list, random);
         for at in list {
             let name = self.func_name(*at);
             let name = if name.starts_with("0x") { String::new() } else { format!(" {name}") };
@@ -1688,6 +1786,36 @@ pub(super) fn guarded<T>(f: impl FnOnce() -> Res<T>) -> Res<T> {
         let (text, at) = (text.unwrap_or_default(), crate::engine::last_place());
         Err(format!("an internal error at {at}, please report the function: {}", short(&text)))
     })
+}
+
+/// A function that only needs its machine code and a last look.
+struct Ready {
+    l: Lift,
+    /// What the machine code is made of if that is not the function itself.
+    whole: Option<Func>,
+    /// Without the passes of the user that know more than the program shows.
+    own: Arc<Func>,
+}
+
+fn finished(r: &Ready) -> Res<Lift> {
+    guarded(|| {
+        let mut l = with_code(r.l.clone(), r.whole.as_ref());
+        if l.open.is_empty() {
+            // a quick look at both versions, long before the comparison with the original
+            if let Err(e) = same_meaning(&l.raw, &r.own, &l.constants(), 24) {
+                l.refused.push(format!("DOUBT: the simplification may have changed the meaning: {e}"))
+            }
+        }
+        Ok(l)
+    })
+}
+
+fn with_code(mut l: Lift, whole: Option<&Func>) -> Lift {
+    l.code = emitted(whole.unwrap_or(&l.f), &l.scene);
+    if let Some(e) = l.code.as_ref().ok().filter(|e| !e.notes.is_empty()) {
+        Arc::make_mut(&mut l.f).notes.extend(e.notes.clone())
+    }
+    l
 }
 
 pub(super) fn emitted(f: &Func, s: &Scene) -> Result<Emitted, String> {
@@ -1935,6 +2063,37 @@ mod tests {
         let (l, c) = s.settled(l, 5).unwrap();
         assert_eq!((c.random, c.bad), (5, None));
         assert!(!l.f.abi.keeps.has(Spot::Reg(1)) && !l.f.abi.keeps.has(Spot::Reg(2)))
+    }
+
+    #[test]
+    fn functions_that_are_compared_together_get_the_same_answers() {
+        // the first needs new code because a register only kept its value by chance, as in the test above
+        let code: &[u8] = &[
+            0x89, 0xf9, 0xc1, 0xe9, 8, 0x89, 0xfa, 0xc1, 0xea, 16, 0x8d, 0x04, 0x7f, 0x0f, 0xaf, 0xc1, 0x31, 0xd0, 0xc3,
+        ];
+        let list = [CALLED, CALLED + 0x40];
+        let answers = |together: bool| {
+            let (_e, mut s, first) = calls_if_set(3, &[(0x80, code), (0xc0, TRIPLE)]);
+            let scene = s.scene(first, None).unwrap();
+            assert!(s.lift_all(&scene, &list).unwrap().is_empty());
+            for a in list {
+                let l = s.clean.lifts[&a].clone();
+                s.settled(l, 0).unwrap();
+            }
+            if together {
+                s.settle_all(&list, 5);
+                let is_done = |a| lock(&s.clean.lifts[a].checked).as_ref().is_some_and(|c: &Checked| c.bad.is_none());
+                assert!(list.iter().all(is_done))
+            }
+            list.map(|a| {
+                let l = s.clean.lifts[&a].clone();
+                let (l, c) = s.settled(l, 5).unwrap();
+                (c, l.code.as_ref().unwrap().bytes.clone(), l.f.abi.keeps)
+            })
+        };
+        let alone = answers(false);
+        assert!(alone.iter().all(|x| x.0.bad.is_none() && x.0.random == 5));
+        assert_eq!(alone, answers(true))
     }
 
     #[test]

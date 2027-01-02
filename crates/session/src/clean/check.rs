@@ -17,6 +17,7 @@ use pretend_core::cpu::reg;
 use pretend_core::mem::{Back, PAGE, R, W, X};
 use pretend_emit::Emitted;
 use pretend_image::types::{Proto, Type};
+use pretend_os::machine::Image;
 use pretend_os::{Machine, Snap};
 use pretend_ssa::abi::Conv;
 use pretend_ssa::eval::{self, Left, Outside};
@@ -1159,30 +1160,62 @@ impl Session {
 
     /// Compares a lifted function with the original and remembers the result.
     pub(super) fn compare(&mut self, l: &Lift, code: Option<&Emitted>, random: u64) -> Res<Checked> {
-        if !l.open.is_empty() {
-            return Ok(Checked::none("parts of it are not known".into()));
-        }
-        if let Some(e) = uncompared(&l.f).or_else(|| uncompared(&l.raw)) {
-            return Ok(Checked::none(e));
-        }
-        let scene = l.scene.clone();
-        let recorded = self.recorded(l)?;
-        let base = match recorded.iter().find(|a| a.scene.is_none()) {
-            Some(a) => a.snap.clone(),
-            None => self.alive(&scene)?,
+        let trial = match self.trial(l, code, random)? {
+            Ok(t) => t,
+            Err(c) => return Ok(c),
         };
         let brake = self.brake.clone();
         let _time = brake.within(self.limits.time);
-        let compiled = self.m.cpu.code.jit.is_some();
-        let (said, followed) = (self.promised(l.at), l.found.left_out());
+        Ok(trial.run(&brake))
+    }
+
+    /// Everything that the comparison of a function needs, or the answer if there is nothing to compare.
+    pub(super) fn trial<'a>(
+        &mut self,
+        l: &'a Lift,
+        code: Option<&'a Emitted>,
+        random: u64,
+    ) -> Res<Result<Trial<'a>, Checked>> {
+        if !l.open.is_empty() {
+            return Ok(Err(Checked::none("parts of it are not known".into())));
+        }
+        if let Some(e) = uncompared(&l.f).or_else(|| uncompared(&l.raw)) {
+            return Ok(Err(Checked::none(e)));
+        }
+        let recorded = self.recorded(l)?;
+        let base = match recorded.iter().find(|a| a.scene.is_none()) {
+            Some(a) => a.snap.clone(),
+            None => self.alive(&l.scene)?,
+        };
+        let (images, compiled) = (self.m.images.clone(), self.m.cpu.code.jit.is_some());
+        Ok(Ok(Trial { l, code, random, recorded, base, images, compiled, said: self.promised(l.at) }))
+    }
+}
+
+/// The comparison of one function. It can run in a thread of its own.
+pub(super) struct Trial<'a> {
+    l: &'a Lift,
+    code: Option<&'a Emitted>,
+    random: u64,
+    recorded: Vec<Arrival>,
+    base: Arc<Snap>,
+    images: Arc<Vec<Image>>,
+    compiled: bool,
+    said: Option<Said>,
+}
+
+impl Trial<'_> {
+    pub(super) fn run(&self, brake: &Brake) -> Checked {
+        let Trial { l, code, random, recorded, base, images, compiled, said } = self;
+        let (random, followed) = (*random, l.found.left_out());
         let run = |raw: &Func, f: &Func, short: Option<Ty>| {
             let j = Job {
-                s: &scene,
+                s: &l.scene,
                 raw,
                 f,
-                code,
-                compiled,
-                brake: &brake,
+                code: *code,
+                compiled: *compiled,
+                brake,
                 followed: &followed,
                 longest: Cell::new(l.steps),
                 work: Cell::new(0),
@@ -1195,15 +1228,15 @@ impl Session {
                 said: said.as_ref(),
                 short,
             };
-            let seeker = || Seeker::new(l, &recorded, base.clone(), Limit::CHECK, &self.m.images, &brake);
+            let seeker = || Seeker::new(l, recorded, base.clone(), Limit::CHECK, images, brake);
             let mut seeker = (random > 0).then(seeker);
-            j.run(&recorded, Some(&base), random, seeker.as_mut())
+            j.run(recorded, Some(base), random, seeker.as_mut())
         };
         let first = run(&l.raw, &l.f, None);
-        let Some(s) = said.as_ref().filter(|s| s.used.get().is_some_and(|u| u.0 <= 4)) else { return Ok(first) };
+        let Some(s) = said.as_ref().filter(|s| s.used.get().is_some_and(|u| u.0 <= 4)) else { return first };
         let whole = extended(&l.raw, s.signed).zip(extended(&l.f, s.signed));
         let short = l.f.abi.rets.iter().find(|p| p.at == Spot::Reg(0)).map(|p| p.ty);
-        Ok(whole.map_or(first, |(raw, f)| run(&raw, &f, short)))
+        whole.map_or(first, |(raw, f)| run(&raw, &f, short))
     }
 }
 
