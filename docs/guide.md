@@ -258,6 +258,76 @@ pretend try s1 start --set 'args[1]={"AAAA","AAAB"}' --places 0x401234,0x401250 
 - A protected function can be called like any other. `pretend call s1 F "fields:u32=40,u16=1..99" --same-as model --random 1000` compares it with a Python function on random structures, which decides quickly whether a formula is right.
 - `x:ADDRESS:LENGTH`, `file:NAME[4..7]` and `args[1][2]` select a part of the data.
 
+## Imports behind a hash
+
+Malware and protected programs often keep hashes in place of the names of their imports, and a function looks up the address for a hash. The hashes may be encrypted as well. `try` calls that function for the whole table at once, so neither has to be understood. The example is [imports.c](examples/imports.c). It exports `resolve` and `table`, in other programs they are addresses.
+
+`trace` shows what the function gets and gives back, and `pretend origin s1 ecx --at "first resolve"` where a hash comes from, here the start of `table`:
+
+```
+pretend run ./imports.exe
+pretend trace s1 resolve --show "arg0 -> ret"
+
+0x7ff7eff211bc resolve reached 2 times in main
+                  arg0  ->  ret
+       2,734,536  0xa4128c05  ->  0x7ffbefcabe10
+       2,878,967  0x39facea9  ->  0x7ffbefc92bb0
+sure: exact for this run
+```
+
+The run only needed two of them. The table has more:
+
+```
+pretend look s1 x:table:24
+
+s1 main@3,900,912
+  0x7ff7eff41000  05 8c 12 a4 a9 ce fa 39 2e dc 45 01 1b f1 fb 96  .......9..E.....
+  0x7ff7eff41010  e2 21 fd ea c9 2a 1f 81                          .!...*..
+```
+
+At the first instruction of a function `[rsp]` is the address it returns to, so every variant stops with the result in `rax`:
+
+```
+pretend try s1 "first resolve" --set "ecx={0xa4128c05,0x39facea9,0x0145dc2e,0x96fbf11b,0xeafd21e2,0x811f2ac9}" --until "[rsp]" --show rax
+
+6 variants from s1 main@2,734,536, all got there, 0.01 s
+  shown   rax
+  ecx=0x39facea9   0x7ffbefc92bb0      t2@2,888,839
+  ecx=0xa4128c05   0x7ffbefcabe10      t1@2,874,936
+  ecx=0x811f2ac9   0x7ffbefcc6f70      t6@2,801,316
+  ecx=0x145dc2e   0x7ffbefcc7210      t3@2,813,491
+  ecx=0xeafd21e2   0x7ffbefcc73a0      t5@2,862,143
+  ecx=0x96fbf11b   0x7ffbefcc76f0      t4@3,106,724
+sure: all values tried
+```
+
+`look` names the four that never ran:
+
+```
+pretend look s1 "code:0x7ffbefcc6f70:1, code:0x7ffbefcc7210:1, code:0x7ffbefcc73a0:1, code:0x7ffbefcc76f0:1"
+
+s1 main@3,900,912
+   0x7ffbefcc6f70  jmp qword [rel 0x7ffbefcfb288]   ; kernel32.dll!CloseHandle@iat
+   0x7ffbefcc7210  jmp qword [rel 0x7ffbefcfb070]   ; kernel32.dll!CreateFileA@iat
+   0x7ffbefcc73a0  jmp qword [rel 0x7ffbefcfafb8]   ; kernel32.dll!FlushFileBuffers@iat
+   0x7ffbefcc76f0  jmp qword [rel 0x7ffbefcfaf38]   ; kernel32.dll!WriteFile@iat
+```
+
+For a long table a script reads the hashes and asks for the names, started with `pretend script s1 names.py`:
+
+```python
+from struct import unpack
+from pretend import session
+s = session()
+keys = unpack("<6I", s.read("table", 24))
+for v in s.at("first resolve").each("ecx", keys).until("[rsp]").run():
+    print(hex(v.tried), v.end().look("rax"))
+```
+
+- The moment matters. At `"first resolve"` the key is in place. After the end of the program `pretend call s1 resolve 0x0145dc2e` starts at main, where the key is not made yet, and gives 0. With `--at "first resolve"` it finds the function.
+- In 32-bit programs the hash is usually on the stack: `--set "u32:esp+4={...}" --until "[esp]" --show eax`.
+- `0` means that no name has this hash, for example because it belongs to another library.
+
 ## Clean functions: lift, name, clean
 
 From a protected file to a new one with readable functions:
