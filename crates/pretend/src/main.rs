@@ -193,11 +193,19 @@ fn run(mut a: Vec<String>) -> Result<String, String> {
             );
         }
     });
-    let mut s = l.ask(c.name, &args)?;
+    let mut grows = save.as_deref().filter(|_| c.name == "lift").map(local::Growing::new);
+    let said = l.ask_with(c.name, &args, &mut |b| {
+        if let Some(g) = &mut grows {
+            g.add(b)
+        }
+    });
+    let rest = grows.as_ref().map_or(String::new(), |g| g.rest());
+    let mut s = said.map_err(|e| e + &rest)?;
     if !s.ok {
-        return Err(before + s.text.trim().trim_start_matches("error: "));
+        return Err(before + s.text.trim().trim_start_matches("error: ") + &rest);
     }
     let saved = match &save {
+        _ if grows.is_some() => grows.map_or(String::new(), |g| g.told()),
         Some(p) if c.name == "trace" => {
             let more = |a: &Value| match l.ask(c.name, a)? {
                 s if s.ok => Ok(s.data),

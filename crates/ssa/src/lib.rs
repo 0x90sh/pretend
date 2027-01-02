@@ -17,12 +17,13 @@ pub use build::Build;
 pub use real::{Control, Float, Order, Round, Turn};
 pub use wide::{Alu, Cmp};
 
+use pretend_keep::Keep;
 use std::collections::BTreeMap;
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub struct Val(pub u32);
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub struct Bb(pub u32);
 
 impl Val {
@@ -31,7 +32,7 @@ impl Val {
 
 pub const ENTRY: Bb = Bb(0);
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 #[repr(u8)]
 pub enum Ty {
     I1,
@@ -110,7 +111,7 @@ impl Ty {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Space {
     Flat,
     Fs,
@@ -118,7 +119,7 @@ pub enum Space {
 }
 
 /// How memory is accessed. A `hard` access is never removed, merged or moved.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub struct Mem {
     pub space: Space,
     pub hard: bool,
@@ -128,7 +129,7 @@ impl Mem {
     pub const FLAT: Mem = Mem { space: Space::Flat, hard: false };
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Op {
     /// A parameter of the block that lists it.
     Param,
@@ -280,7 +281,7 @@ impl Op {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub struct Inst {
     pub op: Op,
     pub ty: Ty,
@@ -289,7 +290,7 @@ pub struct Inst {
     pub from: u64,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default, Keep)]
 pub struct Effects {
     pub reads: bool,
     pub writes: bool,
@@ -304,7 +305,7 @@ impl Effects {
     pub const NONE: Effects = Effects { reads: false, writes: false, stops: false, state: false };
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Keep)]
 pub enum To {
     /// A function of the program.
     Code(u64),
@@ -314,7 +315,7 @@ pub enum To {
     Value,
 }
 
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Call {
     pub to: To,
     pub abi: Abi,
@@ -327,7 +328,7 @@ pub struct Call {
 }
 
 /// Where a native instruction takes a value from or leaves it.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Keep)]
 pub enum Place {
     /// Register operand with this number, any register will do.
     Operand(u8),
@@ -339,7 +340,7 @@ pub enum Place {
 }
 
 /// An instruction kept as it is, with other registers.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Native {
     pub code: Vec<u8>,
     pub at: u64,
@@ -371,7 +372,7 @@ impl Native {
     }
 }
 
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Edge {
     pub to: Bb,
     pub args: Vec<Val>,
@@ -383,7 +384,7 @@ impl Edge {
     }
 }
 
-#[derive(Clone, PartialEq, Eq, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Debug, Default, Keep)]
 pub enum End {
     /// Not finished.
     #[default]
@@ -404,7 +405,7 @@ pub enum End {
     Lost(Val, Vec<(Spot, Val)>),
 }
 
-#[derive(Clone, PartialEq, Eq, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Debug, Default, Keep)]
 pub struct Block {
     pub params: Vec<Val>,
     pub insts: Vec<Val>,
@@ -413,7 +414,7 @@ pub struct Block {
 }
 
 /// Vector instructions of a processor. Every level includes the ones before.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Default, Keep)]
 pub enum Level {
     #[default]
     Sse2,
@@ -424,7 +425,7 @@ pub enum Level {
     Avx512,
 }
 
-#[derive(Clone, PartialEq, Debug, Default)]
+#[derive(Clone, PartialEq, Debug, Default, Keep)]
 pub struct Func {
     pub at: u64,
     pub name: String,

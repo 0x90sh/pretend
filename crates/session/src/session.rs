@@ -151,9 +151,10 @@ impl Session {
         }
         let small = self.small;
         if !small {
-            self.shrink()
+            self.shrink();
+            return true;
         }
-        !small
+        self.clean.give_packed() || self.others.values_mut().any(|o| o.give_packed())
     }
 
     pub fn shrink(&mut self) {

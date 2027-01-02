@@ -15,11 +15,12 @@ pub use under::raises_under_own;
 pub use world::{effective, installs_handler, Answer, Area, Ask, Jump, Known, Ruled, Said, Source, Steady, World};
 
 use pretend_form::brake::Brake;
+use pretend_keep::Keep;
 use pretend_ssa::{Func, Spot};
 use std::collections::BTreeSet;
 
 /// A place that holds a value while code is followed.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Loc {
     Spot(Spot),
     /// Bytes of the stack from this distance to the stack pointer at the entry.
@@ -78,13 +79,13 @@ impl Default for Options {
 }
 
 /// A jump whose target depends on something that is not known.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Open {
     pub from: u64,
     pub why: String,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Keep)]
 pub struct Recovered {
     pub f: Func,
     pub open: Vec<Open>,
@@ -104,7 +105,7 @@ pub struct Recovered {
 
 /// A value that the clock goes into and that counts as constant, because it always was the same in
 /// the runs. Protected code calculates such values from its own memory to find changes.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Keep)]
 pub struct Check {
     pub at: u64,
     pub value: u64,

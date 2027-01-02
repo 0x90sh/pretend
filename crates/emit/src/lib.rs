@@ -20,13 +20,14 @@ mod write;
 mod x87;
 
 use lower::{pmask, preg, pvec, register, Low, INT, MASK};
+use pretend_keep::Keep;
 use pretend_ssa::abi::{Abi, Part, RegSet};
 use pretend_ssa::shape::Shape;
 use pretend_ssa::{Block, End, Func, Level, Spot, Ty, Val, ENTRY};
 use regalloc2::{Allocation, Edit, MachineEnv, OperandConstraint, Output, PReg, PRegSet};
 use stack::{Frame, Needs, Stack};
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub enum Kind {
     /// 32 bits relative to the end of the field, plus `more` for bytes behind it.
     Relative {
@@ -38,7 +39,7 @@ pub enum Kind {
     Image32,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub enum Target {
     /// An address in the original program.
     At(u64),
@@ -47,14 +48,14 @@ pub enum Target {
 }
 
 /// A field that depends on where the code ends up.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub struct Fix {
     pub at: u32,
     pub kind: Kind,
     pub to: Target,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub enum Where {
     Reg(u8),
     Vec(u8),
@@ -63,7 +64,7 @@ pub enum Where {
 }
 
 /// A named value, or a parameter, and where it is.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Var {
     pub val: Val,
     pub name: String,
@@ -73,7 +74,7 @@ pub struct Var {
     pub places: Vec<(u32, u32, Where)>,
 }
 
-#[derive(Clone, PartialEq, Eq, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Debug, Default, Keep)]
 pub struct Emitted {
     /// Instructions, then constants and jump tables from `data` on.
     pub bytes: Vec<u8>,

@@ -17,6 +17,7 @@ use pretend_core::cpu::reg;
 use pretend_core::mem::{Back, PAGE, R, W, X};
 use pretend_emit::Emitted;
 use pretend_image::types::{Proto, Type};
+use pretend_keep::Keep;
 use pretend_os::{Machine, Snap};
 use pretend_ssa::abi::Conv;
 use pretend_ssa::eval::{self, Left, Outside};
@@ -56,7 +57,7 @@ const ENOUGH_LONG: usize = 8;
 /// Random calls without an end, which take the most time, before no more are tried.
 const MOST_LONG: u64 = 12;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Keep)]
 pub struct Bad {
     /// What made the difference: `recovery`, `simplification` or `new code`.
     pub stage: &'static str,
@@ -64,7 +65,7 @@ pub struct Bad {
     pub what: String,
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Keep)]
 pub struct Checked {
     /// Calls of the run that were compared, and how many there were. With `more` only the first ones
     /// are counted.
@@ -99,7 +100,7 @@ pub struct Checked {
 }
 
 /// What no compared call entered.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Keep)]
 pub struct Missed {
     /// Blocks, and how many the function has.
     pub blocks: (usize, usize),

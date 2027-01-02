@@ -5,9 +5,10 @@ use crate::eval::{bytes, from_bytes, word, W};
 use crate::fold::{number, signed};
 use crate::real::{self, Control, Float, Order, Turn};
 use crate::{Func, Op, Ty, Val};
+use pretend_keep::Keep;
 
 /// What is done with every lane.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Alu {
     Add,
     Sub,
@@ -56,7 +57,7 @@ impl Alu {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Cmp {
     Eq,
     Ne,

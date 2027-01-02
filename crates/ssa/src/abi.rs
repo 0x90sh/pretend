@@ -1,8 +1,9 @@
 //! Where a function takes its arguments from and what it leaves behind.
 
 use crate::Ty;
+use pretend_keep::Keep;
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Spot {
     /// General register by its number in the instruction set. The stack pointer is 4 on x86 and 31 on 64-bit ARM.
     Reg(u8),
@@ -25,7 +26,7 @@ pub enum Spot {
 
 /// A set of general, vector and mask registers. Of the vector registers up to 15 only the lowest 128 bits
 /// count, because that is what a convention can keep, and of the others all.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Default, Keep)]
 pub struct RegSet {
     pub r: u32,
     pub v: u32,
@@ -94,13 +95,13 @@ impl FromIterator<Spot> for RegSet {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub struct Part {
     pub at: Spot,
     pub ty: Ty,
 }
 
-#[derive(Clone, PartialEq, Eq, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Debug, Default, Keep)]
 pub struct Abi {
     pub params: Vec<Part>,
     pub rets: Vec<Part>,

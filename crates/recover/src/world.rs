@@ -3,10 +3,11 @@
 use crate::Loc;
 use iced_x86::{Code, Decoder, DecoderOptions, Instruction, Mnemonic, OpKind, Register};
 use pretend_core::arch::Arch;
+use pretend_keep::Keep;
 use pretend_ssa::abi::Conv;
 use pretend_ssa::{Abi, RegSet, Space, Ty};
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub enum Area {
     /// Not mapped, or no code.
     None,
@@ -142,7 +143,7 @@ pub enum Said {
 }
 
 /// What a rule said about a jump that is in the function.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, Keep)]
 pub struct Ruled {
     pub at: u64,
     pub rule: String,

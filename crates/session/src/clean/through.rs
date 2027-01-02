@@ -10,6 +10,7 @@ use pretend_core::interp::Observer;
 use pretend_core::ir::Op;
 use pretend_core::mem::{PAGE, R, W};
 use pretend_core::Cpu;
+use pretend_keep::Keep;
 use pretend_os::machine::{Stop, Watcher};
 use pretend_os::Snap;
 use pretend_recover::Area;
@@ -33,7 +34,7 @@ const ASIDE: u64 = 0x40;
 const FLAGS: u32 = 0xcd5;
 
 /// What a place does with an import.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub enum Form {
     Call,
     Jump,
@@ -42,7 +43,7 @@ pub enum Form {
 }
 
 /// A place in ordinary code that uses an import through hidden code.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Keep)]
 pub struct Site {
     /// The function of the library.
     pub to: u64,

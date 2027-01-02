@@ -759,6 +759,7 @@ dependencies = [
  "iced-x86",
  "pretend-bare",
  "pretend-core",
+ "pretend-keep",
  "pretend-recover",
  "pretend-ssa",
  "regalloc2",
@@ -828,6 +829,7 @@ dependencies = [
  "iced-x86",
  "pretend-core",
  "pretend-form",
+ "pretend-keep",
  "pretend-ssa",
 ]
 
@@ -871,6 +873,7 @@ version = "0.1.0"
 dependencies = [
  "iced-x86",
  "pretend-core",
+ "pretend-keep",
 ]
 
 [[package]]
