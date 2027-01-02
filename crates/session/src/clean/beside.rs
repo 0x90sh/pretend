@@ -14,6 +14,7 @@ use crate::timeline::{Edit, Moment};
 use did::{Alike, Changes, Did, Stand, Unlike};
 use pretend_os::elf::Elf;
 use pretend_os::event::Sure;
+use pretend_os::pe::Pe;
 use pretend_os::windows::filetime;
 use pretend_os::windows::reg::Hive;
 use pretend_os::windows::show::date;
@@ -260,7 +261,8 @@ impl Session {
             let there = names::modules(&t.m).into_iter().find(|x| x.name == l.module.name);
             let now = there.and_then(|x| names::Names::bytes_of(&mut t.m, &x));
             if now.is_none_or(|b| b[..] != n.file[..]) {
-                return Err(format!("did not load the new {}", l.module.name));
+                let why = no_room(&t.m, &n.file).map_or(String::new(), |w| format!(": {w}"));
+                return Err(format!("did not load the new {}{why}", l.module.name));
             }
         }
         let end = t.line.branch(t.cur.branch).tip();
@@ -268,7 +270,14 @@ impl Session {
         t.goto(end)?;
         let mut did = Did::of(&mut t, first.as_ref(), limit);
         did.places = places(&t.m, &b.libraries);
-        (did.early, did.told) = (early, self.told_again(&mut t, &b.modules)?);
+        did.early = early;
+        if let Stand::Unloaded(w) = &mut did.stand {
+            let file = new.iter().find(|n| n.of.is_none()).map_or(&self.program[..], |n| &n.file);
+            w.extend(no_room(&t.m, file).map(|x| format!(": {x}")));
+            did.told = vec![Value::Null; self.clean.calls.len()]
+        } else {
+            did.told = self.told_again(&mut t, &b.modules)?
+        }
         Ok(did)
     }
 
@@ -397,9 +406,10 @@ impl Session {
         let Err(w) = first else { return Ok(true) };
         // another machine may give another output by itself, then the old program shows it as well
         self.rerun(e, b, Other::Machine);
-        match (&new, b.on(Other::Machine).is_some()) {
-            (Ok(n), true) => self.same(e, b, Other::Machine, n).map(|_| true).map_err(|u| u.text),
-            (Err(_), false) => Ok(false),
+        let new = new.ok().filter(|n| n.stand.has_run());
+        match (&new, b.on(Other::Machine).is_some_and(|d| d.stand.has_run())) {
+            (Some(n), true) => self.same(e, b, Other::Machine, n).map(|_| true).map_err(|u| u.text),
+            (None, false) => Ok(false),
             _ => Err(w),
         }
     }
@@ -514,7 +524,7 @@ impl Session {
             *before = Some(old?)
         }
         let Some(b) = before.as_mut() else { return Ok(()) };
-        let t = match self.again(e, &new, b, Other::Places) {
+        let mut t = match self.again(e, &new, b, Other::Places) {
             Ok(t) => t,
             Err(w) => return differs(self, r, format!("the new program {w}"), false),
         };
@@ -522,8 +532,16 @@ impl Session {
         if found.is_err() && b.did.places != t.places {
             // a program may show its own addresses, then the old one shows other ones there as well
             self.rerun(e, b, Other::Places);
-            if b.on(Other::Places).is_some() {
-                found = self.same(e, b, Other::Places, &t)
+            match b.on(Other::Places).map(|d| d.stand.has_run()) {
+                Some(true) => found = self.same(e, b, Other::Places, &t),
+                // the old one has no other place either
+                Some(false) => {
+                    if let Ok(n) = self.again(e, &new, b, Other::Nothing) {
+                        found = self.same(e, b, Other::Nothing, &n);
+                        t = n
+                    }
+                }
+                None => {}
             }
         }
         // one that is right here but not elsewhere holds an address of this run
@@ -534,10 +552,15 @@ impl Session {
             },
             // the search for a wrong function needs only the first difference
             Err(u) if asked["probe"] == true && !address => (Err(u.text), None, true),
-            Err(u) => {
+            Err(mut u) => {
                 let here = self.again(e, &new, b, Other::Nothing);
-                let here = here.is_ok_and(|n| self.same(e, b, Other::Nothing, &n).is_ok());
-                (Err(u.text), here.then_some("the libraries lie as they did now, elsewhere"), true)
+                let here = here.ok().map(|n| (n.stand.has_run(), self.same(e, b, Other::Nothing, &n)));
+                let right = matches!(here, Some((_, Ok(_))));
+                if let Some((false, Err(why))) = here {
+                    // what is in its way here matters more than what is there at another place
+                    u = why
+                }
+                (Err(u.text), right.then_some("the libraries lie as they did now, elsewhere"), true)
             }
         };
         let found = match found {
@@ -601,6 +624,15 @@ impl Session {
         r.lines.insert(0, line);
         Ok(())
     }
+}
+
+/// Why there was no place for a file, as far as its header and the other files tell.
+fn no_room(m: &Machine, file: &[u8]) -> Option<String> {
+    let pe = Pe::read(file).ok().filter(|p| !p.can_move())?;
+    let end = pe.base.saturating_add(pe.size as u64);
+    let other = names::modules(m).into_iter().find(|x| x.base < end && x.base.saturating_add(x.size) > pe.base);
+    let other = other.map_or(String::new(), |x| format!(". {} has a part of it", x.name));
+    Some(format!("without relocations it only fits to {:#x}..{end:#x}{other}", pe.base))
 }
 
 /// The part of the answer to `call` that two programs have to have in common.

@@ -1,5 +1,8 @@
 //! What a run did as far as it shows outside of the process, and how two programs differ in it.
 
+use crate::known::error_name;
+use crate::names;
+use crate::open::HOST;
 use crate::say::{count, short, some, text};
 use crate::session::Session;
 use crate::timeline::State;
@@ -19,6 +22,8 @@ const MOST_KEPT: u64 = 16 << 20;
 /// Bytes of all changed files that are compared. A file can be far longer than what was written into it.
 const MOST_READ: u64 = 1 << 30;
 const MOST_CHANGES: usize = 100_000;
+/// The library was loaded, but its own code refused to stay.
+const DLL_INIT_FAILED: i64 = 1114;
 /// The system remembers the paths of this many changed files.
 const MOST_FILES: usize = 10_000;
 
@@ -33,6 +38,8 @@ pub(super) enum Stand {
     Sleeps,
     /// The library is loaded, and its starter has not ended the process yet.
     Loaded,
+    /// The library could not be loaded, and why. Nothing of it ran.
+    Unloaded(String),
     /// The emulator does not know what the program asks for.
     Stops(String),
     /// It was not followed further.
@@ -46,6 +53,10 @@ impl Stand {
         matches!(self, Stand::Ended(..) | Stand::Waits(_) | Stand::Loaded)
     }
 
+    pub fn has_run(&self) -> bool {
+        !matches!(self, Stand::Unloaded(_))
+    }
+
     /// The program may be less far than the other one, although it could go on.
     fn is_early(&self) -> bool {
         matches!(self, Stand::Sleeps | Stand::Limit)
@@ -57,6 +68,7 @@ impl Stand {
             Stand::Waits(w) => format!("waits ({})", short(w)),
             Stand::Sleeps => "only sleeps".into(),
             Stand::Loaded => "is loaded".into(),
+            Stand::Unloaded(w) => format!("could not be loaded ({w})"),
             Stand::Stops(n) => format!("stops at {}, which the emulator does not know", short(n)),
             Stand::Cut => "still runs".into(),
             Stand::Limit => "still runs, a limit stopped it".into(),
@@ -485,6 +497,11 @@ fn other(d: &Deed, old: Option<&Now>, new: Option<&Now>) -> String {
     }
 }
 
+/// Whether the program that loads a library is there without one.
+fn starter_is_alone(m: &Machine) -> bool {
+    names::modules(m).first().is_some_and(|x| x.name.eq_ignore_ascii_case(HOST))
+}
+
 impl Did {
     /// What the program of a session did up to the moment where the session is. `limit` says that a limit stopped it
     /// there.
@@ -492,6 +509,10 @@ impl Did {
         let loaded = s.ready_place().is_some_and(|p| p == s.m.cpu.regs.at());
         let branch = s.here_now().branch;
         let stand = match (&s.m.sys.ended, &s.line.branch(branch).state) {
+            (Some(e), _) if starter_is_alone(&s.m) && !matches!(e.code, 0 | DLL_INIT_FAILED) => {
+                let name = error_name(0x8007_0000 | e.code as u32 & 0xffff).filter(|_| e.code >> 16 == 0);
+                Stand::Unloaded(format!("error {}", name.unwrap_or(e.code.to_string())))
+            }
             (Some(e), _) => Stand::Ended(e.code, e.crash.is_some(), e.text.clone()),
             _ if loaded => Stand::Loaded,
             (_, State::Stuck(_)) if has_timer(&s.m) => Stand::Sleeps,
@@ -550,7 +571,8 @@ impl Did {
     /// the old program, on different machines at different times: what varies there says nothing.
     pub fn judge(&self, new: &Did, chance: Option<(&Changes, &Changes)>) -> Result<Alike, Unlike> {
         let unlike = |changes: bool| move |t: String| Unlike { text: format!("the new program {t}"), changes };
-        if let Some(t) = self.other_output(new).or_else(|| self.other_end(new)) {
+        let unloaded = || self.other_end(new).filter(|_| !self.stand.has_run() || !new.stand.has_run());
+        if let Some(t) = unloaded().or_else(|| self.other_output(new)).or_else(|| self.other_end(new)) {
             return Err(unlike(false)(t));
         }
         let lengths = |d: &Did| [d.long[0].0, d.long[1].0, d.printed.last().map_or(0, |b| b.len() as u64)];
@@ -639,8 +661,9 @@ impl Did {
     fn other_end(&self, new: &Did) -> Option<String> {
         use Stand::*;
         let same = match (&self.stand, &new.stand) {
+            (Unloaded(_), Unloaded(_)) => return Some(format!("{}, and the old one neither", new.stand.text())),
             (Ended(a, b, _), Ended(c, d, _)) => (a, b) == (c, d),
-            (Ended(..), _) | (_, Ended(_, true, _)) => false,
+            (Ended(..) | Unloaded(_), _) | (_, Ended(_, true, _) | Unloaded(_)) => false,
             // a run that was not finished says nothing about what comes later
             (Sleeps | Stops(_) | Cut | Limit, _) | (_, Sleeps | Limit) => true,
             (Waits(_), Waits(_)) | (Loaded, Loaded) => true,
@@ -827,6 +850,19 @@ mod tests {
         let less = list(&[("connect to h:1", "")]);
         let e = old.judge(&did(Stand::Cut, "abcdef", less), None).unwrap_err();
         assert!(e.text.contains("does not write t/a"), "{e:?}")
+    }
+
+    #[test]
+    fn a_library_that_was_not_loaded_did_nothing_the_same() {
+        let no = || did(Stand::Unloaded("error 487".into()), "", Changes::new());
+        let e = no().judge(&no(), None).unwrap_err().text;
+        assert_eq!(e, "the new program could not be loaded (error 487), and the old one neither");
+        for old in [Stand::Loaded, Stand::Ended(487, false, "code 487".into()), Stand::Cut, Stand::Limit] {
+            let old = did(old, "loaded", Changes::new());
+            let e = old.judge(&no(), None).unwrap_err().text;
+            assert!(e.starts_with("the new program could not be loaded (error 487), the old one "), "{e}");
+            assert!(no().judge(&old, None).unwrap_err().text.ends_with("the old one could not be loaded (error 487)"))
+        }
     }
 
     #[test]
