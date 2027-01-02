@@ -3999,9 +3999,9 @@ def force_names_what_it_overrides():
     s.close()
 
 
-def build_library(name, bits):
-    out = os.path.join(DIR, f"{name}{bits}.dll")
-    subprocess.run([r"C:\Program Files\Git\bin\bash.exe", "tools/cl.sh", bits, out.replace("\\", "/"), f"tests/programs/{name}.c", "/LD", "/GS-"], check=True, stdout=subprocess.DEVNULL, cwd=ROOT)
+def build_library(name, bits, link="", tag=""):
+    out, env = os.path.join(DIR, f"{name}{tag}{bits}.dll"), {**os.environ, "LINK": link}
+    subprocess.run([r"C:\Program Files\Git\bin\bash.exe", "tools/cl.sh", bits, out.replace("\\", "/"), f"tests/programs/{name}.c", "/LD", "/GS-"], check=True, stdout=subprocess.DEVNULL, cwd=ROOT, env=env)
     return out
 
 
@@ -4055,6 +4055,39 @@ def only_the_opened_file_is_cleaned():
             raise AssertionError(s.lift("no-such.dll"))
         except pretend.Error as e:
             has(e, r"no file of the program is called no-such\.dll")
+        s.close()
+
+
+@test
+def a_new_library_has_to_find_a_place():
+    if not WIN:
+        return "only on Windows"
+    s = pretend.open(build_library("elsewhere", "64"))
+    s.run()
+    there = int(re.search(r"(0x\w+) .*KernelBase\.dll", str(s.look("modules")))[1], 16)
+    s.close()
+    # it cannot move and just fits in front of the next library
+    lib = build_library("elsewhere", "64", f"/FIXED /DYNAMICBASE:NO /BASE:{there - 0x20000:#x}", "fixed")
+    out = os.path.join(DIR, "no-place.dll")
+    for by_hand in (True, False):
+        s = pretend.open(lib)
+        s.run()
+        if by_hand:
+            s.call("first", '"marble"', 6)
+        else:
+            s.run()
+        s.lift("first", check=20)
+        s.clean(out, force="unchecked")
+        os.remove(out)
+        if by_hand:
+            s.close()
+            continue
+        # the code of many functions needs a section of its own, and some of them are too much
+        for at in re.findall(r"^  (0x\w+)  ", str(s.look("names", lines=100)), re.M)[:30]:
+            s.lift(at)
+        why = r"could not be loaded \(error ERROR_INVALID_ADDRESS: without relocations it only fits to 0x\w+\.\.0x\w+\. KernelBase\.dll has a part of it\)"
+        has(s.clean(out, force="unchecked"), "run beside the old one: the same end", rf"LEFT 0x.* with its new code the new program {why}, the old one ends with")
+        os.remove(out)
         s.close()
 
 
