@@ -115,7 +115,7 @@ Types inside a machine derive `Keep`, which allows sessions to be saved together
 
 - `mixed.rs` brings formulas into a normal form, a polynomial over conjunctions of atoms modulo a power of two. Equal normal forms are a proof. The shortest expression for a form is chosen by price, and constants that were seen in an exclusive or are remembered as keys.
 - `uses.rs` selects the formulas that lead to a decision or an output, folds rounds of loops (`formula.rs`) and tests them by running the program with other input.
-- `trail.rs` records where constants were read from. `machine.rs` finds an interpreter in that record: jumps whose targets come from data that is read step by step in one direction.
+- `trail.rs` records where constants were read from. `machine.rs` finds an interpreter in that record: jumps whose targets come from data that is read step by step in one direction. A table of addresses that is read in order and never again, such as the constructors of a program, is none.
 - `listing.rs` lists the interpreted program. Every value that one instruction stores gets a name of its own (`follow/free.rs`).
 - `lanes.rs` runs many inputs side by side, aligns their paths and tells which values depend on which input.
 

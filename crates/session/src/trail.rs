@@ -91,10 +91,10 @@ impl Trail {
 
     /// Jumps as moment, place, target and the address of the data that decided about each.
     #[cfg(test)]
-    pub fn of_jumps(list: &[(u64, u64, u64, u64)]) -> Trail {
+    pub fn of_jumps(list: &[(u64, u64, u64, u64)], len: u8) -> Trail {
         let mut t = Trail::new(Own::default(), vec![]);
         for &(at, pc, to, data) in list {
-            t.reads.push(Read { at: data, pc: pc - 4, len: 1 });
+            t.reads.push(Read { at: data, pc: pc - 4, len });
             let mut m = Mark::default();
             m.reads[0] = t.reads.len() as u32 - 1;
             t.marks.push(m);
