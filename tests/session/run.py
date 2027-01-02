@@ -11,6 +11,7 @@ import base64
 import json
 import os
 import re
+import shlex
 import shutil
 import struct
 import subprocess
@@ -3541,10 +3542,14 @@ def lift_uses_the_calls_of_every_branch():
     s.close()
 
 
+def part(section):
+    """The text of a section of the guide."""
+    return open(os.path.join(ROOT, "docs", "guide.md"), encoding="utf-8").read().split(f"\n## {section}\n")[1].split("\n## ")[0]
+
+
 def examples(section):
     """The Python code in a section of the guide."""
-    text = open(os.path.join(ROOT, "docs", "guide.md"), encoding="utf-8").read().split(f"\n## {section}\n")[1].split("\n## ")[0]
-    return re.findall(r"```python\n(.*?)```", text, re.S)
+    return re.findall(r"```python\n(.*?)```", part(section), re.S)
 
 
 @test
@@ -3690,6 +3695,42 @@ def the_rules_and_passes_of_the_guide_work():
         has(a, *right)
         assert "only the rule" not in str(a), a
         s.close()
+
+
+@test
+def the_imports_of_the_guide_are_found():
+    if not WIN:
+        return "only on Windows"
+    title = "Imports behind a hash"
+    s = pretend.open(build("imports", folder="docs/examples"))
+    has(s.run(), r'printed "process \d+ on ')
+    trace, table, tries, _ = re.findall(r"^pretend (?!run)(.*)$", part(title), re.M)
+    ask = lambda command: tell(*[s.id if w == "s1" else w for w in shlex.split(command)])
+    used = re.findall(r"(0x\w+)  ->  0x", ask(trace))
+    has(s.origin("ecx", at="first resolve"), r"ecx from 4 bytes at 0x\w+ table = 0xa4128c05")
+    has(ask(table), "05 8c 12 a4")
+    found = dict(re.findall(r"ecx=(0x\w+) +(0x\w+) ", ask(tries)))
+    assert len(used) == 2 and len(found) == 6, (used, found)
+    # the addresses in the guide are those of one Windows version, the names are not
+    names = lambda text: sorted(re.findall(r"\.dll!(\w+)", str(text)))
+    left = names(s.look(", ".join(f"code:{at}:1" for h, at in found.items() if h not in used)))
+    assert left == names(part(title)) and len(left) == 4, left
+    script = os.path.join(DIR, "names.py")
+    with open(script, "w") as f:
+        f.write(examples(title)[0])
+    assert names(tell("script", s.id, script)) == sorted(left + ["GetComputerNameA", "GetCurrentProcessId"])
+    assert s.call("resolve", 0x0145DC2E)["ret"] == 0 != s.call("resolve", 0x0145DC2E, at="first resolve")["ret"]
+    s.close()
+
+    exe = build("imports", bits="32", folder="docs/examples")
+    s = pretend.open(exe)
+    s.run()
+    row = s.try_("first resolve", set="u32:esp+4={0x0145dc2e}", until="[esp]", show="eax")["rows"][0]
+    has(s.look("eax", at=row["at"]), "kernel32.dll!CreateFileA")
+    s.close()
+    s = pretend.open(exe, args=["note.txt"])
+    s.run()
+    has(s.calls(kind="file"), r"created \S*note\.txt")
 
 
 @test
