@@ -105,6 +105,8 @@ Types inside a machine derive `Keep`, which allows sessions to be saved together
 
 `simplify/src/memory.rs` turns memory into values: places in the frame, and places with a constant distance from a pointer, such as the registers of an interpreter in a structure. Two unknown pointers can always be the same, so a store through another one ends what is known, and so does a call that may write. Two places are apart if they have the same base and their bytes do not overlap, also with a small index, or if one of them is in memory that has no right to change. A loop with a way out that only depends on memory it does not change itself waits for others, and so does one in which some rounds can come back to the same state while they look at memory of others, as flattened code does: each round reads again, earlier stores stay, and no store moves out of it or of a loop around it.
 
+`simplify/src/mixes.rs` takes steps that lose nothing out of `==` and `!=`, such as an odd factor, a rotation or `x ^ x >> 7`. Everything that only moves and combines bits is solved at once as linear equations over single bits, and nothing happens if a result has more than one value that leads to it.
+
 `show.rs`, and `other.rs` for 64-bit ARM, are the only places that turn a function into text.
 
 ## Formulas

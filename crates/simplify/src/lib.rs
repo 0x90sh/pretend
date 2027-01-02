@@ -19,6 +19,7 @@ mod lanes;
 mod loops;
 pub mod mba;
 mod memory;
+mod mixes;
 mod numbers;
 mod orders;
 mod parts;

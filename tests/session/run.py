@@ -3724,6 +3724,20 @@ def types_with_a_small_result_are_enough():
 
 
 @test
+def comparisons_are_shown_without_the_steps_before_them():
+    for bits in "64", "32":
+        s = pretend.open(build("mixes", bits=bits))
+        has(s.run(), 'printed "7 23 11')
+        names = ["is_same", "is_number"] + ["is_wide"] * (bits == "64")
+        for name, compared in zip(names, (r"a1 [!=]= a2|a2 [!=]= a1", "[!=]= (20818|0x5152)", "[!=]= 0x515200005152")):
+            a = s.lift(name, check=20)
+            has(a, "same as the original in 1 call of the run")
+            has(a["code"], compared)
+            assert not re.search(r"\^|\*|>>|rol", a["code"]), a["code"]
+        s.close()
+
+
+@test
 def checks_of_the_own_memory_count_as_passed():
     for bits in ("64", "32") if WIN else ("64",):
         s = pretend.open(build("guarded", *(["/GS-"] if WIN else ["-no-pie"]), bits=bits))
