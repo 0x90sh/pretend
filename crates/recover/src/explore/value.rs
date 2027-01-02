@@ -178,6 +178,10 @@ pub const ANY: u8 = u8::MAX;
 const FEW: u32 = 16;
 /// Cases of a table.
 pub const MOST_CASES: u64 = 1024;
+/// Numbers that are told apart one by one where conditions select between them.
+const MOST_NUMBERS: usize = 64;
+/// Selections inside each other for which the condition of a number is put together.
+const MOST_SELECTED: u32 = 8;
 const DEEP: usize = 24;
 /// How many operations are looked at to find out what a value is put together from.
 const PIECES: usize = 32;
@@ -1708,6 +1712,14 @@ impl<'a> Values<'a> {
                 continue;
             }
             let mut list = self.allowed(v, facts, MOST_CASES);
+            // conditions tell more about a way than the value that they select
+            if let Some([no, yes]) = list.as_deref().filter(|_| self.inst(v).op == Op::Select) {
+                let (one, zero) = (self.con(ty, *yes), self.con(ty, *no));
+                let c = self.selects(v, *yes, MOST_SELECTED);
+                best = Some(Choice::Bit(c, v, one, zero));
+                least = 2;
+                continue;
+            }
             if list.is_none() && free.count_ones() <= 10 {
                 let mut all = vec![];
                 let mut part = 0u64;
@@ -1734,10 +1746,61 @@ impl<'a> Values<'a> {
         best
     }
 
+    /// All numbers that selections between constants lead to, also after operations on them. The bits that these
+    /// numbers have in common would allow many others.
+    fn numbers(&self, v: Val, left: &Cell<u32>) -> Option<Vec<u64>> {
+        let i = self.inst(v);
+        if let Op::Con(k) = i.op {
+            return Some(vec![k]);
+        }
+        if left.get() == 0 || !i.ty.is_int() || !i.op.is_pure() || i.op.count() == 0 {
+            return None;
+        }
+        left.set(left.get() - 1);
+        let mut all = vec![];
+        if i.op == Op::Select {
+            all = self.numbers(i.a[1], left)?;
+            all.extend(self.numbers(i.a[2], left)?)
+        } else {
+            let from = self.ty(i.a[0]);
+            if !from.is_int() || i.op.count() > 2 {
+                return None;
+            }
+            let x = self.numbers(i.a[0], left)?;
+            let y = if i.op.count() == 2 { self.numbers(i.a[1], left)? } else { vec![0] };
+            for a in &x {
+                for b in &y {
+                    all.push(fold::number(i.op, i.ty, from, *a, *b, 0)? & i.ty.mask())
+                }
+            }
+        }
+        all.sort_unstable();
+        all.dedup();
+        (all.len() <= MOST_NUMBERS).then_some(all)
+    }
+
+    /// The condition for a number that selections lead to.
+    fn selects(&mut self, v: Val, k: u64, deep: u32) -> Val {
+        let i = *self.inst(v);
+        match i.op {
+            Op::Con(n) => self.con(Ty::I1, (n == k) as u64),
+            Op::Select if deep > 0 => {
+                let (a, b) = (self.selects(i.a[1], k, deep - 1), self.selects(i.a[2], k, deep - 1));
+                self.op(Op::Select, Ty::I1, &[i.a[0], a, b])
+            }
+            _ => self.with(Op::Eq, v, k),
+        }
+    }
+
     /// Every value of `x` that agrees with the facts, if there are at most `most`.
     pub fn allowed(&self, x: Val, facts: &Facts, most: u64) -> Option<Vec<u64>> {
         let b = fold::bits(self.b.f, x);
         let mut set = self.range(x, facts)?;
+        if let Some(all) = self.numbers(x, &Cell::new(MOST_STEPS)) {
+            let some: Vec<u64> = all.iter().copied().filter(|n| set.iter().any(|r| r.0 <= *n && *n <= r.1)).collect();
+            // none is left on a way that nothing can take
+            return Some(if some.is_empty() { all } else { some }).filter(|l| l.len() as u64 <= most);
+        }
         let mut at = facts;
         for _ in 0..200 {
             let Some(f) = at else { break };
@@ -2419,6 +2482,32 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn numbers_that_conditions_select() {
+        let w = world(64);
+        let mut f = Func::new(0, 64);
+        let mut g = values(&w, &mut f);
+        let [c, d] = [0, 1].map(|r| start(&mut g, r, Ty::I1));
+        let [x, y, z] = [0x4a132, 0x4a0ae, 0x4a008].map(|k| g.con(Ty::I64, k));
+        let inner = g.op(Op::Select, Ty::I64, &[c, x, y]);
+        let two = g.op(Op::Select, Ty::I64, &[d, x, inner]);
+        let Some(Choice::Bit(by, of, one, zero)) = g.choice(two, &None) else { panic!("no condition") };
+        assert_eq!((of, one, zero), (two, x, y));
+        for k in 0..4 {
+            let n = evaluated(&mut g, &[(c, k & 1), (d, k >> 1)], 0, &[by, two]);
+            assert_eq!(n, [(k != 0) as u64, if k != 0 { 0x4a132 } else { 0x4a0ae }])
+        }
+        let inner = g.op(Op::Select, Ty::I64, &[c, z, y]);
+        let three = g.op(Op::Select, Ty::I64, &[d, x, inner]);
+        let moved = g.with(Op::Xor, three, 0xff00);
+        assert_eq!(g.allowed(three, &None, MOST_CASES), Some(vec![0x4a008, 0x4a0ae, 0x4a132]));
+        assert_eq!(g.allowed(moved, &None, MOST_CASES), Some(vec![0x45e32, 0x45f08, 0x45fae]));
+        // what a condition on the way rules out is left out
+        let is_last = g.with(Op::Eq, three, 0x4a132);
+        let facts = learn(&None, What::Is(is_last, false));
+        assert_eq!(g.allowed(three, &facts, MOST_CASES), Some(vec![0x4a008, 0x4a0ae]))
     }
 
     #[test]

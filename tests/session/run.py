@@ -1776,6 +1776,22 @@ def raw_waits_for_interrupts():
 
 
 @test
+def several_conditions_choose_one_target():
+    """No address between the two targets of a jump is taken for a third one."""
+    # mov edi, 3; mov esi, 2; call 30h; mov ebx, eax; xor edi, edi; call 30h; add ebx, eax; hlt
+    code = bytes.fromhex("bf03000000be02000000e82100000089c331ffe81800000001c3f4").ljust(0x30, b"\xcc")
+    # cmp edi, 0; lea rax, [8ch]; lea rcx, [53h]; cmove rcx, rax; cmp esi, 0; cmove rcx, rax; jmp rcx
+    code += bytes.fromhex("83ff00488d0552000000488d0d12000000480f44c883fe00480f44c8ffe1").ljust(0x23, b"\xcc")
+    # lea eax, [rdi+rsi]; ret; and at 8ch mov eax, 7; ret
+    code += bytes.fromhex("8d0437c3").ljust(0x39, b"\xcc") + bytes.fromhex("b807000000c3")
+    s = raw(code, arch="x64")
+    s.run()
+    t = str(s.lift("0x401030"))
+    has(t, "same as the original in 2 calls", "return 7;", r"return a1 \+ a2;")
+    assert "OPEN" not in t and "switch" not in t and "goto" not in t, t
+
+
+@test
 def functions_of_arm_become_text():
     # mov x0, 0; mov x8, 93; svc 0; nop; and add w0, w0, w1, lsl 2; ret
     s = raw(bytes.fromhex("000080d2a80b80d2010000d41f2003d50008010bc0035fd6"), arch="arm64", os="linux")

@@ -2013,3 +2013,73 @@ fn a_given_key_may_be_a_part_of_a_vector() {
     assert!(r.open.is_empty() && check(&r.f).is_empty(), "{:?}\n{text}", r.open);
     assert_eq!(result(&w.0, &r.f, 5, 0, &none), 13, "{text}")
 }
+
+/// Recovers code in several parts, and nothing between them may be taken for code.
+fn parts_of(parts: &[(usize, &str)], is: &dyn Fn(u32, u32) -> u32) {
+    let mut code = String::new();
+    for (at, hex) in parts {
+        code += &"cc".repeat(at - code.len() / 2);
+        code += hex
+    }
+    for area in [Area::Program, Area::Hidden] {
+        let r = same(&world(SMALL_AT, &code, area), SMALL_AT, 30, &none, is);
+        let inside = |a: &u64| parts.iter().any(|p| (p.0..p.0 + p.1.len() / 2).contains(&((a - SMALL_AT) as usize)));
+        assert!(r.code.iter().all(inside), "{area:?} {:x?}", r.code)
+    }
+}
+
+/// More than one condition selects between the same targets, whose addresses differ in several bits.
+#[test]
+fn targets_that_several_conditions_select() {
+    // cmp edi, 0 / lea rax, [5ch] / lea rcx, [23h] / cmove rcx, rax / cmp esi, 0 / cmove rcx, rax / jmp rcx
+    // 23h: lea eax, [rdi+rsi] / ret / 5ch: mov eax, 7 / ret
+    let first = "83ff00488d0552000000488d0d12000000480f44c883fe00480f44c8ffe1";
+    let sum = |a: u32, b: u32| if a == 0 || b == 0 { 7 } else { a.wrapping_add(b) };
+    parts_of(&[(0, first), (0x23, "8d0437c3"), (0x5c, "b807000000c3")], &sum);
+
+    // and esi, 15 / xor eax, eax / 5: lea eax, [rax+rdi+1] / sub esi, 1 / lea r8, [5] / lea r9, [50h] / cmovbe r8, r9
+    // test al, 10h / cmovne r8, r9 / jmp r8 / 50h: ret
+    let first = "83e60f31c08d44380183ee014c8d05f2ffffff4c8d0d360000004d0f46c1a8104d0f45c141ffe0";
+    let rounds = |a: u32, b: u32| {
+        let (mut r, mut left) = (0u32, b & 15);
+        loop {
+            r = r.wrapping_add(a).wrapping_add(1);
+            if left <= 1 || r & 16 != 0 {
+                return r;
+            }
+            left -= 1
+        }
+    };
+    parts_of(&[(0, first), (0x50, "c3")], &rounds);
+
+    // cmp edi, 1 / lea rax, [42h] / lea rcx, [48h] / lea rdx, [6dh] / cmova rcx, rax / cmp esi, 9 / cmovb rcx, rdx
+    // cmp esi, edi / cmove rcx, rax / jmp rcx / 42h: mov eax, 7 / ret / 48h: mov eax, esi / ret
+    // 6dh: lea eax, [rsi+rsi] / ret
+    let first = "83ff01488d0538000000488d0d37000000488d1555000000480f47c883fe09480f42ca39fe480f44c8ffe1";
+    let three = |a: u32, b: u32| match b {
+        _ if a == b => 7,
+        0..9 => b * 2,
+        _ if a > 1 => 7,
+        _ => b,
+    };
+    parts_of(&[(0, first), (0x42, "b807000000c389f0c3"), (0x6d, "8d0436c3")], &three);
+}
+
+/// A target in a local is only certain as long as nobody else has the address of that local.
+#[test]
+fn targets_that_wait_on_the_stack() {
+    let goes_on = |code: &str, target: u64| {
+        let r = recover(&world(SMALL_AT, code, Area::Program), SMALL_AT, &Options::default()).unwrap();
+        r.code.contains(&(SMALL_AT + target))
+    };
+    // sub rsp, 18h / lea rax, [35h] / mov [rsp+8], rax / lea rdi, [rsp+8] / call 25h / mov rax, [rsp+8] / add rsp, 18h
+    // jmp rax / 25h: mov [rdi], rsi / ret / 35h: mov eax, 7 / ret
+    let given =
+        "4883ec18488d052a0000004889442408488d7c2408e80b000000488b4424084883c418ffe0488937c3cccccccccccccccccccccccc\
+                 b807000000c3";
+    assert!(!goes_on(given, 0x35));
+    // the same with mov [rdi], rsi instead of the call, for an address from the caller
+    let kept = "4883ec18488d05280000004889442408488937488b4424084883c418ffe0cccccccccccccccccccccccccccccccccccccccccc\
+                b807000000c3";
+    assert!(goes_on(kept, 0x33))
+}
