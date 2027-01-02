@@ -106,7 +106,7 @@ impl Session {
         let first = mods.first().map(|x| x.base);
         let (mut files, mut kinds): (Vec<(u64, Vec<String>)>, Vec<&String>) = (vec![], vec![]);
         for w in list {
-            match self.home_of(w, &mods)?.or(first) {
+            match self.home_of(at, w, &mods)?.or(first) {
                 _ if matches!(&w[..], "hidden" | "lifted") => kinds.push(w),
                 Some(base) => match files.iter_mut().find(|f| f.0 == base) {
                     Some(f) => f.1.push(w.clone()),
@@ -149,7 +149,7 @@ impl Session {
     }
 
     /// The file that a word of a command is about, if it names one or something in it.
-    fn home_of(&mut self, w: &str, mods: &[names::Module]) -> Res<Option<u64>> {
+    fn home_of(&mut self, at: Moment, w: &str, mods: &[names::Module]) -> Res<Option<u64>> {
         if let Some(x) = mods.iter().find(|x| x.name.eq_ignore_ascii_case(w)) {
             return Ok(Some(x.base));
         }
@@ -161,7 +161,7 @@ impl Session {
                 return Ok(Some(x.base));
             }
         }
-        let a = self.addr_here(w)?;
+        let a = self.addr_here(w).map_err(|e| self.unknown_word(at, w, e))?;
         Ok(mods.iter().find(|x| x.has(a)).map(|x| x.base))
     }
 }

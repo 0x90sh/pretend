@@ -63,7 +63,7 @@ impl Session {
                 ("hidden", _) if base.is_some() || module.is_none() => (Word::Hidden, base),
                 ("lifted", _) if base.is_some() || module.is_none() => (Word::Lifted, base),
                 _ => {
-                    let a = self.addr_here(w)?;
+                    let a = self.addr_here(w).map_err(|e| self.unknown_word(at, w, e))?;
                     (Word::At(a), own.iter().find(|x| x.has(a)).map(|x| x.base).or(first))
                 }
             };
@@ -87,6 +87,12 @@ impl Session {
             ));
         }
         let of = files.keys().next().copied().filter(|b| Some(*b) != first);
+        // an address says itself what is meant, but a new file must not be one that the user did not open
+        if of.is_none() && (of_lifted || !list.iter().any(|w| matches!(w, Word::At(_)))) {
+            if let Some(name) = self.absent() {
+                return Err(self.absence(at, &name)?);
+            }
+        }
         let scene = self.scene(at, of)?;
         self.goto_in(pid, at)?;
         let whole = list.iter().all(|w| matches!(w, Word::Whole));
