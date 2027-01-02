@@ -60,6 +60,12 @@ pub struct State {
     /// With the scene that each was followed in.
     trails: HashMap<Moment, (Weak<scene::Scene>, Arc<seen::Trail>)>,
     pub lifts: BTreeMap<u64, Arc<lift::Lift>>,
+    /// The same as bytes, also of those that were dropped to free memory.
+    pub(crate) packed: BTreeMap<u64, lift::packed::Packed>,
+    /// The file that the running command writes them to.
+    pub(crate) saving: Option<lift::packed::Saving>,
+    /// How many of them could not be used.
+    unfit: u64,
     /// Functions whose result was dropped to free memory, with their file. They still count as recovered.
     dropped: BTreeMap<u64, (u64, u64)>,
     /// The functions as they were shown last, with the names in the text. Without names the numbers in
@@ -103,9 +109,15 @@ impl State {
             return false;
         }
         self.dropped.extend(self.lifts.iter().map(|(at, l)| (*at, l.scene.module)));
+        self.keep();
         self.lifts.clear();
         self.scenes.clear();
         true
+    }
+
+    /// Frees the functions as bytes too, which take long to recover. Returns whether there were any.
+    pub(crate) fn give_packed(&mut self) -> bool {
+        !std::mem::take(&mut self.packed).is_empty()
     }
 
     /// The recovered functions with their files, also those whose result was dropped to free memory.
@@ -160,6 +172,7 @@ mod tests {
         while !s.clean.lifts.is_empty() {
             assert!(s.give() && !s.small)
         }
-        assert!(s.give() && s.small && !s.give())
+        assert!(s.give() && s.small && !s.clean.packed.is_empty());
+        assert!(s.give() && s.clean.packed.is_empty() && !s.give())
     }
 }

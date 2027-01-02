@@ -16,7 +16,9 @@ use std::time::Duration;
 
 pub const QUESTION: &str = "{\"want\":";
 pub const ANSWER: &str = "{\"file\":";
-const PART: u64 = 32 << 20;
+/// Begins a line with the next part of a file that the client writes before the answer comes.
+pub const PART: &str = "{\"part\":";
+const PIECE: u64 = 32 << 20;
 const MOST: u64 = 1 << 30;
 
 type Answer = Result<Vec<u8>, String>;
@@ -101,7 +103,7 @@ pub fn fetch(offer: &str, path: &Path, len: u64) -> Answer {
         let mut b = Vec::with_capacity(len as usize);
         while (b.len() as u64) < len {
             let from = b.len() as u64;
-            match l.part(offer, &path.to_string_lossy(), from, PART.min(len - from), len) {
+            match l.part(offer, &path.to_string_lossy(), from, PIECE.min(len - from), len) {
                 Ok(p) => b.extend(p),
                 Err(e) => {
                     why = e;

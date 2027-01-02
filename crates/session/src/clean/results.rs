@@ -9,6 +9,7 @@ use super::uses::Uses;
 use crate::golang;
 use iced_x86::{Decoder, FlowControl, Instruction, InstructionInfoFactory, Mnemonic, OpAccess, Register, UsedRegister};
 use pretend_core::cpu::Cpu;
+use pretend_keep::Keep;
 use pretend_recover::{effective, Area};
 use pretend_ssa::abi::Conv;
 use pretend_ssa::{Abi, Call, End, Func, Op, Part, RegSet, Spot, To, Ty, Val};
@@ -108,7 +109,7 @@ fn spot_of(r: Register) -> Option<Spot> {
 }
 
 /// What the code after a call reads of the registers that the call may have changed.
-#[derive(Clone, Default, PartialEq, Eq, Debug)]
+#[derive(Clone, Default, PartialEq, Eq, Debug, Keep)]
 pub struct Reads {
     pub all: BTreeSet<Spot>,
     /// Those that only go on to a call with an unknown convention, in the same register. They may as

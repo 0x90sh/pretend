@@ -30,12 +30,17 @@ pub fn is_saved(d: &[u8]) -> bool {
 }
 
 pub fn write(s: &Session, key: Option<&String>) -> Vec<u8> {
+    write_first(s, key).0
+}
+
+/// A saved session, and what writes the functions that are recovered later behind it.
+pub fn write_first(s: &Session, key: Option<&String>) -> (Vec<u8>, Option<states::Blocks>) {
     let mut opened = s.opened.clone();
     opened["file"] = json!({"name": s.file});
     opened["file"]["b64"] = b64(&s.program).into();
     borrowed(s, &mut opened);
     let mut v = json!({
-        "rules": s.rules.sources.iter().map(|x| json!([x.file, x.text, s.rules.dropped(x)])).collect::<Vec<_>>(),
+        "rules": rules(s),
         "cur": [s.cur.branch, s.cur.at],
     });
     v["opened"] = opened;
@@ -71,9 +76,17 @@ pub fn write(s: &Session, key: Option<&String>) -> Vec<u8> {
         .collect();
     let t = v.to_string();
     let mut b = format!("{MARK}{}", &t[1..]).into_bytes();
-    let more = key.map_or(vec![], |k| states::write(s, &b, k));
-    b.extend(more);
-    b
+    let Some(key) = key else { return (b, None) };
+    let (snaps, mut blocks) = (states::write(s, &b, key), states::Blocks::new(s, &b, key));
+    b.extend(snaps);
+    if let Some(x) = &mut blocks {
+        b.extend(x.next(s.clean.to_save(s.rules.version)))
+    }
+    (b, blocks)
+}
+
+fn rules(s: &Session) -> Vec<Value> {
+    s.rules.sources.iter().map(|x| json!([x.file, x.text, s.rules.dropped(x)])).collect()
 }
 
 fn borrowed(s: &Session, opened: &mut Value) {
@@ -134,7 +147,8 @@ fn options(saved: &Value, a: &Value) -> Res<Value> {
 }
 
 pub fn read(e: &Engine, id: &str, a: &Value, d: &[u8], who: &Caller) -> Res<(Session, Reply)> {
-    let (d, states) = states::split(d);
+    let (d, more) = states::split(d);
+    let (states, functions) = states::parts(more);
     let v: Value = serde_json::from_slice(d).map_err(|e| format!("the saved session is damaged: {e}"))?;
     let bad = || "the saved session is damaged".to_string();
     let data = crate::acts::blob(&v["opened"]["file"]).ok_or_else(bad)?;
@@ -268,10 +282,28 @@ pub fn read(e: &Engine, id: &str, a: &Value, d: &[u8], who: &Caller) -> Res<(Ses
     if !left.is_empty() {
         r.line(format!("NOT LOADED: its rules from {}. They are Python code and would run on the host. If you trust the file, --trust or pretend teach loads them", left.join(", ")));
     }
+    let mut whole = true;
+    let why = if functions.is_empty() {
+        ""
+    } else if !odd.is_empty() {
+        "the session is not the same as when it was saved"
+    } else if v["rules"].as_array().is_none_or(|l| *l != rules(&s)) {
+        "the session has other rules now"
+    } else {
+        let (all, rest) = e.key.get().map_or((vec![], false), |k| states::read_lifts(&s, d, functions, k));
+        whole = rest;
+        let none = all.is_empty();
+        s.clean.take(all, s.rules.version);
+        // a function that is missing in a whole file was not ready when it was written
+        match whole || !none {
+            true => "",
+            false => "their results are damaged, or from a different machine, a different build, other system files, or the other side of the container",
+        }
+    };
     r.put("at", s.name(s.cur)).put("different", odd).put("not_loaded", left);
     r.next.clear();
     r.next(format!("pretend note {id}"));
-    crate::clean::kept::read(&mut s, &v["clean"], &mut r);
+    crate::clean::kept::read(&mut s, &v["clean"], why, whole, &mut r);
     Ok((s, r))
 }
 

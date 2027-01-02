@@ -12,6 +12,7 @@ use iced_x86::{Decoder, DecoderOptions, FlowControl, Mnemonic, OpKind, Register}
 use pretend_core::code::FxMap;
 use pretend_core::mem::{GUARD, R, RESERVED, W};
 use pretend_form::brake::lock;
+use pretend_keep::{In, Keep, Out, State};
 use pretend_recover::world::{Raised, Setup};
 use pretend_recover::{Answer, Area, Ask, Check, Jump, Ruled, Steady, World};
 use pretend_ssa::abi::Conv;
@@ -39,7 +40,7 @@ pub fn slot_of_stub(s: &Scene, at: u64) -> Option<u64> {
 }
 
 /// What the user said, or what was recovered before, about the functions around.
-#[derive(Clone, Default)]
+#[derive(Clone, Default, Keep)]
 pub struct Told {
     pub abis: BTreeMap<u64, Abi>,
     /// Functions that do not come back.
@@ -90,7 +91,7 @@ pub struct View {
 }
 
 /// What counted as constant although another run or another computer may have something else there.
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default, Debug, Keep)]
 pub struct Trusted {
     /// Units of 8 bytes that kept their value since the program itself began.
     pub units: BTreeSet<u64>,
@@ -109,6 +110,14 @@ pub fn is_there(s: &Scene, at: u64) -> bool {
 
 pub fn units(at: u64, len: usize) -> impl Iterator<Item = u64> + Clone {
     (at >> 3..=at.saturating_add(len.max(1) as u64 - 1) >> 3).map(|u| u << 3)
+}
+
+impl Told {
+    /// What matters to one function. With all others in it, results would get larger the more of them there are.
+    pub(super) fn about(&self, list: &BTreeSet<u64>) -> Told {
+        let abis = self.abis.iter().filter(|x| list.contains(x.0)).map(|(at, a)| (*at, a.clone())).collect();
+        Told { abis, ends: self.ends.clone(), inside: self.inside.clone() }
+    }
 }
 
 impl View {
@@ -151,6 +160,40 @@ impl View {
             could: Default::default(),
             used: Default::default(),
         }
+    }
+
+    /// Writes what is needed to tell later whether a function would still be the same. What only counts while its code
+    /// is followed is left out.
+    pub(super) fn put(&self, o: &mut Out, near: &BTreeSet<u64>) {
+        let View { own, told, private, went, pops, lost, left, abis, back, assumed, apart, trusted, used, .. } = self;
+        (*own, told.about(near)).put(o);
+        private.put(o);
+        went.iter().collect::<BTreeMap<_, _>>().into_iter().map(|(a, l)| (*a, l.clone())).collect::<Vec<_>>().put(o);
+        pops.put(o);
+        [lost, left].into_iter().for_each(|l| l.put(o));
+        lock(abis).iter().map(|(a, x)| (*a, x.clone())).collect::<BTreeMap<_, _>>().put(o);
+        lock(back).iter().map(|(a, x)| (*a, *x)).collect::<BTreeMap<_, _>>().put(o);
+        lock(assumed).put(o);
+        apart.put(o);
+        lock(trusted).put(o);
+        used.put(o)
+    }
+
+    /// Reads what [`View::put`] wrote.
+    pub(super) fn get(i: &mut In, s: Arc<Scene>, guide: Arc<Guide>) -> Result<View, pretend_keep::Bad> {
+        let (own, told) = State::get(i)?;
+        let mut v = View { guide, ..View::new(s, own, told, &[], &BTreeSet::new()) };
+        v.private = State::get(i)?;
+        v.went = <Vec<(u64, Vec<u64>)>>::get(i)?.into_iter().collect();
+        v.pops = State::get(i)?;
+        (v.lost, v.left) = (State::get(i)?, State::get(i)?);
+        v.abis = Mutex::new(<BTreeMap<u64, Option<Abi>> as State>::get(i)?.into_iter().collect());
+        v.back = Mutex::new(<BTreeMap<u64, bool> as State>::get(i)?.into_iter().collect());
+        v.assumed = Mutex::new(State::get(i)?);
+        v.apart = State::get(i)?;
+        v.trusted = Mutex::new(State::get(i)?);
+        v.used = State::get(i)?;
+        Ok(v)
     }
 
     pub fn told(&self) -> &Told {

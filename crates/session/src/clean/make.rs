@@ -573,8 +573,12 @@ impl Session {
         self.wait_long(a);
         let at = self.clean_moment(a)?;
         let back = self.here_now();
-        let r = self.clean_files(at, a);
+        let mut r = self.clean_files(at, a);
         self.goto(back)?;
+        self.clean.keep();
+        if let Ok(r) = &mut r {
+            self.about_unfit(r)
+        }
         r
     }
 

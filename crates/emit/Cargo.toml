@@ -11,6 +11,7 @@ publish.workspace = true
 pretend-ssa = { path = "../ssa" }
 iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "encoder", "block_encoder", "nasm", "instr_info", "op_code_info"] }
 pretend-core = { path = "../core" }
+pretend-keep = { path = "../keep" }
 regalloc2 = { version = "0.15", default-features = false }
 
 [dev-dependencies]
