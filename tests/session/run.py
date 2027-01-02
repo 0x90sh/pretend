@@ -311,6 +311,77 @@ def trace_report_and_map():
 
 
 @test
+def functions_that_never_ran():
+    """The sweep reaches code that no run entered, says what it left out, and changes nothing in the session."""
+    exe = build("dormant")
+    s = pretend.open(exe)
+    has(s.run(), "nothing happens 1")
+    state = lambda: [str(s.look(*w)) for w in (["regs", "stack", "branches", "maps"], ["output", "errors"])] + [str(s.calls())]
+    # the first question about code recognizes functions, which gives some places a name
+    s.look("functions")
+    before = state()
+    a = s.trace("sweep", lines=400)
+    assert state() == before
+    found = {f["name"]: f for f in a["functions"]}
+    remove = "DeleteFileA" if WIN else "unlink"
+
+    # the call through a calculated address, its decrypted argument, and the frame before it is wiped
+    call = [c for c in found["hidden"]["calls"] if c["how"] == "calculated"]
+    assert len(call) == 1 and call[0]["name"].endswith(remove) and call[0]["forced"] == 1, call
+    assert [x["text"] for x in call[0]["args"]] == ["dormant.key"], call
+    text = [t for t in found["hidden"]["texts"] if t["text"] == "dormant.key"]
+    assert len(text) == 1 and text[0]["place"] == "on the stack" and not text[0]["plain"], text
+    assert not found["hidden"]["cut"] and found["hidden"]["sides"] == 2 * found["hidden"]["conditions"], found["hidden"]
+    has(a, rf"hidden .*\n .*{remove}\((filename|path)=\"dormant\.key\"\) +calculated, behind 1 forced condition\n")
+    has(a, "sure: only what the code can do, not that it happens", "not seen: the inside of .* made-up result")
+
+    # a loop without an end, and what came before it
+    assert found["endless"]["cut"]
+    has(a, "endless .* cut off\n.*before the loop", r"not seen: the rest of \d+ functions? that did not end, .* instructions: .*\bendless\b")
+    args = [x["text"] for c in found["cases"]["calls"] for x in c["args"]]
+    assert sorted(args) == [f"case {n}" for n in (0, 1, 3, 5, 7)], args
+    # a pointer that was not set leads nowhere, and no function is made up for it
+    has(a, "not seen: the targets of \\d+ calls? through addresses that are not set here")
+
+    has(s.trace("sweep:hidden"), "^1 function ", "dormant.key")
+    a = str(s.trace("sweep", show="case 3"))
+    assert "case 3" in a and "case 5" not in a and "dormant.key" not in a, a
+    other = pretend.open(exe)
+    other.run()
+    told = lambda s: json.dumps(s.trace("sweep")["functions"])
+    assert told(s) == told(other) == told(s)
+    has(s.trace("sweep", time=0.01), "sure: incomplete, stopped by the time limit of 0.01 s after \\d+ of \\d+ functions", "next: pretend trace s\\d+ sweep --time 4")
+    s.close()
+
+    for bits in ("32",) if WIN else ():
+        s = pretend.open(build("dormant", bits=bits))
+        s.run()
+        try:
+            s.trace("sweep")
+        except pretend.Error as e:
+            has(e, "64-bit x86 programs")
+        else:
+            raise AssertionError("32-bit code was swept")
+
+
+@test
+def an_ordinary_program_gets_no_wrong_targets():
+    """Every calculated target in a program without protection is the start of a function."""
+    for name in "answers", "crackme", "dormant":
+        s = pretend.open(build(name))
+        s.run()
+        a = s.trace("sweep", inside=True, lines=2000)
+        calls = [c for f in a["functions"] for c in f["calls"] if c["how"] in ("slot", "calculated")]
+        assert calls
+        for c in calls:
+            if "!" in c["name"]:
+                assert "+0x" not in c["name"], c
+            else:
+                has(s.trace(f"sweep:{c['to']:#x}", inside=True), rf"^1 function .*\n +{c['to']:#x} ")
+        s.close()
+
+
+@test
 def functions_without_names():
     """Recognized by what they do. A changed version of an algorithm must not get its name."""
     for bits in ("64", "32") if WIN else ("64",):

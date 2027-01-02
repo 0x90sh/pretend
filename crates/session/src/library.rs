@@ -167,7 +167,7 @@ pub fn asked(a: &Value) -> Vec<String> {
     }
 }
 
-fn wanted(show: &[String], name: &str) -> bool {
+pub fn wanted(show: &[String], name: &str) -> bool {
     show.is_empty()
         || show.iter().any(|w| {
             if w.contains('*') {

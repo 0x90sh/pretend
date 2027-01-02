@@ -155,28 +155,29 @@ branches, repeats (replays the run and compares)",
     Cmd {
         name: "trace",
         about: "Show what happened in part of the run:
-FUNCTION: a single call as a tree with arguments and results. check#2 is the second call
+FUNCTION: one call as a tree with arguments and results. check#2 is the second one
 ADDRESS with show: values each time it is reached
-x:ADDRESS:LENGTH: every read and write of this memory, and what was done with the value
+x:ADDRESS:LENGTH: every read and write of this memory, and what became of the value
 program: call tree of everything from main on
 steps: single instructions and what they changed
-functions: how often each function was called
-library: calls into Windows or the C library, with named arguments, flags and results
-expects: what the program does with those results: comparisons, strings it looks for
-asks: questions without a system call: cpuid, clock, debugger flags, its own code read as data. For a driver also kernel fields, control registers, MSRs and ports
+functions: how often each one was called
+library: calls into Windows or the C library with arguments, flags and results
+expects: what it does with the results: comparisons, strings it looks for
+asks: questions without a system call: cpuid, clock, debugger flags, its own code read as data, for drivers also kernel fields, MSRs and ports
 exceptions: what was thrown, with type and message (C++, .NET, Go, Windows)
-report: one-page summary of what the program checked, set up and answered, and what is still unused
+report: one page on what it checked, set up and answered, and what is unused
 map: code coverage, and which results kept a path from running
 formula:FUNCTION: what one call calculates from its arguments, also in protected code
-machine: the byte code of an interpreter as a listing, with the effect of what ran
-races: memory shared by two threads without ordering, and what happens in the opposite order
-locks: locks taken in opposite orders, and whether a deadlock is possible
+machine: the byte code of an interpreter as a listing, with its effects
+races: memory shared by two threads without ordering, and the result of the opposite order
+locks: those taken in opposite orders, and whether a deadlock is possible
+sweep or sweep:MODULE: calls and texts of code that never ran, with made-up arguments
 diff: where two branches diverge",
         words: &["what"],
         opts: &[
             o("what", Text, "one of the kinds in the description, such as library, 0x401000 or formula:check"),
             AT,
-            o("show", List, "args, regs, callers, x:rdi:80, s:rdi or expressions: al, [rbx+rcx]. After -> what the function returned: \"rcx -> ret, x:rdx:16\". For asks, library, expects and map a filter: rdtsc, Reg*"),
+            o("show", List, "args, regs, callers, x:rdi:80, s:rdi or expressions: al, [rbx+rcx]. After -> what the function returned: \"rcx -> ret, x:rdx:16\". For asks, library, expects, map and sweep a filter: rdtsc, Reg*"),
             o("when", Text, "only arrivals where this condition holds"),
             o("depth", Num, "depth of the call tree (2)"),
             o("args", Num, "number of arguments shown for functions without a name (as many as they read), or followed by formula (4)"),

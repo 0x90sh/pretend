@@ -1133,6 +1133,10 @@ impl Session {
             only(a, "formula", &["args"])?;
             return self.trace_formula(f, a);
         }
+        if let Some(p) = what.strip_prefix("sweep").filter(|p| p.is_empty() || p.starts_with(':')) {
+            only(a, "sweep", &["show", "inside"])?;
+            return self.trace_sweep(p.trim_start_matches(':'), a, max);
+        }
         if what.starts_with("x:") {
             only(a, "of memory", &["from", "until"])?;
             return self.trace_touches(&what, a, max);
