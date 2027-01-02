@@ -527,7 +527,10 @@ impl Engine {
             if save::is_saved(&data) { save::read(self, &id, a, &data, who) } else { open::open(self, &id, a, data) };
         *lock(&self.failed) =
             made.as_ref().err().map(|_| a["file"]["name"].as_str().unwrap_or("the last program").into());
-        let (s, r) = made?;
+        let (s, mut r) = made?;
+        if let Some(t) = brake::lowered() {
+            r.line(t);
+        }
         let slot = Slot {
             id,
             brake: s.brake.clone(),

@@ -563,7 +563,7 @@ pub fn container() -> Result<Link, String> {
 
 /// The options of `docker run` that do not depend on the files of the host. Without a limit for swap, Docker allows
 /// as much of it as memory on top.
-fn limits(name: &str, asks: bool) -> Vec<String> {
+fn limits(name: &str, asks: bool, memory: Option<u64>) -> Vec<String> {
     let limits = [
         "run",
         if asks { "-i" } else { "-d" },
@@ -591,7 +591,8 @@ fn limits(name: &str, asks: bool) -> Vec<String> {
         "--tmpfs",
         "/tmp:rw,noexec,nosuid,nodev,size=2g,mode=1777",
     ];
-    limits.map(String::from).into()
+    let memory = memory.map(|m| ["--env".into(), format!("PRETEND_MEMORY={m}")]);
+    limits.map(String::from).into_iter().chain(memory.into_iter().flatten()).collect()
 }
 
 pub fn start() -> Result<(), String> {
@@ -610,7 +611,7 @@ pub fn start() -> Result<(), String> {
     if docker(&["inspect", "-f", "{{.State.Running}}", &name]).is_ok_and(|s| s != "true") {
         docker(&["rm", &name])?;
     }
-    let mut a = limits(&name, asks);
+    let mut a = limits(&name, asks, brake::asked());
     if let Some(w) = Roots::find().windows {
         for (from, to) in shown(&w)? {
             a.extend(["--mount".into(), bind(&whole_path(from), &to)])
@@ -773,11 +774,13 @@ mod tests {
         assert_eq!(launch("echo no >&2; exit 3", "echo no>&2& exit 3").unwrap_err(), "no");
         assert_eq!(launch("echo error: no", "echo error: no").unwrap_err(), "no");
         for asks in [true, false] {
-            let a = super::limits("x", asks);
+            let a = super::limits("x", asks, None);
             let after = |o: &str| a[a.iter().position(|x| x == o).unwrap() + 1].as_str();
             assert_eq!(after("--memory"), after("--memory-swap"));
             assert_eq!(a.iter().filter(|x| *x == "--env").count(), 1);
-            assert_eq!((after("--env"), after("run")), (super::TUNED_IN, if asks { "-i" } else { "-d" }))
+            assert_eq!((after("--env"), after("run")), (super::TUNED_IN, if asks { "-i" } else { "-d" }));
+            let more = super::limits("x", asks, Some(4000));
+            assert_eq!(more[a.len()..], ["--env", "PRETEND_MEMORY=4000"])
         }
     }
 
