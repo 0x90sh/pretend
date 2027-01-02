@@ -2,13 +2,16 @@
 //! result for the next time.
 
 use super::choose::{dispatches, worth, Got, ALL_STEPS};
-use super::lift::{guarded, Lift, Order};
+use super::lift::{guarded, Lift, Order, Want};
+use super::path::Guide;
 use super::results::{self, Callers};
+use super::scene::Scene;
 use super::seek::Sought;
 use super::world::{units, Told, Trusted, View};
 use crate::brake::lock;
 use crate::session::Res;
 use pretend_core::code::FxMap;
+use pretend_keep::{In, Keep, Out, State};
 use pretend_recover::{recover, recover_moving, Loc, Open, Options, Recovered, World, LIMITED};
 use pretend_simplify::simplify;
 use pretend_ssa::shape::replace;
@@ -20,7 +23,7 @@ use std::sync::{Arc, Mutex};
 const MOST_ROUNDS: usize = 8;
 
 /// What is known or tried for a function.
-#[derive(Clone)]
+#[derive(Clone, Keep)]
 struct Try {
     keys: Vec<Loc>,
     told: Told,
@@ -181,7 +184,7 @@ pub struct Found {
     /// What a search found, by its goals and what it began with. A version that only keeps more registers is
     /// compared with the same calls, so nothing is searched twice.
     pub(super) sought: Mutex<BTreeMap<Vec<u64>, Sought>>,
-    want: super::lift::Want,
+    want: Want,
     /// How it was followed at last.
     with: Try,
     /// What the user said about the function itself.
@@ -189,6 +192,51 @@ pub struct Found {
 }
 
 impl Found {
+    /// Writes everything but the calls that a search found, which can be searched again. Of the other functions only
+    /// those matter that it asked about, and these, which it calls.
+    pub(super) fn put(&self, o: &mut Out, calls: impl Iterator<Item = To>) {
+        let Found { r, view, assumed, trusted, fixed, apart, settled, made_up, sought: _, want, with, own } = self;
+        let mut near = view.asked();
+        near.extend(calls.chain(r.f.calls.iter().map(|c| c.to)).filter_map(|t| match t {
+            To::Code(a) => Some(a),
+            _ => None,
+        }));
+        want.put(o);
+        view.put(o, &near);
+        r.put(o);
+        assumed.put(o);
+        trusted.put(o);
+        fixed.put(o);
+        apart.put(o);
+        settled.put(o);
+        made_up.put(o);
+        Try { told: with.told.about(&near), ..with.clone() }.put(o);
+        own.put(o)
+    }
+
+    /// Reads what [`Found::put`] wrote. The guide for jumps has the rules that the function was made with.
+    pub(super) fn get(
+        i: &mut In,
+        s: Arc<Scene>,
+        guide: impl FnOnce(&Want) -> Arc<Guide>,
+    ) -> Result<Found, pretend_keep::Bad> {
+        let want = Want::get(i)?;
+        Ok(Found {
+            view: View::get(i, s, guide(&want))?,
+            r: State::get(i)?,
+            assumed: State::get(i)?,
+            trusted: State::get(i)?,
+            fixed: State::get(i)?,
+            apart: State::get(i)?,
+            settled: State::get(i)?,
+            made_up: State::get(i)?,
+            sought: Mutex::default(),
+            with: State::get(i)?,
+            own: State::get(i)?,
+            want,
+        })
+    }
+
     pub fn raw(&self) -> &Func {
         &self.r.f
     }

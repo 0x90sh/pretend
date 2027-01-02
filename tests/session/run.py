@@ -8,6 +8,7 @@ tests start an engine of their own (PRETEND_HOME) and stop it at the end.
 """
 
 import base64
+import contextlib
 import json
 import os
 import re
@@ -848,25 +849,34 @@ def long_session_opens_without_replay():
     return f"opened in {began:.2f} s, {len(b) >> 10} KB"
 
 
+@contextlib.contextmanager
+def engine_with(key, home):
+    """An engine of its own. Like a container it gets its key as the first line of standard input."""
+    env = {**os.environ, "PRETEND_HOME": os.path.join(DIR, home)}
+
+    def run(*a):
+        p = subprocess.run([PROGRAM, *a], env=env, capture_output=True, text=True, encoding="utf-8", timeout=120)
+        assert not p.returncode, p.stdout + p.stderr
+        return p.stdout
+
+    p = subprocess.Popen([PROGRAM, "daemon", "key"], env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        p.stdin.write(key + "\n")
+        p.stdin.close()
+        assert p.stdout.readline() == "ready\n"
+        yield run
+    finally:
+        p.kill()
+        p.wait(30)
+
+
 @test
 def engines_with_the_same_key_share_snapshots():
-    """The container gets its key as the first line of standard input."""
     f = os.path.join(DIR, "keyed.pretend")
     program = build("long")
     key = "0123456789abcdef" * 3
     for i, (k, again) in enumerate([(key, None), (key, False), (key[::-1], True)]):
-        env = {**os.environ, "PRETEND_HOME": os.path.join(DIR, f"keyed{i}")}
-
-        def run(*a):
-            p = subprocess.run([PROGRAM, *a], env=env, capture_output=True, text=True, encoding="utf-8", timeout=120)
-            assert not p.returncode, p.stdout + p.stderr
-            return p.stdout
-
-        p = subprocess.Popen([PROGRAM, "daemon", "key"], env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-        try:
-            p.stdin.write(k + "\n")
-            p.stdin.close()
-            assert p.stdout.readline() == "ready\n"
+        with engine_with(k, f"keyed{i}") as run:
             if again is None:
                 run("open", program, "--stdin", "first")
                 run("run", "s1")
@@ -875,9 +885,31 @@ def engines_with_the_same_key_share_snapshots():
                 t = run("open", f)
                 assert ("ran again" in t) == again, t
             run("stop")
-            p.wait(30)
-        finally:
-            p.kill()
+
+
+@test
+def recovered_functions_outlive_their_engine():
+    f = os.path.join(DIR, "lifted.pretend")
+    program = build("bytecode", *(["/GS-"] if WIN else ["-no-pie"]))
+    key = "0123456789abcdef" * 3
+    seen = []
+    for i, k in enumerate([key, key, key[::-1]]):
+        # the engine is killed each time, without a chance to save anything
+        with engine_with(k, f"lifted{i}") as run:
+            if i == 0:
+                run("open", program)
+                run("run", "s1")
+                text = run("lift", "s1", "hidden", "--check", "20", "--save", f)
+                has(text, "saved .* to .*lifted.pretend")
+                text = text[:text.index("saved ")]
+            else:
+                has(run("open", f), "with 2 recovered functions" if i == 1 else "the recovered functions in the file cannot be used: .*different machine")
+                text = run("lift", "s1", "hidden", "--check", "20")
+            new = os.path.join(DIR, f"lifted{i}", os.path.basename(program))
+            run("clean", "s1", "--save", new)
+            with open(new, "rb") as x:
+                seen.append((text, x.read()))
+    assert seen[0] == seen[1] == seen[2], [x[0] for x in seen]
 
 
 @test

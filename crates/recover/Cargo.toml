@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 pretend-core = { path = "../core" }
+pretend-keep = { path = "../keep" }
 pretend-form = { path = "../form" }
 pretend-ssa = { path = "../ssa" }
 iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "encoder", "instr_info", "op_code_info"] }

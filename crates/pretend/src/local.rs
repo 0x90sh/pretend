@@ -4,6 +4,7 @@ use crate::lend::Offer;
 use crate::near::Near;
 use crate::wall::{reaches, why, Door};
 use pretend_session::acts::unquote;
+use pretend_session::engine::MOST_FILE;
 use pretend_session::look::{b64, unb64};
 use pretend_session::say::short;
 use pretend_session::table::{Cmd, Opt, Ty};
@@ -11,8 +12,8 @@ use serde_json::{json, Map, Value};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
-/// The most one command can carry. The engine accepts lines of 400 MB, and base64 adds a third.
-const MAX: u64 = 299 << 20;
+/// The most one command can carry, with some room for its other options.
+const MAX: u64 = MOST_FILE as u64 - (1 << 20);
 const MOST: usize = 20_000;
 /// A folder larger than this is not copied; the machine requests its files on demand.
 const LARGE: u64 = 32 << 20;
@@ -46,8 +47,8 @@ impl Bag<'_> {
         std::fs::File::open(p).map_err(no)?.take(self.room + 1).read_to_end(&mut d).map_err(no)?;
         if d.len() as u64 > self.room {
             return Err(match self.room {
-                MAX => format!("{name} is too large, the limit for one command is 299 MB"),
-                _ => format!("{name} exceeds the limit of 299 MB for all files of one command. A folder may be larger, it is not copied: --files 'C:\\Place=FOLDER'"),
+                MAX => format!("{name} is too large, the limit for one command is {} MB", MAX >> 20),
+                _ => format!("{name} exceeds the limit of {} MB for all files of one command. A folder may be larger, it is not copied: --files 'C:\\Place=FOLDER'", MAX >> 20),
             });
         }
         self.room -= d.len() as u64;
@@ -407,6 +408,52 @@ pub fn store_parts(
     ))
 }
 
+/// A file that gets longer while a command works. What is in it can be opened at any time.
+pub struct Growing<'a> {
+    path: &'a str,
+    size: u64,
+    failed: Option<String>,
+}
+
+impl Growing<'_> {
+    pub fn new(path: &str) -> Growing<'_> {
+        Growing { path, size: 0, failed: None }
+    }
+
+    pub fn add(&mut self, b: &[u8]) {
+        if self.failed.is_some() {
+            return;
+        }
+        let more = || std::fs::OpenOptions::new().append(true).open(self.path)?.write_all(b);
+        let done = match self.size {
+            n if n + b.len() as u64 > MAX => Err(format!("open takes files of up to {} MB", MAX >> 20)),
+            0 => Door::Shell.write(self.path, b),
+            _ => more().map_err(|e| format!("cannot write {}: {}", self.path, why(&e))),
+        };
+        match done {
+            Ok(()) => self.size += b.len() as u64,
+            Err(e) => self.failed = Some(e),
+        }
+    }
+
+    pub fn told(&self) -> String {
+        let (size, path) = (pretend_session::say::size(self.size), self.path);
+        match &self.failed {
+            None => format!("saved {size} to {path}\n"),
+            Some(e) if self.size == 0 => format!("NOT SAVED: {e}\n"),
+            Some(e) => format!("NOT SAVED: the last functions. {path} has {size}, and {e}\n"),
+        }
+    }
+
+    /// What is left of a command that failed.
+    pub fn rest(&self) -> String {
+        match self.size {
+            0 => String::new(),
+            _ => format!("\n{} has the functions that were ready up to then", self.path),
+        }
+    }
+}
+
 pub const PNG: &str = "image/png";
 pub fn store(path: &str, data: &Value, door: Door) -> Result<String, String> {
     let raw = &data["raw"];
@@ -457,6 +504,23 @@ mod tests {
 
     fn packed(cmd: &str, given: Value, door: Door) -> Result<Value, String> {
         pack(find(cmd).unwrap(), given.as_object().unwrap(), door).map(|x| x.0)
+    }
+
+    #[test]
+    fn a_file_that_grows_has_all_parts() {
+        let p = std::env::temp_dir().join(format!("pretend-grows-{}", std::process::id()));
+        let path = p.display().to_string();
+        std::fs::write(&p, b"something longer from before").unwrap();
+        let mut g = Growing::new(&path);
+        assert!(g.rest().is_empty());
+        g.add(b"ab");
+        g.add(b"c");
+        assert_eq!(std::fs::read(&p).unwrap(), b"abc");
+        assert!(g.told().starts_with("saved 3 bytes to ") && g.rest().contains(&path), "{}", g.told());
+        std::fs::remove_file(&p).unwrap();
+        g.add(b"d");
+        g.add(b"e");
+        assert!(g.told().contains("NOT SAVED: the last functions") && !p.exists(), "{}", g.told())
     }
 
     #[test]

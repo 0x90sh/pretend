@@ -1,6 +1,8 @@
 //! Recovers functions: decides what is known about the surroundings, follows the code, repairs wrong
 //! assumptions, simplifies, compares, and remembers the result.
 
+pub(crate) mod packed;
+
 use super::abi::{conv, conv_at, formatted, is_passed, takes_format};
 use super::caught::{caught, without_handlers, Caught, CATCHES, CLEANS, FOREIGN, QUIET};
 use super::check::{has_undefined, is_open, same_meaning, unknown_numbers, Checked, RANDOM, RECORDED};
@@ -25,6 +27,7 @@ use crate::timeline::Moment;
 use pretend_core::code::FxMap;
 use pretend_core::mem::{R, W, X};
 use pretend_emit::Emitted;
+use pretend_keep::Keep;
 use pretend_recover::{Area, Check, Loc, Open, World};
 use pretend_simplify::rules::Rule;
 use pretend_simplify::{simplify, Settings};
@@ -55,7 +58,7 @@ const MOST_NAMES: usize = 4;
 const REPLAYING: usize = 3;
 
 /// Options of the user for one function.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Keep)]
 pub struct Want {
     pub keys: Vec<Loc>,
     pub no_keys: Vec<Loc>,
@@ -186,11 +189,16 @@ impl Lift {
         may_change && !o.known.is_subset(&self.calls)
     }
 
-    /// Whether its convention counts for those that call it.
-    fn is_sure(&self) -> bool {
+    /// Whether its convention counts as long as no comparison speaks against it.
+    fn may_be_sure(&self) -> bool {
         // callers in Go leave no room for the arguments in registers, on Windows neither
         let has_home = conv_at(&self.scene, self.at) == Conv::Win64;
-        self.open.is_empty() && !self.failed() && takes_all(&self.f, has_home)
+        self.open.is_empty() && !self.catches && takes_all(&self.f, has_home)
+    }
+
+    /// Whether its convention counts for those that call it.
+    fn is_sure(&self) -> bool {
+        !self.failed() && self.may_be_sure()
     }
 }
 
@@ -731,6 +739,11 @@ impl Session {
                 t.abis.entry(*a).or_insert_with(|| l.f.abi.clone());
             }
         }
+        for (a, p) in self.clean.only_packed().filter(|x| x.0 != own) {
+            if let Some(abi) = p.sure() {
+                t.abis.entry(a).or_insert_with(|| abi.clone());
+            }
+        }
         t
     }
 
@@ -792,6 +805,9 @@ impl Session {
                 .values()
                 .filter(|l| l.at != at)
                 .filter_map(|l| results::read_in(&l.f, at))
+                .chain(
+                    self.clean.only_packed().filter(|x| x.0 != at).filter_map(|x| x.1.around.calls.get(&at).cloned()),
+                )
                 .collect(),
             trails,
             replay: Arc::new(replay),
@@ -878,6 +894,7 @@ impl Session {
     }
 
     fn lift_once(&mut self, scene: &Arc<Scene>, list: &[u64]) -> Res<BTreeMap<u64, String>> {
+        self.restore(list)?;
         let (mut orders, mut failed) = (vec![], BTreeMap::new());
         let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
         let crew = Crew::new(cores);
@@ -914,6 +931,26 @@ impl Session {
         orders.sort_by_key(|o| {
             (self.clean.slow.contains(&o.at), scene.end_of(o.at).map_or(0, |e| e.saturating_sub(o.at)))
         });
+        let size = if self.clean.saving.is_some() { packed::AT_ONCE } else { orders.len() };
+        while !orders.is_empty() {
+            let rest = orders.split_off(size.min(orders.len()));
+            failed.extend(self.recover_all(scene, std::mem::replace(&mut orders, rest), &others)?);
+            self.save_more(false)
+        }
+        list.iter().for_each(|a| drop(self.clean.failed.remove(a)));
+        self.clean.failed.extend(failed.iter().map(|f| (*f.0, f.1.clone())));
+        Ok(failed)
+    }
+
+    /// Recovers functions at the same time and returns those that failed.
+    fn recover_all(
+        &mut self,
+        scene: &Arc<Scene>,
+        mut orders: Vec<Order>,
+        others: &[Rest],
+    ) -> Res<BTreeMap<u64, String>> {
+        let mut failed = BTreeMap::new();
+        let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
         let threads = (cores / 2).clamp(1, 12);
         // a program that can move is followed twice at the same time
         let first = if scene.movable { threads / 2 } else { threads }.clamp(1, 6);
@@ -956,7 +993,7 @@ impl Session {
         for l in done.iter_mut().flatten().flatten().filter(|l| ended && (l.partial || !l.open.is_empty())) {
             l.short = Some(time)
         }
-        self.for_all_branches(&orders, &mut done, &others, first);
+        self.for_all_branches(&orders, &mut done, others, first);
         for (o, r) in orders.iter().zip(done) {
             let Some(r) = r else {
                 failed.insert(o.at, "there was no time left for it".into());
@@ -973,13 +1010,11 @@ impl Session {
                     if self.brake.on() {
                         self.clean.slow.insert(o.at);
                     }
-                    self.clean.lifts.remove(&o.at);
+                    self.clean.forget(o.at);
                     failed.insert(o.at, e);
                 }
             }
         }
-        list.iter().for_each(|a| drop(self.clean.failed.remove(a)));
-        self.clean.failed.extend(failed.iter().map(|f| (*f.0, f.1.clone())));
         Ok(failed)
     }
 
@@ -1209,7 +1244,7 @@ impl Session {
     /// Recovers a function with all that is known now, because it does something else than the original in calls that
     /// it was not made for. It stays as it was if that leaves something open.
     fn anew(&mut self, l: &Lift) -> Res<Arc<Lift>> {
-        self.clean.lifts.remove(&l.at);
+        self.clean.forget(l.at);
         let done = self.lift_all(&l.scene, &[l.at]);
         let new = self.clean.lifts.get(&l.at).filter(|n| n.open.is_empty()).cloned();
         let new = new.unwrap_or_else(|| {
@@ -1254,6 +1289,12 @@ impl Session {
         lock(&self.rules.said).clear();
         let mut r = if self.is_arm() { self.lift_arm(a, at) } else { self.lift_at(a, at) };
         self.goto(back)?;
+        self.clean.keep();
+        self.save_more(true);
+        self.clean.saving = None;
+        if let Ok(r) = &mut r {
+            self.about_unfit(r)
+        }
         let said = std::mem::take(&mut *lock(&self.rules.said));
         if let (Ok(r), false) = (&mut r, said.is_empty()) {
             r.line(format!("your passes printed {}", text(said.trim_end().as_bytes(), 1000)));
@@ -1261,14 +1302,29 @@ impl Session {
         r
     }
 
+    /// Names results that were kept and could not be used.
+    pub(super) fn about_unfit(&mut self, r: &mut Reply) {
+        let n = std::mem::take(&mut self.clean.unfit);
+        if n > 0 {
+            let what = "did not fit to this moment any more, so lift and clean do it again";
+            r.line(format!("the kept results of {} {what}", some(n, "function")));
+        }
+    }
+
     fn lift_at(&mut self, a: &Value, at: crate::timeline::Moment) -> Res<Reply> {
         let Asked { scene, list, single } = self.subject(at, &words(&a["functions"]), false)?;
-        let Some(list) = list.filter(|l| !l.is_empty()) else { return self.hidden_list(&scene, a) };
+        let Some(list) = list.filter(|l| !l.is_empty()) else {
+            if a["save"] == true {
+                return Err("--save keeps the functions that this command recovers, so name some".into());
+            }
+            return self.hidden_list(&scene, a);
+        };
         if let Some(w) = self.wanted(a)? {
             for a in &list {
                 self.clean.wants.insert(*a, w.clone());
             }
         }
+        self.begin_saving()?;
         if single {
             return self.lift_one(&scene, list[0], a);
         }
@@ -1477,7 +1533,8 @@ impl Session {
             }
             let Some(mut l) = self.clean.lifts.get(at).cloned() else { continue };
             if l.open.is_empty() && !self.brake.on() {
-                l = self.settled(l, random)?.0
+                l = self.settled(l, random)?.0;
+                self.save_more(false)
             }
             let rank = match (&l.open[..], l.failed(), l.passed()) {
                 ([_, ..], ..) => 1,
@@ -1553,7 +1610,7 @@ impl Session {
         if again.is_empty() || self.brake.on() {
             return Ok(());
         }
-        let old: Vec<Arc<Lift>> = again.iter().filter_map(|a| self.clean.lifts.remove(a)).collect();
+        let old: Vec<Arc<Lift>> = again.iter().filter_map(|a| self.clean.forget(*a)).collect();
         let done = self.lift_all(scene, &again);
         for l in old {
             let new = self.clean.lifts.get(&l.at);

@@ -1,5 +1,6 @@
 //! What the user told `lift` and `clean`, as a part of a saved session: options for functions and calls made
-//! by hand. The recovered functions follow from that and from the run, so only their addresses are saved.
+//! by hand. The recovered functions follow from that and from the run, so only their addresses are in this part, and
+//! their results behind it only count with a signature.
 
 use super::lift::{place, Want};
 use crate::say::{some, Reply};
@@ -32,8 +33,8 @@ fn put(at: u64, w: &Want) -> Value {
     })
 }
 
-/// Restores what [`write`] saved and says so.
-pub fn read(s: &mut Session, v: &Value, r: &mut Reply) {
+/// Restores what [`write`] saved and says so, and why functions are missing whose results were in the file.
+pub fn read(s: &mut Session, v: &Value, why: &str, whole: bool, r: &mut Reply) {
     let mut left = 0;
     for x in list(&v["options"]) {
         match want(x) {
@@ -58,14 +59,29 @@ pub fn read(s: &mut Session, v: &Value, r: &mut Reply) {
     if left > 0 {
         r.line(format!("NOT LOADED: {} of lift or clean that this version does not know", some(left, "option")));
     }
-    let lifted: BTreeMap<u64, (u64, u64)> = list(&v["lifted"]).filter_map(lifted).collect();
+    let there = s.clean.lifted();
+    if !there.is_empty() {
+        r.line(format!("with {}", some(there.len() as u64, "recovered function")));
+        r.next(format!("pretend lift {} lifted", s.id));
+        if !whole {
+            r.line("the end of the file is missing or damaged, functions that were only there are not recovered");
+        }
+    }
+    let mut lifted: BTreeMap<u64, (u64, u64)> = list(&v["lifted"]).filter_map(lifted).collect();
+    lifted.retain(|at, _| !there.contains_key(at));
+    if there.is_empty() && lifted.is_empty() && !why.is_empty() {
+        r.line(format!("the recovered functions in the file cannot be used: {why}"));
+    }
     if let Some(file) = lifted.values().next() {
-        r.line(format!("{} had been recovered, lift and clean do it again", some(lifted.len() as u64, "function")));
+        let why = if why.is_empty() { String::new() } else { format!(": {why}") };
+        let n = some(lifted.len() as u64, "function");
+        r.line(format!("{n} had been recovered, lift and clean do it again{why}"));
         // a command takes the functions of one file
         let all = lifted.iter().filter(|x| x.1 == file).take(MOST_SHOWN);
         let all: Vec<String> = all.map(|x| format!("{:#x}", x.0)).collect();
         r.next(format!("pretend lift {} {}", s.id, all.join(" ")));
     }
+    r.put("recovered", there.into_keys().collect::<Vec<u64>>());
     r.put("lifted", lifted.keys().copied().collect::<Vec<u64>>());
     s.clean.dropped.extend(lifted)
 }
@@ -164,7 +180,7 @@ mod tests {
         ]);
         let lifted = json!([[0x401000, 0x401000, 0x402000], [0x500010, 0x500000, 0x501000], [7]]);
         let mut r = Reply::new("");
-        read(&mut s, &json!({"options": options, "calls": [{"to": 1}], "lifted": lifted}), &mut r);
+        read(&mut s, &json!({"options": options, "calls": [{"to": 1}], "lifted": lifted}), "", true, &mut r);
         assert!(s.clean.wants.is_empty() && s.clean.calls.is_empty());
         let t = r.text();
         assert!(t.contains("NOT LOADED: 5 options") && t.contains("2 functions had been recovered"), "{t}");

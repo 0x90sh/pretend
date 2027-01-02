@@ -6,11 +6,12 @@ use crate::Ty;
 use pretend_core::cpu::Exit;
 use pretend_core::mem::{R, W as WRITE, X};
 use pretend_core::{Cpu, Mem, V};
+use pretend_keep::Keep;
 use std::cell::RefCell;
 use std::collections::HashMap;
 
 /// How a number is rounded.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Round {
     /// As the control register says at this moment.
     Now,
@@ -21,7 +22,7 @@ pub enum Round {
 }
 
 /// Results are rounded as the control register says. For [`Ty::F80`] its precision counts too.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Float {
     Add,
     Sub,
@@ -91,7 +92,7 @@ impl Float {
 }
 
 /// Comparisons of floating-point numbers. All but the last are false if one side is not a number.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Order {
     Eq,
     Lt,
@@ -101,7 +102,7 @@ pub enum Order {
 }
 
 /// Conversions between numbers of different types.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Keep)]
 pub enum Turn {
     /// From a signed or unsigned integer.
     FromS,

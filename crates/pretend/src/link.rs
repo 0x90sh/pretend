@@ -3,8 +3,9 @@
 use crate::wall::Wall;
 use crate::{lend, private, random};
 use pretend_session::brake::{self, lock};
-use pretend_session::bring::QUESTION;
+use pretend_session::bring::{PART, QUESTION};
 use pretend_session::engine::{self, build, home, Engine, Roots};
+use pretend_session::look::unb64;
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -52,15 +53,20 @@ pub struct Said {
 
 impl Link {
     pub fn ask(&mut self, cmd: &str, args: &Value) -> Result<Said, String> {
+        self.ask_with(cmd, args, &mut |_| {})
+    }
+
+    /// Like `ask`, for a command that gives parts of a file before its answer.
+    pub fn ask_with(&mut self, cmd: &str, args: &Value, part: &mut dyn FnMut(&[u8])) -> Result<Said, String> {
         let mut l = json!({"cmd": cmd, "args": args}).to_string();
         l.push('\n');
         self.w.write_all(l.as_bytes()).and_then(|_| self.w.flush()).map_err(|e| gone(e.to_string()))?;
-        self.hear(room())
+        self.hear(room(), part)
     }
 
     /// Reads the answer, for which there are `most` bytes of memory, and hands out the files that the engine asks for
     /// before it.
-    fn hear(&mut self, most: u64) -> Result<Said, String> {
+    fn hear(&mut self, most: u64, part: &mut dyn FnMut(&[u8])) -> Result<Said, String> {
         let mut a = vec![];
         loop {
             a.clear();
@@ -74,6 +80,11 @@ impl Link {
                     "the answer of the engine needs more than the {} MB of memory left for it. Request less at once",
                     most >> 20
                 ));
+            }
+            if a.starts_with(PART.as_bytes()) {
+                let v: Value = serde_json::from_slice(&a).map_err(|e| gone(e.to_string()))?;
+                part(&v["part"].as_str().and_then(unb64).ok_or_else(|| gone("a part is malformed".into()))?);
+                continue;
             }
             if !a.starts_with(QUESTION.as_bytes()) {
                 break;
@@ -810,18 +821,21 @@ mod tests {
     #[test]
     fn an_answer_has_a_limit() {
         let answer = b"{\"want\":{\"id\":1}}\n{\"ok\":true,\"text\":\"fine\",\"data\":{\"a\":[1]}}\n";
-        let said = link(&answer[..]).hear(10_000).unwrap();
+        let said = link(&answer[..]).hear(10_000, &mut |_| {}).unwrap();
         assert!(said.ok && said.text == "fine" && said.data == serde_json::json!({"a": [1]}), "{}", said.data);
-        assert!(link(std::io::repeat(b'x')).hear(3 << 20).err().unwrap().contains("than the 3 MB"));
-        assert!(link(std::io::empty()).hear(10_000).err().unwrap().contains("connection closed"));
-        assert!(!link(&b"[1]\n"[..]).hear(10_000).unwrap().ok);
+        assert!(link(std::io::repeat(b'x')).hear(3 << 20, &mut |_| {}).err().unwrap().contains("than the 3 MB"));
+        assert!(link(std::io::empty()).hear(10_000, &mut |_| {}).err().unwrap().contains("connection closed"));
+        assert!(!link(&b"[1]\n"[..]).hear(10_000, &mut |_| {}).unwrap().ok);
+        let parts = &b"{\"part\":\"YWI=\"}\n{\"part\":\"Yw==\"}\n{\"ok\":true}\n"[..];
+        let mut file = vec![];
+        assert!(link(parts).hear(10_000, &mut |b| file.extend_from_slice(b)).unwrap().ok && file == b"abc");
         // 140 KB, which need 13 MB as values and almost nothing in a text
         let small = ",{\"\":0}".repeat(20_000);
         let says = |v: serde_json::Value| link(std::io::Cursor::new(format!("{{\"data\":{v}}}\n")));
         let list = || format!("[0{small}]").parse::<serde_json::Value>().unwrap();
-        assert!(says(list()).hear(3 << 20).err().unwrap().contains("than the 3 MB"));
-        assert_eq!(says(list()).hear(30 << 20).unwrap().data.as_array().unwrap().len(), 20_001);
-        assert_eq!(says(small.as_str().into()).hear(3 << 20).unwrap().data, small);
+        assert!(says(list()).hear(3 << 20, &mut |_| {}).err().unwrap().contains("than the 3 MB"));
+        assert_eq!(says(list()).hear(30 << 20, &mut |_| {}).unwrap().data.as_array().unwrap().len(), 20_001);
+        assert_eq!(says(small.as_str().into()).hear(3 << 20, &mut |_| {}).unwrap().data, small);
     }
 
     #[test]

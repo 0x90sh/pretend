@@ -530,8 +530,9 @@ impl Session {
         let mut all = self.hidden_code(scene)?;
         if all.iter().any(|c| c.part_of.is_some()) {
             let calls = self.clean.lifts.values().flat_map(|l| &l.f.calls);
+            let packed = self.clean.only_packed().flat_map(|x| x.1.around.calls.keys().copied());
             let called: BTreeSet<u64> =
-                calls.filter_map(|c| if let To::Code(a) = c.to { Some(a) } else { None }).collect();
+                calls.filter_map(|c| if let To::Code(a) = c.to { Some(a) } else { None }).chain(packed).collect();
             all.retain(|c| c.part_of.is_none() || called.contains(&c.at))
         }
         Ok(all)
@@ -615,7 +616,9 @@ impl Session {
     pub(super) fn hidden_list(&mut self, scene: &Arc<Scene>, a: &Value) -> Res<Reply> {
         let list = self.hidden_functions(scene)?;
         let id = self.id.clone();
-        let done = list.iter().filter(|c| self.clean.lifts.contains_key(&c.at)).count();
+        let packed: BTreeMap<u64, bool> = self.clean.only_packed().map(|(at, p)| (at, p.is_compared())).collect();
+        let is_done = |at: u64| self.clean.lifts.contains_key(&at) || packed.contains_key(&at);
+        let done = list.iter().filter(|c| is_done(c.at)).count();
         let mut others = self.lifted_in(scene);
         others.retain(|a| !list.iter().any(|c| c.at == *a));
         let own = if scene.main { String::new() } else { format!(" of {}", scene.name) };
@@ -637,7 +640,8 @@ impl Session {
         {
             let name = self.func_name(at);
             let name = if name.starts_with("0x") { String::new() } else { format!(" {name}") };
-            let state = self.clean.lifts.get(&at).map(|l| l.state());
+            let before = || packed.contains_key(&at).then(|| "recovered before, lift shows it".into());
+            let state = self.clean.lifts.get(&at).map(|l| l.state()).or_else(before);
             rows.push(format!("{at:#x}{name}   {why}{}", state.as_ref().map_or(String::new(), |s| format!("   {s}"))));
             data.push(json!({"at": at, "name": name.trim(), "why": why, "state": state}))
         }
@@ -688,11 +692,15 @@ impl Session {
             r.line(format!("{name} has functions without code of their own"));
             r.next(format!("pretend lift {id} {name}"));
         }
-        let left = list.iter().filter(|c| !self.clean.lifts.contains_key(&c.at)).count();
+        let left = list.iter().filter(|c| !self.clean.lifts.contains_key(&c.at) && !packed.contains_key(&c.at)).count();
         if left > 1 && early.is_none() {
             r.next(format!("pretend lift {id} {}", scene.all("hidden")));
         }
-        if let Some(c) = list.iter().find(|c| self.clean.lifts.get(&c.at).is_none_or(|l| lock(&l.checked).is_none())) {
+        let is_compared = |at: u64| match self.clean.lifts.get(&at) {
+            Some(l) => lock(&l.checked).is_some(),
+            None => packed.get(&at) == Some(&true),
+        };
+        if let Some(c) = list.iter().find(|c| !is_compared(c.at)) {
             r.next(format!("pretend lift {id} {:#x}", c.at));
         } else if done > 0 {
             r.next(format!("pretend clean {id}{}", scene.saving()));

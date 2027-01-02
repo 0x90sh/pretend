@@ -15,6 +15,7 @@ use pretend_core::code::FxMap;
 use pretend_core::cpu::reg;
 use pretend_core::mem::{split_pages, Mem, PAGE, R, W, X};
 use pretend_core::model;
+use pretend_keep::{Keep, Out, State, Sum};
 use pretend_os::elf::Elf;
 use pretend_os::pe::{Pe, S_WRITE};
 use pretend_os::windows::Numbers;
@@ -95,6 +96,8 @@ pub struct Scene {
     apart: Bytes,
     /// When the program itself began in this run.
     pub(super) began: Began,
+    /// Where the run ends that it was compared with.
+    end: Moment,
     /// Data that may be written according to the file. If its pages are read only now, the program
     /// filled them in while it started.
     filled: Vec<(u64, u64)>,
@@ -131,14 +134,31 @@ pub struct Scene {
     pub guesses: super::guess::Guesses,
     /// The functions that look hidden, once they were asked for.
     pub listed: OnceLock<Vec<super::list::Candidate>>,
+    facts: OnceLock<(u64, u64)>,
+}
+
+/// How a scene is found again in the same session.
+#[derive(Clone, PartialEq, Keep)]
+pub(super) struct Home {
+    at: Moment,
+    of: Option<u64>,
+    /// The sum of all that is known there.
+    facts: (u64, u64),
+    apart: Vec<(u64, [u64; 64])>,
 }
 
 /// Bytes of memory, as one bit for each in a page.
 type Bytes = FxMap<u64, [u64; 64]>;
 
+fn sorted(b: &Bytes) -> Vec<(u64, [u64; 64])> {
+    let mut all: Vec<(u64, [u64; 64])> = b.iter().map(|(at, x)| (*at, *x)).collect();
+    all.sort_unstable();
+    all
+}
+
 /// The beginning of the program itself: the number of instructions, and its main function if that tells it in other
 /// branches too.
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, Keep)]
 pub struct Began {
     pub at: u64,
     pub main: Option<u64>,
@@ -154,7 +174,7 @@ struct Compared {
 }
 
 /// Functions that do something themselves when an exception comes.
-#[derive(Clone, Default, PartialEq)]
+#[derive(Clone, Default, PartialEq, Keep)]
 pub struct Handled {
     pub by: BTreeSet<u64>,
     /// The code that this is for, sorted.
@@ -406,7 +426,7 @@ impl Scene {
     /// The program with a file that prefers the address it had in this run.
     pub fn rebased(&self) -> Result<Scene, String> {
         let file = pretend_image::rebased(&self.file, self.module.0)?;
-        Ok(Scene { shift: 0, file: Arc::new(file), ..self.clone() })
+        Ok(Scene { shift: 0, file: Arc::new(file), facts: Default::default(), ..self.clone() })
     }
 
     /// Whether it is the same program at the same place, seen from a thread with the same segments. Memory and code are
@@ -433,7 +453,7 @@ impl Scene {
         code.sort_unstable_by_key(|r| r.0);
         let own: Vec<(u64, u64)> = more.iter().filter(|r| r.2 == Area::Hidden).map(|r| (r.0, r.1)).collect();
         let [guards, hidden] = [&self.guards, &self.hidden].map(|l| flat([&l[..], &own[..]].concat()));
-        Scene { at, mem, code, guards, hidden, exports, ..self.clone() }
+        Scene { at, mem, code, guards, hidden, exports, facts: Default::default(), ..self.clone() }
     }
 
     /// The same with other bytes at some places.
@@ -449,6 +469,38 @@ impl Scene {
         let bytes = all.iter().flat_map(|(at, b)| (0..b.len() as u64).map(|i| at.wrapping_add(i)));
         bytes.for_each(|a| add(&mut apart, a));
         Scene { apart, constants: Default::default(), ..self.clone() }
+    }
+
+    #[cfg(test)]
+    pub(super) fn moments(&self) -> Vec<u64> {
+        self.compared.iter().map(|s| s.icount).collect()
+    }
+
+    pub(super) fn home(&self) -> Home {
+        let of = (!self.main).then_some(self.module.0);
+        Home { at: self.at, of, facts: *self.facts.get_or_init(|| self.sum_of_facts()), apart: sorted(&self.apart) }
+    }
+
+    /// Memory and what was seen of it in the run are not in it, because a function knows itself what it read there. A
+    /// run that is done again can have other snapshots.
+    fn sum_of_facts(&self) -> (u64, u64) {
+        let mut o = Out::default();
+        (self.bits, self.windows, self.module, self.main, self.shift, self.segments).put(&mut o);
+        (self.packed, self.movable, self.alone, self.loose_rights, self.began).put(&mut o);
+        for l in [&self.guards, &self.hidden, &self.interpreters, &self.filled, &self.foreign] {
+            l.put(&mut o)
+        }
+        for l in [&self.gone, &self.starts, &self.told, &self.last_called] {
+            l.put(&mut o)
+        }
+        (self.code.clone(), self.moves.clone(), self.cpuid.clone()).put(&mut o);
+        (self.slots.clone(), self.stubs.clone(), self.recognized.clone()).put(&mut o);
+        (self.through.clone(), self.sites.clone(), self.known.clone()).put(&mut o);
+        (self.catches.clone(), self.cleans.clone(), self.end).put(&mut o);
+        let mut s = Sum::default();
+        s.add(&self.file);
+        s.add(&o.done());
+        (s.0, s.1)
     }
 
     /// Whether a number is the address of a function of a library.
@@ -601,6 +653,11 @@ impl Scene {
         has_any(&self.apart, at, len)
     }
 
+    /// What decides whether these bytes count as constant.
+    pub(super) fn kind(&self, at: u64, len: usize) -> (u8, bool, bool) {
+        (self.rights(at, len), self.changes(at, len), self.is_steady(at, len))
+    }
+
     /// Whether these bytes were the same at all moments that were compared, and no code of the program
     /// outside of hidden code names them.
     pub fn is_steady(&self, at: u64, len: usize) -> bool {
@@ -711,6 +768,20 @@ impl Scene {
 }
 
 impl Session {
+    /// The scene that is the same as an earlier one, if the session still has it.
+    pub(super) fn scene_of(&mut self, h: &Home) -> Res<Option<Arc<Scene>>> {
+        if !self.line.branches.get(&h.at.branch).is_some_and(|b| (b.first()..=b.end).contains(&h.at.at)) {
+            return Ok(None);
+        }
+        let s = self.scene(h.at, h.of)?;
+        if s.home() == *h {
+            return Ok(Some(s));
+        }
+        let apart = h.apart.iter().copied().collect();
+        let s = Scene { apart, constants: Default::default(), ..(*s).clone() };
+        Ok((s.home() == *h).then(|| Arc::new(s)))
+    }
+
     /// Everything about the program at a moment, or about another file of it, by its address. It is kept
     /// until the names or the run change.
     pub(super) fn scene(&mut self, at: Moment, of: Option<u64>) -> Res<Arc<Scene>> {
@@ -1002,6 +1073,7 @@ impl Session {
             varied,
             apart: Bytes::default(),
             began,
+            end: self.end_of_run(at),
             filled,
             compared: snaps,
             named: Default::default(),
@@ -1021,6 +1093,7 @@ impl Session {
             recognized,
             guesses: Default::default(),
             listed: Default::default(),
+            facts: Default::default(),
         };
         if first.is_some() && !scene.hidden.is_empty() {
             let base = self.living(at)?;

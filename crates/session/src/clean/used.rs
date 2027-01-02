@@ -10,6 +10,7 @@ use iced_x86::{Decoder, DecoderOptions};
 use pretend_core::code::FxMap;
 use pretend_core::mem::{split, PAGE};
 use pretend_core::Mem;
+use pretend_keep::{In, Keep, Out, State, Sum};
 use pretend_recover::{Area, World};
 use pretend_ssa::{Func, Op, Spot, To};
 use std::collections::{BTreeMap, BTreeSet};
@@ -27,7 +28,7 @@ pub type Place = (u64, u32);
 type Places = Mutex<FxMap<Place, ()>>;
 
 /// Ranges of memory, their ends by their starts, which neither overlap nor touch. A loop over a block makes one.
-#[derive(Clone, Default, PartialEq, Debug)]
+#[derive(Clone, Default, PartialEq, Debug, Keep)]
 pub struct Ranges(BTreeMap<u64, u64>);
 
 impl Ranges {
@@ -70,6 +71,42 @@ pub struct Used {
     /// What the runs loaded for their answers. It is constant because of [`View::keeps`], and not of [`World::fixed`].
     loaded: Mutex<Ranges>,
     by_calls: AtomicBool,
+}
+
+/// Many addresses in order take little room as the distances between them.
+fn put(all: &Places, o: &mut Out) {
+    let mut list: Vec<Place> = lock(all).keys().copied().collect();
+    list.sort_unstable();
+    o.count(list.len());
+    let mut last = 0;
+    for (at, len) in list {
+        (at - last, len).put(o);
+        last = at
+    }
+}
+
+fn get(i: &mut In) -> Result<Places, pretend_keep::Bad> {
+    let (n, mut last, mut all) = (i.count()?, 0u64, FxMap::default());
+    for _ in 0..n {
+        let (more, len) = <(u64, u32)>::get(i)?;
+        last = last.checked_add(more).ok_or(pretend_keep::Bad)?;
+        all.insert((last, len), ());
+    }
+    Ok(Mutex::new(all))
+}
+
+impl State for Used {
+    fn put(&self, o: &mut Out) {
+        let Used { fixed, private, code, loaded, by_calls } = self;
+        [fixed, private, code].into_iter().for_each(|l| put(l, o));
+        lock(loaded).put(o);
+        by_calls.load(Ordering::Relaxed).put(o)
+    }
+
+    fn get(i: &mut In) -> Result<Used, pretend_keep::Bad> {
+        let (fixed, private, code) = (get(i)?, get(i)?, get(i)?);
+        Ok(Used { fixed, private, code, loaded: Mutex::new(State::get(i)?), by_calls: bool::get(i)?.into() })
+    }
 }
 
 fn note(all: &Places, at: u64, len: usize, there: usize) -> bool {
@@ -119,6 +156,32 @@ impl Used {
         all.sort_unstable();
         all.dedup();
         all
+    }
+
+    /// A sum of everything that was read, as it is in this scene, and of what made it constant there. Nothing if a part
+    /// of it is missing.
+    pub fn sum(&self, scene: &Scene) -> Option<Sum> {
+        let (mut s, mut b) = (Sum::default(), vec![]);
+        let mut add = |(at, len): Place| {
+            b.resize(len as usize, 0);
+            let there = scene.mem.peek(at, &mut b) == b.len();
+            s.add(&b);
+            there
+        };
+        for l in [&self.code, &self.private, &self.fixed] {
+            let mut all: Vec<Place> = lock(l).keys().copied().collect();
+            all.sort_unstable();
+            if !all.into_iter().all(&mut add) {
+                return None;
+            }
+        }
+        if !lock(&self.loaded).places().all(&mut add) {
+            return None;
+        }
+        let mut o = Out::default();
+        self.constants().into_iter().for_each(|(at, len)| scene.kind(at, len as usize).put(&mut o));
+        s.add(&o.done());
+        Some(s)
     }
 
     /// Whether everything has the same bytes in both memories.

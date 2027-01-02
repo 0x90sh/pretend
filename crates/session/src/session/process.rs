@@ -51,6 +51,10 @@ impl Program {
         self.clean.give()
     }
 
+    pub(super) fn give_packed(&mut self) -> bool {
+        self.clean.give_packed()
+    }
+
     pub(super) fn forget_names(&mut self) {
         let given = std::mem::take(&mut self.names.given);
         self.names = Names::default();

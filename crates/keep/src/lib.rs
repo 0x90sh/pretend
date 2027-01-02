@@ -9,6 +9,7 @@ use std::hash::Hash;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV6};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 extern crate self as pretend_keep;
 
@@ -627,6 +628,7 @@ macro_rules! by_way {
     })*};
 }
 by_way! {
+    Duration: x => x.as_nanos().min(u64::MAX as u128) as u64, Duration::from_nanos(x);
     Ipv4Addr: x => x.octets(), <[u8; 4]>::into(x);
     Ipv6Addr: x => x.to_bits(), Ipv6Addr::from_bits(x);
     IpAddr: x => match x {

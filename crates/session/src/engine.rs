@@ -3,7 +3,8 @@
 
 use crate::acts::blob;
 use crate::brake::{self, lock, Brake, Holder};
-use crate::bring::Line;
+use crate::bring::{Line, PART};
+use crate::clean::lift::packed::{Saving, Sink};
 use crate::look::b64;
 use crate::say::{count, lines, short, some, Reply};
 use crate::session::{Res, Session};
@@ -145,8 +146,10 @@ const MOST_SESSIONS: usize = 64;
 const RECENT: usize = 3;
 const LIGHT: u64 = 32 << 20;
 const MOST_TIME: Duration = Duration::from_secs(600);
-/// The longest line accepted from a connection, which has room for a file of 300 MB.
-const MOST_LINE: usize = 400 << 20;
+/// The size of a file that can be opened. A saved session has the program, its snapshots and all recovered functions.
+pub const MOST_FILE: usize = 600 << 20;
+/// The longest line accepted from a connection, which has room for such a file as text.
+const MOST_LINE: usize = MOST_FILE / 3 * 4;
 
 /// `lift` and `clean` give every function its own time instead, because a long list on a busy computer
 /// may need any time in all. A time from the user is for the work itself, and what comes before and after
@@ -175,6 +178,8 @@ pub struct Engine {
 pub struct Caller {
     gone: AtomicBool,
     now: Mutex<Option<Brake>>,
+    /// Takes parts of a file before the answer.
+    parts: OnceLock<Sink>,
 }
 
 impl Caller {
@@ -439,7 +444,14 @@ impl Engine {
                     "origin" => s.timed(cmd, a, |s| s.origin(a)),
                     "try" => s.timed(cmd, a, |s| s.cmd_try(a)),
                     "solve" => s.cmd_solve(a),
-                    "lift" => s.timed(cmd, a, |s| s.cmd_lift(a)),
+                    "lift" => {
+                        s.clean.saving = match (a["save"] == true, self.key.get(), who.parts.get()) {
+                            (false, ..) => None,
+                            (true, Some(k), Some(to)) => Some(Saving::new(k, to.clone())),
+                            _ => return Err("--save needs an engine of its own, which pretend starts by itself".into()),
+                        };
+                        s.timed(cmd, a, |s| s.cmd_lift(a))
+                    }
                     "name" => s.cmd_name(a),
                     "clean" => s.timed(cmd, a, |s| s.clean_here(self, a)),
                     "call" => s.cmd_call(a),
@@ -741,8 +753,9 @@ fn next_line(r: &mut impl std::io::BufRead, most: usize) -> Option<Res<String>> 
     }
     if long {
         return Some(Err(format!(
-            "the line is longer than {} MB. Files of up to 300 MB can be opened",
-            MOST_LINE >> 20
+            "the line is longer than {} MB. Files of up to {} MB can be opened",
+            MOST_LINE >> 20,
+            MOST_FILE >> 20
         )));
     }
     Some(Ok(String::from_utf8(l).unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned())))
@@ -765,6 +778,10 @@ pub fn serve(
     }
     let who = Arc::new(Caller::default());
     let to = Arc::new(Line::new(to, who.clone()));
+    let client = Arc::downgrade(&to);
+    let _ = who.parts.set(Arc::new(move |b| {
+        client.upgrade().is_some_and(|l| l.send(format!("{PART}\"{}\"}}\n", b64(b)).as_bytes()))
+    }));
     let (send, lines) = std::sync::mpsc::channel::<Res<String>>();
     let waiting = Arc::new(AtomicUsize::new(0));
     let (me, queue, line) = (who.clone(), Arc::downgrade(&waiting), Arc::downgrade(&to));
