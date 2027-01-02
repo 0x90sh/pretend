@@ -383,6 +383,25 @@ def an_ordinary_program_gets_no_wrong_targets():
 
 
 @test
+def constructors_are_no_interpreter():
+    for bits in ("64", "32"):
+        s = pretend.open(build("startup", bits=bits))
+        a = s.run()
+        has(a, r"printed .3579187373 218227260")
+        assert "interpreter" not in str(a), a
+        assert s.lift()["interpreters"] == []
+        s.close()
+        if not WIN:
+            continue
+        # the starter of a library has no main function, so the start of the library counts as well
+        s = pretend.open(build("startup", "/LD", bits=bits, tag="lib"))
+        assert "interpreter" not in str(s.run())
+        has(s.trace("machine"), "no interpreter found")
+        assert s.lift()["interpreters"] == []
+        s.close()
+
+
+@test
 def functions_without_names():
     """Recognized by what they do. A changed version of an algorithm must not get its name."""
     for bits in ("64", "32") if WIN else ("64",):

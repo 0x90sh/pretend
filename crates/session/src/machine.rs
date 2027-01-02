@@ -141,6 +141,7 @@ fn reads(t: &Trail, turns: &[&(&Turn, Vec<(Read, u32)>)], range: (u64, u64), fre
     let mut fetches: BTreeMap<u64, usize> = BTreeMap::new();
     let mut jumps: BTreeMap<u64, usize> = BTreeMap::new();
     let mut last: Option<u64> = None;
+    let mut sizes: BTreeSet<u64> = BTreeSet::new();
     let mut targets: BTreeSet<u64> = BTreeSet::new();
     let inside = |from: &[(Read, u32)]| from.iter().find(|r| r.0.at >= range.0 && r.0.at <= range.1).map(|r| r.0);
     // operands lead to comparisons as well, but one instruction reads what the interpreter compares
@@ -163,6 +164,7 @@ fn reads(t: &Trail, turns: &[&(&Turn, Vec<(Read, u32)>)], range: (u64, u64), fre
         seen.insert(x.pc);
         last = Some(r.at);
         *fetches.entry(r.pc).or_default() += 1;
+        sizes.insert(r.len as u64);
         steps.push(Step { at: x.at, code: r.at, to: x.to })
     }
     let places: BTreeSet<u64> = steps.iter().map(|s| s.code).collect();
@@ -177,6 +179,15 @@ fn reads(t: &Trail, turns: &[&(&Turn, Vec<(Read, u32)>)], range: (u64, u64), fre
     let (same, other): (Vec<_>, Vec<_>) = pairs.partition(|p| (p[0] > 0) == (p[1] > 0));
     if moves.iter().filter(|d| small(d)).count() * 5 < steps.len() * 2 || other.len() * 3 > same.len() {
         return None;
+    }
+    // The runtime goes through tables of addresses, such as constructors or open files. Nothing decides what comes next
+    // there: it never goes back to an entry, and almost every one leads to other code, or most to the same.
+    let in_turn = |n: &u64| *n >= 4 && moves.iter().all(|d| *d >= 0 && *d as u64 % n == 0);
+    if sizes.len() == 1 && sizes.iter().all(in_turn) {
+        let same = ways.iter().map(|w| steps.iter().filter(|s| s.to == *w).count()).max().unwrap_or(0);
+        if ways.len() * 8 >= steps.len() * 7 || same * 4 >= steps.len() * 3 {
+            return None;
+        }
     }
     // a comparison with every byte is a search, not an interpreter
     if !free && (ways.len() < 6 || steps.len() / ways.len() < 2) {
@@ -357,10 +368,28 @@ mod tests {
             turn(0x100_0000 + 0x1000 * i, 0x5000 + 8 * (i % 500), 0x9000)
         }
         let begin = std::time::Instant::now();
-        let found = recognize(&Trail::of_jumps(&list));
+        let found = recognize(&Trail::of_jumps(&list, 1));
         assert_eq!(found.len(), 1);
         assert_eq!((found[0].code, found[0].steps.len(), found[0].handlers), ((0x40_0000, 0x40_004e), 40, 8));
         // looking at every jump for every table takes minutes
         assert!(begin.elapsed().as_secs() < 20)
+    }
+
+    #[test]
+    fn a_table_of_functions_that_are_called_in_turn_is_no_program() {
+        let trail = |len: u64, way: &dyn Fn(u64) -> u64, place: &dyn Fn(u64) -> u64| {
+            let all = (0..80).map(|i| (10 * i, 0x1000, 0x2000 + 0x10 * way(i), 0x40_0000 + len * place(i)));
+            recognize(&Trail::of_jumps(&all.collect::<Vec<_>>(), len as u8)).len()
+        };
+        // empty entries are left out, and a few functions can be the same
+        assert_eq!(trail(8, &|i| i, &|i| i), 0);
+        assert_eq!(trail(4, &|i| i.max(5), &|i| i + i / 20), 0);
+        // most entries of a table of open files are not used, and one that is raises several questions
+        assert_eq!(trail(4, &|i| if i % 10 == 0 { i } else { 1 }, &|i| i.max(6)), 0);
+        // addresses of handlers as a program use some of them again, or go back
+        assert_eq!(trail(8, &|i| i * 5 % 13, &|i| i), 1);
+        assert_eq!(trail(8, &|i| i % 20, &|i| i % 20), 1);
+        // and bytes are no addresses
+        assert_eq!(trail(1, &|i| i, &|i| i), 1)
     }
 }
