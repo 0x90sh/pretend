@@ -450,6 +450,9 @@ impl Session {
         let random = a["check"].as_u64().unwrap_or(RANDOM);
         let covered = a["covered"] == true;
         let failed = self.lift_all(scene, &list)?;
+        let fits = |a: &u64| self.clean.lifts.get(a).is_some_and(|l| unfit(l, scene, handlers, address).is_none());
+        let ready: Vec<u64> = list.iter().copied().filter(|a| !failed.contains_key(a) && fits(a)).collect();
+        self.settle_all(&ready, random);
         let mut c = Choice::default();
         for at in list {
             if let Some(why) = a["leave"][format!("{at:#x}")].as_str() {
