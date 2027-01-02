@@ -73,7 +73,7 @@ Questions about a whole run watch such a replay (`Observer`). There are three sp
 
 `sweep.rs` starts every function of a module in copies of the machine of one moment (`sweep/walk.rs`). Each copy begins with the same memory, clock and random numbers, so the order of the functions does not matter. Only the processor runs there and no operating system: a called function that needs the system is taken back and returns a made-up value. The sides of conditions wait in a list with the state in front of them, those behind the fewest forced conditions first. A forced comparison gets a value with which it really comes out that way, and a number that was checked against the size of a jump table gets each value once.
 
-When memory is scarce (`brake.rs`), idle sessions give back what can be calculated again, running commands thin out their snapshots, and only then does a command stop.
+When memory is scarce (`brake.rs`), idle sessions give back what can be calculated again, running commands thin out their snapshots, and only then does a command stop. If it works on several functions, the one that began first stops before the others. In a container everything that runs there counts, and so does the speed at which memory is used up, because the system ends the engine when the container is full.
 
 A live run keeps a journal of the code that does not come from a file (`core/src/fresh.rs`): the bytes of every such block and the moment of its first execution. Blocks are noted when they are looked up, so running them costs nothing. `unpack.rs` turns the journal into images, layers and the start of the original program by visiting those moments. A live run stops before the first code of a new area and takes a snapshot there, so these visits are cheap. The way back to the data (`whence.rs`) repeats parts of the run and is only followed for the commands that show it.
 
@@ -148,6 +148,7 @@ A processor is a module in `core/src/arch`. `riscv.rs` is the shortest complete 
 | `bash tests/other/run.sh NAME` | other processors, compared with Unicorn |
 | `cargo run --release -p pretend-judge -- forms` | x86 instructions, compared with the host processor (Linux) |
 | `bash tests/bombs/run.sh PRETEND` | programs that exhaust resources |
+| `python tests/bombs/full.py [IMAGE]` | the same for the memory of small containers |
 | `cargo run --release -p pretend-session --example fuzz` | malformed files, commands and sessions |
 | `bash tools/fuzz-text.sh` | the disassembler, with sanitizers |
 

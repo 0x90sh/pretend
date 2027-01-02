@@ -19,7 +19,7 @@ use super::subject::Asked;
 use super::tries::{find, wants_key, with_key, Found};
 use super::used::{is_same_told, stays};
 use super::world::{Told, Trusted, View};
-use crate::brake::{limit, lock, watch, Brake};
+use crate::brake::{limit, lock, watch_part, Brake};
 use crate::expr;
 use crate::say::{count, lines, short, some, text, Reply};
 use crate::session::{Res, Session};
@@ -623,7 +623,7 @@ pub(super) fn side_by_side<A: Sync, B: Send>(
 }
 
 /// Works on functions side by side. With a time each of them has that much for itself and fails if it
-/// needs more. What stops the whole command stops all of them.
+/// needs more, and one that uses up the memory fails alone. What stops the whole command stops all of them.
 pub(super) fn each<A: Sync, B: Send>(
     whole: &Brake,
     time: Option<Duration>,
@@ -635,7 +635,7 @@ pub(super) fn each<A: Sync, B: Send>(
     let brake = &brake;
     let one = |x: &A| {
         let own = brake(x);
-        let _time = time.map(|t| (watch(own), own.within(t)));
+        let _time = time.map(|t| (watch_part(own), own.within(t)));
         let done = (!own.on()).then(|| guarded(|| run(x)))?;
         // a search that was stopped may answer with less, which would depend on the clock
         Some(own.check().err().filter(|_| time.is_some()).map_or(done, Err))
